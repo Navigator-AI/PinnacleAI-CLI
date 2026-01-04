@@ -1,12 +1,12 @@
 import { For } from "solid-js"
 import { useTheme } from "@tui/context/theme"
 
-// ASCII logo - "PINNACLE CLI" in all caps
+// ASCII logo - "PINNACLEAI CLI" in all caps
 const LOGO = [
-  `                                                    `,
-  `█▀▀█ █ █▀▀▄ █▀▀▄ █▀▀█ █▀▀ █   █▀▀   █▀▀ █   █`,
-  `█▄▄█ █ █  █ █  █ █▄▄█ █   █   █▀▀   █   █   █`,
-  `█    █ █  █ █  █ █  █ █▄▄ █▄▄ █▄▄   █▄▄ █▄▄ █`
+  `                                                            `,
+  `█▀▀█ █ █▀▀▄ █▀▀▄ █▀▀█ █▀▀ █   █▀▀ █▀▀█ █   █▀▀ █   █`,
+  `█▄▄█ █ █  █ █  █ █▄▄█ █   █   █▀▀ █▄▄█ █   █   █   █`,
+  `█    █ █  █ █  █ █  █ █▄▄ █▄▄ █▄▄ █  █ █   █▄▄ █▄▄ █`
 ]
 
 export function Logo() {

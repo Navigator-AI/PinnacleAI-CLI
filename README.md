@@ -13,7 +13,7 @@
   <a href="https://github.com/Yaswanth-ampolu/pinnacleai-cli/actions/workflows/publish.yml"><img alt="Build status" src="https://img.shields.io/github/actions/workflow/status/Yaswanth-ampolu/pinnacleai-cli/publish.yml?style=flat-square&branch=dev" /></a>
 </p>
 
-[![PinnacleAI Terminal UI](packages/console/app/src/asset/lander/screenshot.png)](https://github.com/Yaswanth-ampolu/pinnacleai-cli)
+[![PinnacleAI Terminal UI](packages/console/app/src/asset/lander/screenshot-splash.png)](https://github.com/Yaswanth-ampolu/pinnacleai-cli)
 
 ---
 

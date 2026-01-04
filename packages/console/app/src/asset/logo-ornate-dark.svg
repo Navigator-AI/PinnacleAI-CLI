@@ -1,48 +1,72 @@
-<svg width="440" height="42" viewBox="0 0 440 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+<svg width="600" height="48" viewBox="0 0 600 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+<!-- PINNACLEAI CLI - ASCII Block Text Logo (Dark Theme) -->
+
 <!-- P -->
-<path d="M18 18H6V30H18V18Z" fill="#4B4646"/>
-<path d="M18 12H6V18H18V12ZM6 30H18V36H0V6H18V12H6V30Z" fill="#F1ECEC"/>
+<rect x="8" y="8" width="4" height="32" fill="#F1ECEC"/>
+<rect x="12" y="8" width="16" height="4" fill="#F1ECEC"/>
+<rect x="24" y="12" width="4" height="12" fill="#F1ECEC"/>
+<rect x="12" y="24" width="16" height="4" fill="#F1ECEC"/>
 
 <!-- I -->
-<rect x="30" y="6" width="6" height="30" fill="#F1ECEC"/>
+<rect x="36" y="8" width="4" height="32" fill="#F1ECEC"/>
 
 <!-- N -->
-<path d="M60 6H54V36H48V6H42V36H36V6H60V36H54V6Z" fill="#F1ECEC"/>
-<path d="M48 18H54V24H48V18Z" fill="#4B4646"/>
+<rect x="48" y="8" width="4" height="32" fill="#F1ECEC"/>
+<rect x="52" y="14" width="4" height="4" fill="#F1ECEC"/>
+<rect x="56" y="20" width="4" height="4" fill="#F1ECEC"/>
+<rect x="60" y="26" width="4" height="4" fill="#F1ECEC"/>
+<rect x="64" y="8" width="4" height="32" fill="#F1ECEC"/>
 
 <!-- N -->
-<path d="M84 6H78V36H72V6H66V36H60V6H84V36H78V6Z" fill="#F1ECEC"/>
-<path d="M72 18H78V24H72V18Z" fill="#4B4646"/>
+<rect x="76" y="8" width="4" height="32" fill="#F1ECEC"/>
+<rect x="80" y="14" width="4" height="4" fill="#F1ECEC"/>
+<rect x="84" y="20" width="4" height="4" fill="#F1ECEC"/>
+<rect x="88" y="26" width="4" height="4" fill="#F1ECEC"/>
+<rect x="92" y="8" width="4" height="32" fill="#F1ECEC"/>
 
 <!-- A -->
-<path d="M108 18H96V30H108V18Z" fill="#4B4646"/>
-<path d="M108 12H96V18H108V12ZM108 30H96V36H90V6H108V12H96V30H108V36H114V6H108V30Z" fill="#F1ECEC"/>
+<rect x="104" y="8" width="4" height="32" fill="#F1ECEC"/>
+<rect x="108" y="8" width="16" height="4" fill="#F1ECEC"/>
+<rect x="108" y="22" width="16" height="4" fill="#F1ECEC"/>
+<rect x="120" y="8" width="4" height="32" fill="#F1ECEC"/>
 
 <!-- C -->
-<path d="M138 18H126V30H138V18Z" fill="#4B4646"/>
-<path d="M138 12H126V18H138V12ZM126 30H138V36H120V6H138V12H126V30Z" fill="#F1ECEC"/>
+<rect x="132" y="8" width="4" height="32" fill="#F1ECEC"/>
+<rect x="136" y="8" width="16" height="4" fill="#F1ECEC"/>
+<rect x="136" y="36" width="16" height="4" fill="#F1ECEC"/>
 
 <!-- L -->
-<rect x="150" y="6" width="6" height="30" fill="#F1ECEC"/>
-<rect x="156" y="30" width="12" height="6" fill="#F1ECEC"/>
+<rect x="160" y="8" width="4" height="32" fill="#F1ECEC"/>
+<rect x="164" y="36" width="12" height="4" fill="#F1ECEC"/>
 
 <!-- E -->
-<path d="M186 18H174V24H186V18Z" fill="#4B4646"/>
-<path d="M186 12H174V18H186V12ZM186 24H174V30H186V24ZM174 30H186V36H168V6H186V12H174V30Z" fill="#F1ECEC"/>
+<rect x="184" y="8" width="4" height="32" fill="#F1ECEC"/>
+<rect x="188" y="8" width="16" height="4" fill="#F1ECEC"/>
+<rect x="188" y="22" width="12" height="4" fill="#F1ECEC"/>
+<rect x="188" y="36" width="16" height="4" fill="#F1ECEC"/>
 
-<!-- A -->
-<path d="M216 18H204V30H216V18Z" fill="#4B4646"/>
-<path d="M216 12H204V18H216V12ZM216 30H204V36H198V6H216V12H204V30H216V36H222V6H216V30Z" fill="#F1ECEC"/>
+<!-- Space -->
 
-<!-- I -->
-<rect x="234" y="6" width="6" height="30" fill="#F1ECEC"/>
+<!-- A (AI) -->
+<rect x="220" y="8" width="4" height="32" fill="#60A5FA"/>
+<rect x="224" y="8" width="16" height="4" fill="#60A5FA"/>
+<rect x="224" y="22" width="16" height="4" fill="#60A5FA"/>
+<rect x="236" y="8" width="4" height="32" fill="#60A5FA"/>
 
-<!-- Space between PINNACLE and AI -->
+<!-- I (AI) -->
+<rect x="248" y="8" width="4" height="32" fill="#60A5FA"/>
 
-<!-- A -->
-<path d="M270 18H258V30H270V18Z" fill="#1E40AF"/>
-<path d="M270 12H258V18H270V12ZM270 30H258V36H252V6H270V12H258V30H270V36H276V6H270V30Z" fill="#60A5FA"/>
+<!-- Space before CLI -->
 
-<!-- I -->
-<rect x="288" y="6" width="6" height="30" fill="#60A5FA"/>
+<!-- C (CLI) -->
+<rect x="280" y="8" width="4" height="32" fill="#93C5FD"/>
+<rect x="284" y="8" width="16" height="4" fill="#93C5FD"/>
+<rect x="284" y="36" width="16" height="4" fill="#93C5FD"/>
+
+<!-- L (CLI) -->
+<rect x="308" y="8" width="4" height="32" fill="#93C5FD"/>
+<rect x="312" y="36" width="12" height="4" fill="#93C5FD"/>
+
+<!-- I (CLI) -->
+<rect x="332" y="8" width="4" height="32" fill="#93C5FD"/>
 </svg>

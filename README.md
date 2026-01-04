@@ -1,117 +1,198 @@
 <p align="center">
-  <a href="https://pinnacle-cli.ai">
+  <a href="https://github.com/Yaswanth-ampolu/pinnacleai-cli">
     <picture>
       <source srcset="packages/console/app/src/asset/logo-ornate-dark.svg" media="(prefers-color-scheme: dark)">
       <source srcset="packages/console/app/src/asset/logo-ornate-light.svg" media="(prefers-color-scheme: light)">
-      <img src="packages/console/app/src/asset/logo-ornate-light.svg" alt="Pinnacle logo">
+      <img src="packages/console/app/src/asset/logo-ornate-light.svg" alt="PinnacleAI logo">
     </picture>
   </a>
 </p>
-<p align="center">The open source AI coding agent.</p>
+<p align="center">An open source AI-powered coding assistant.</p>
 <p align="center">
-  <a href="https://pinnacle-cli.ai/discord"><img alt="Discord" src="https://img.shields.io/discord/1391832426048651334?style=flat-square&label=discord" /></a>
-  <a href="https://www.npmjs.com/package/pinnacle-cli"><img alt="npm" src="https://img.shields.io/npm/v/pinnacle-cli?style=flat-square" /></a>
-  <a href="https://github.com/sst/pinnacle/actions/workflows/publish.yml"><img alt="Build status" src="https://img.shields.io/github/actions/workflow/status/sst/pinnacle/publish.yml?style=flat-square&branch=dev" /></a>
+  <a href="https://github.com/Yaswanth-ampolu/pinnacleai-cli"><img alt="GitHub" src="https://img.shields.io/github/stars/Yaswanth-ampolu/pinnacleai-cli?style=flat-square" /></a>
+  <a href="https://github.com/Yaswanth-ampolu/pinnacleai-cli/actions/workflows/publish.yml"><img alt="Build status" src="https://img.shields.io/github/actions/workflow/status/Yaswanth-ampolu/pinnacleai-cli/publish.yml?style=flat-square&branch=dev" /></a>
 </p>
 
-[![Pinnacle Terminal UI](packages/web/src/assets/lander/screenshot.png)](https://pinnacle-cli.ai)
+[![PinnacleAI Terminal UI](packages/console/app/src/asset/lander/screenshot.png)](https://github.com/Yaswanth-ampolu/pinnacleai-cli)
+
+---
+
+## About PinnacleAI
+
+PinnacleAI is an intelligent CLI tool that provides AI-powered coding assistance directly in your terminal. Built with flexibility and extensibility in mind, it supports multiple AI providers and offers a powerful terminal-based interface.
+
+### Key Features
+
+- 🤖 **Multi-Provider Support** - Works with Claude, OpenAI, Google, and local models
+- 🔧 **Built-in Agents** - Specialized agents for different workflows
+- 🎨 **Terminal UI** - Powerful and intuitive terminal interface
+- 📝 **LSP Support** - Out-of-the-box Language Server Protocol integration
+- 🔌 **Extensible** - Plugin system and custom tool support
+- 🌐 **Client/Server Architecture** - Run remotely and control from anywhere
 
 ---
 
 ### Installation
 
-```bash
-# YOLO
-curl -fsSL https://pinnacle-cli.ai/install | bash
-
-# Package managers
-npm i -g pinnacle-cli@latest        # or bun/pnpm/yarn
-scoop bucket add extras; scoop install extras/pinnacle  # Windows
-choco install pinnacle             # Windows
-brew install pinnacle              # macOS and Linux
-paru -S pinnacle-bin               # Arch Linux
-mise use -g github:sst/pinnacle # Any OS
-nix run nixpkgs#pinnacle           # or github:sst/pinnacle for latest dev branch
-```
-
-> [!TIP]
-> Remove versions older than 0.1.x before installing.
-
-### Desktop App (BETA)
-
-Pinnacle is also available as a desktop application. Download directly from the [releases page](https://github.com/sst/pinnacle/releases) or [pinnacle-cli.ai/download](https://pinnacle-cli.ai/download).
-
-| Platform              | Download                              |
-| --------------------- | ------------------------------------- |
-| macOS (Apple Silicon) | `pinnacle-desktop-darwin-aarch64.dmg` |
-| macOS (Intel)         | `pinnacle-desktop-darwin-x64.dmg`     |
-| Windows               | `pinnacle-desktop-windows-x64.exe`    |
-| Linux                 | `.deb`, `.rpm`, or AppImage           |
+#### Via Package Managers
 
 ```bash
-# macOS (Homebrew)
-brew install --cask pinnacle-desktop
+# npm
+npm i -g @pinnacle-cli/core
+
+# Bun
+bun install -g @pinnacle-cli/core
+
+# pnpm
+pnpm add -g @pinnacle-cli/core
+
+# Yarn
+yarn global add @pinnacle-cli/core
 ```
 
-#### Installation Directory
-
-The install script respects the following priority order for the installation path:
-
-1. `$PINNACLE_INSTALL_DIR` - Custom installation directory
-2. `$XDG_BIN_DIR` - XDG Base Directory Specification compliant path
-3. `$HOME/bin` - Standard user binary directory (if exists or can be created)
-4. `$HOME/.pinnacle/bin` - Default fallback
+#### From Source
 
 ```bash
-# Examples
-PINNACLE_INSTALL_DIR=/usr/local/bin curl -fsSL https://pinnacle-cli.ai/install | bash
-XDG_BIN_DIR=$HOME/.local/bin curl -fsSL https://pinnacle-cli.ai/install | bash
+# Clone the repository
+git clone https://github.com/Yaswanth-ampolu/pinnacleai-cli.git
+cd pinnacleai-cli
+
+# Install dependencies
+bun install
+
+# Build
+bun run build
+
+# Link globally
+npm link
 ```
-
-### Agents
-
-Pinnacle includes two built-in agents you can switch between,
-you can switch between these using the `Tab` key.
-
-- **build** - Default, full access agent for development work
-- **plan** - Read-only agent for analysis and code exploration
-  - Denies file edits by default
-  - Asks permission before running bash commands
-  - Ideal for exploring unfamiliar codebases or planning changes
-
-Also, included is a **general** subagent for complex searches and multi-step tasks.
-This is used internally and can be invoked using `@general` in messages.
-
-Learn more about [agents](https://pinnacle-cli.ai/docs/agents).
-
-### Documentation
-
-For more info on how to configure Pinnacle [**head over to our docs**](https://pinnacle-cli.ai/docs).
-
-### Contributing
-
-If you're interested in contributing to Pinnacle, please read our [contributing docs](./CONTRIBUTING.md) before submitting a pull request.
-
-### Building on Pinnacle
-
-If you are working on a project that's related to Pinnacle and is using "pinnacle" as a part of its name; for example, "pinnacle-dashboard" or "pinnacle-mobile", please add a note to your README to clarify that it is not built by the Pinnacle team and is not affiliated with us in any way.
-
-### FAQ
-
-#### How is this different than Claude Code?
-
-It's very similar to Claude Code in terms of capability. Here are the key differences:
-
-- 100% open source
-- Not coupled to any provider. Although we recommend the models we provide through [Pinnacle Zen](https://pinnacle-cli.ai/zen); Pinnacle can be used with Claude, OpenAI, Google or even local models. As models evolve the gaps between them will close and pricing will drop so being provider-agnostic is important.
-- Out of the box LSP support
-- A focus on TUI. Pinnacle is built by neovim users and the creators of [terminal.shop](https://terminal.shop); we are going to push the limits of what's possible in the terminal.
-- A client/server architecture. This for example can allow Pinnacle to run on your computer, while you can drive it remotely from a mobile app. Meaning that the TUI frontend is just one of the possible clients.
-
-#### What's the other repo?
-
-The other confusingly named repo has no relation to this one. You can [read the story behind it here](https://x.com/thdxr/status/1933561254481666466).
 
 ---
 
-**Join our community** [Discord](https://discord.gg/pinnacle) | [X.com](https://x.com/pinnacle)
+### Quick Start
+
+After installation, run:
+
+```bash
+pinnacle
+```
+
+This will start the interactive terminal interface.
+
+### Configuration
+
+PinnacleAI can be configured via the `.pinnacle` directory in your project or home directory.
+
+Example configuration file (`.pinnacle/opencode.jsonc`):
+
+```jsonc
+{
+  "provider": "anthropic",
+  "model": "claude-sonnet-4",
+  "apiKey": "your-api-key-here"
+}
+```
+
+---
+
+### Agents
+
+PinnacleAI includes multiple specialized agents:
+
+- **build** - Full access development agent (default)
+  - Complete file system access
+  - Can execute commands
+  - Ideal for active development
+
+- **plan** - Read-only analysis agent
+  - Denies file edits by default
+  - Asks permission before running bash commands
+  - Perfect for code exploration and planning
+
+- **general** - Complex task handler
+  - Multi-step task execution
+  - Invoked with `@general` in messages
+
+Switch between agents using the `Tab` key.
+
+---
+
+### Architecture
+
+PinnacleAI is built as a monorepo with the following packages:
+
+- **packages/pinnacle** - Core CLI application
+- **packages/app** - Web-based interface
+- **packages/console** - Management console
+- **packages/desktop** - Desktop application
+- **packages/ui** - Shared UI components
+- **packages/sdk** - JavaScript SDK
+
+---
+
+### Screenshots
+
+**Terminal Interface**
+![Terminal Interface](packages/console/app/src/asset/lander/screenshot.png)
+
+**Desktop App**
+![Desktop App](packages/console/app/src/asset/lander/screenshot-splash.png)
+
+*To add your own screenshots, place them in `packages/console/app/src/asset/lander/` directory*
+
+---
+
+### Development
+
+```bash
+# Install dependencies
+bun install
+
+# Run in development mode
+bun run dev
+
+# Build all packages
+bun run build
+
+# Run tests
+bun test
+```
+
+---
+
+### Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add some amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+---
+
+### License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+---
+
+### Acknowledgments
+
+Built with modern technologies:
+- [Bun](https://bun.sh) - Fast all-in-one JavaScript runtime
+- [TypeScript](https://www.typescriptlang.org/) - Type-safe JavaScript
+- [React](https://react.dev/) - UI framework
+
+---
+
+### Support
+
+- 🐛 [Report Issues](https://github.com/Yaswanth-ampolu/pinnacleai-cli/issues)
+- 💬 [Discussions](https://github.com/Yaswanth-ampolu/pinnacleai-cli/discussions)
+- ⭐ Star this repo if you find it useful!
+
+---
+
+**Made with ❤️ by Yaswanth Ampolu**

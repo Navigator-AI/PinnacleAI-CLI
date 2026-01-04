@@ -407,10 +407,10 @@ test("resolves scoped npm plugins in config", async () => {
 test("merges plugin arrays from global and local configs", async () => {
   await using tmp = await tmpdir({
     init: async (dir) => {
-      // Create a nested project structure with local .opencode config
+      // Create a nested project structure with local .pinnacle config
       const projectDir = path.join(dir, "project")
-      const opencodeDir = path.join(projectDir, ".opencode")
-      await fs.mkdir(opencodeDir, { recursive: true })
+      const pinnacleDir = path.join(projectDir, ".pinnacle")
+      await fs.mkdir(pinnacleDir, { recursive: true})
 
       // Global config with plugins
       await Bun.write(
@@ -485,10 +485,10 @@ Helper subagent prompt`,
 test("deduplicates duplicate plugins from global and local configs", async () => {
   await using tmp = await tmpdir({
     init: async (dir) => {
-      // Create a nested project structure with local .opencode config
+      // Create a nested project structure with local .pinnacle config
       const projectDir = path.join(dir, "project")
-      const opencodeDir = path.join(projectDir, ".opencode")
-      await fs.mkdir(opencodeDir, { recursive: true })
+      const pinnacleDir = path.join(projectDir, ".pinnacle")
+      await fs.mkdir(pinnacleDir, { recursive: true})
 
       // Global config with plugins
       await Bun.write(

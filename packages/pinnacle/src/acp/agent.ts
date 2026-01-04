@@ -29,12 +29,12 @@ import { Config } from "@/config/config"
 import { Todo } from "@/session/todo"
 import { z } from "zod"
 import { LoadAPIKeyError } from "ai"
-import type { OpencodeClient, SessionMessageResponse } from "@pinnacle-cli/sdk/v2"
+import type { PinnacleClient, SessionMessageResponse } from "@pinnacle-cli/sdk/v2"
 
 export namespace ACP {
   const log = Log.create({ service: "acp-agent" })
 
-  export async function init({ sdk }: { sdk: OpencodeClient }) {
+  export async function init({ sdk }: { sdk: PinnacleClient }) {
     const model = await defaultModel({ sdk })
     return {
       create: (connection: AgentSideConnection, fullConfig: ACPConfig) => {
@@ -49,7 +49,7 @@ export namespace ACP {
   export class Agent implements ACPAgent {
     private connection: AgentSideConnection
     private config: ACPConfig
-    private sdk: OpencodeClient
+    private sdk: PinnacleClient
     private sessionManager
 
     constructor(connection: AgentSideConnection, config: ACPConfig) {

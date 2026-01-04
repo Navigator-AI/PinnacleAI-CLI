@@ -1,0 +1,17 @@
+{
+  "$schema": "https://pinnacle-cli.ai/config.json",
+  // "plugin": ["pinnacle-openai-codex-auth"],
+  // "enterprise": {
+  //   "url": "https://enterprise.dev.pinnacle-cli.ai",
+  // },
+  "instructions": ["STYLE_GUIDE.md"],
+  "provider": {
+    "pinnacle": {
+      "options": {},
+    },
+  },
+  "mcp": {},
+  "tools": {
+    "github-triage": false,
+  },
+}

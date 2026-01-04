@@ -1,23 +1,68 @@
-<svg width="400" height="80" viewBox="0 0 400 80" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <!-- Logo -->
-  <g transform="translate(10, 8)">
-    <path d="M32 8L50 36H14L32 8Z" fill="#60A5FA" stroke="#3B82F6" stroke-width="2" stroke-linejoin="round"/>
-    <path d="M32 8L44 28H20L32 8Z" fill="#3B82F6"/>
-    <rect x="24" y="40" width="16" height="16" rx="2" fill="#1E40AF" stroke="#60A5FA" stroke-width="1.5"/>
-    <circle cx="28" cy="44" r="1.5" fill="#60A5FA"/>
-    <circle cx="36" cy="44" r="1.5" fill="#60A5FA"/>
-    <circle cx="28" cy="52" r="1.5" fill="#60A5FA"/>
-    <circle cx="36" cy="52" r="1.5" fill="#60A5FA"/>
-    <line x1="28" y1="44" x2="28" y2="52" stroke="#60A5FA" stroke-width="1"/>
-    <line x1="36" y1="44" x2="36" y2="52" stroke="#60A5FA" stroke-width="1"/>
-    <line x1="28" y1="48" x2="36" y2="48" stroke="#60A5FA" stroke-width="1"/>
-  </g>
+<svg width="500" height="64" viewBox="0 0 500 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+<!-- Logo "P" -->
+<rect x="8" y="8" width="6" height="48" fill="#60A5FA"/>
+<rect x="14" y="8" width="30" height="6" fill="#60A5FA"/>
+<rect x="38" y="14" width="6" height="16" fill="#60A5FA"/>
+<rect x="14" y="30" width="30" height="6" fill="#60A5FA"/>
 
-  <!-- Text -->
-  <text x="90" y="50" font-family="Arial, sans-serif" font-size="32" font-weight="700" fill="#E5E7EB">
-    PinnacleAI
-  </text>
-  <text x="280" y="50" font-family="monospace" font-size="20" font-weight="400" fill="#9CA3AF">
-    CLI
-  </text>
+<!-- Text: PINNACLEAI -->
+<g transform="translate(60, 0)">
+  <!-- P -->
+  <rect x="0" y="8" width="5" height="48" fill="#E5E7EB"/>
+  <rect x="5" y="8" width="20" height="5" fill="#E5E7EB"/>
+  <rect x="20" y="13" width="5" height="15" fill="#E5E7EB"/>
+  <rect x="5" y="28" width="20" height="5" fill="#E5E7EB"/>
+
+  <!-- I -->
+  <rect x="32" y="8" width="5" height="48" fill="#E5E7EB"/>
+
+  <!-- N -->
+  <rect x="44" y="8" width="5" height="48" fill="#E5E7EB"/>
+  <rect x="49" y="16" width="5" height="5" fill="#E5E7EB"/>
+  <rect x="54" y="24" width="5" height="5" fill="#E5E7EB"/>
+  <rect x="59" y="32" width="5" height="5" fill="#E5E7EB"/>
+  <rect x="64" y="8" width="5" height="48" fill="#E5E7EB"/>
+
+  <!-- N -->
+  <rect x="76" y="8" width="5" height="48" fill="#E5E7EB"/>
+  <rect x="81" y="16" width="5" height="5" fill="#E5E7EB"/>
+  <rect x="86" y="24" width="5" height="5" fill="#E5E7EB"/>
+  <rect x="91" y="32" width="5" height="5" fill="#E5E7EB"/>
+  <rect x="96" y="8" width="5" height="48" fill="#E5E7EB"/>
+
+  <!-- A -->
+  <rect x="108" y="8" width="5" height="48" fill="#E5E7EB"/>
+  <rect x="113" y="8" width="20" height="5" fill="#E5E7EB"/>
+  <rect x="113" y="28" width="20" height="5" fill="#E5E7EB"/>
+  <rect x="128" y="8" width="5" height="48" fill="#E5E7EB"/>
+
+  <!-- C -->
+  <rect x="140" y="8" width="5" height="48" fill="#E5E7EB"/>
+  <rect x="145" y="8" width="20" height="5" fill="#E5E7EB"/>
+  <rect x="145" y="51" width="20" height="5" fill="#E5E7EB"/>
+
+  <!-- L -->
+  <rect x="172" y="8" width="5" height="48" fill="#E5E7EB"/>
+  <rect x="177" y="51" width="15" height="5" fill="#E5E7EB"/>
+
+  <!-- E -->
+  <rect x="199" y="8" width="5" height="48" fill="#E5E7EB"/>
+  <rect x="204" y="8" width="20" height="5" fill="#E5E7EB"/>
+  <rect x="204" y="28" width="15" height="5" fill="#E5E7EB"/>
+  <rect x="204" y="51" width="20" height="5" fill="#E5E7EB"/>
+
+  <!-- Space -->
+
+  <!-- A (AI) -->
+  <rect x="235" y="8" width="5" height="48" fill="#60A5FA"/>
+  <rect x="240" y="8" width="20" height="5" fill="#60A5FA"/>
+  <rect x="240" y="28" width="20" height="5" fill="#60A5FA"/>
+  <rect x="255" y="8" width="5" height="48" fill="#60A5FA"/>
+
+  <!-- I (AI) -->
+  <rect x="267" y="8" width="5" height="48" fill="#60A5FA"/>
+</g>
+
+<!-- CLI label -->
+<text x="385" y="40" font-family="monospace" font-size="24" font-weight="500" fill="#9CA3AF">CLI</text>
 </svg>

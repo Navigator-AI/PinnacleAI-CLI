@@ -1,3 +1,56 @@
-<svg width="22" height="26" viewBox="0 0 22 26" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M4.33203 7.99967V6.33301H10.9987M17.6654 7.99967V6.33301H10.9987M10.9987 6.33301V19.6663M10.9987 19.6663H9.33203M10.9987 19.6663H12.6654" stroke="black" stroke-width="2" stroke-linecap="square"/>
+<svg width="180" height="24" viewBox="0 0 180 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<!-- P -->
+<rect x="3" y="3" width="2" height="18" fill="#1F2937"/>
+<rect x="5" y="3" width="8" height="2" fill="#1F2937"/>
+<rect x="11" y="5" width="2" height="5" fill="#1F2937"/>
+<rect x="5" y="10" width="8" height="2" fill="#1F2937"/>
+
+<!-- I -->
+<rect x="17" y="3" width="2" height="18" fill="#1F2937"/>
+
+<!-- N -->
+<rect x="23" y="3" width="2" height="18" fill="#1F2937"/>
+<rect x="25" y="7" width="2" height="2" fill="#1F2937"/>
+<rect x="27" y="11" width="2" height="2" fill="#1F2937"/>
+<rect x="29" y="15" width="2" height="2" fill="#1F2937"/>
+<rect x="31" y="3" width="2" height="18" fill="#1F2937"/>
+
+<!-- N -->
+<rect x="37" y="3" width="2" height="18" fill="#1F2937"/>
+<rect x="39" y="7" width="2" height="2" fill="#1F2937"/>
+<rect x="41" y="11" width="2" height="2" fill="#1F2937"/>
+<rect x="43" y="15" width="2" height="2" fill="#1F2937"/>
+<rect x="45" y="3" width="2" height="18" fill="#1F2937"/>
+
+<!-- A -->
+<rect x="51" y="3" width="2" height="18" fill="#1F2937"/>
+<rect x="53" y="3" width="8" height="2" fill="#1F2937"/>
+<rect x="53" y="10" width="8" height="2" fill="#1F2937"/>
+<rect x="59" y="3" width="2" height="18" fill="#1F2937"/>
+
+<!-- C -->
+<rect x="65" y="3" width="2" height="18" fill="#1F2937"/>
+<rect x="67" y="3" width="8" height="2" fill="#1F2937"/>
+<rect x="67" y="19" width="8" height="2" fill="#1F2937"/>
+
+<!-- L -->
+<rect x="79" y="3" width="2" height="18" fill="#1F2937"/>
+<rect x="81" y="19" width="6" height="2" fill="#1F2937"/>
+
+<!-- E -->
+<rect x="91" y="3" width="2" height="18" fill="#1F2937"/>
+<rect x="93" y="3" width="8" height="2" fill="#1F2937"/>
+<rect x="93" y="10" width="6" height="2" fill="#1F2937"/>
+<rect x="93" y="19" width="8" height="2" fill="#1F2937"/>
+
+<!-- Space -->
+
+<!-- A (AI) -->
+<rect x="107" y="3" width="2" height="18" fill="#3B82F6"/>
+<rect x="109" y="3" width="8" height="2" fill="#3B82F6"/>
+<rect x="109" y="10" width="8" height="2" fill="#3B82F6"/>
+<rect x="115" y="3" width="2" height="18" fill="#3B82F6"/>
+
+<!-- I (AI) -->
+<rect x="121" y="3" width="2" height="18" fill="#3B82F6"/>
 </svg>

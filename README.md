@@ -83,7 +83,7 @@ This will start the interactive terminal interface.
 
 PinnacleAI can be configured via the `.pinnacle` directory in your project or home directory.
 
-Example configuration file (`.pinnacle/opencode.jsonc`):
+Example configuration file (`.pinnacle/pinnacle.jsonc`):
 
 ```jsonc
 {

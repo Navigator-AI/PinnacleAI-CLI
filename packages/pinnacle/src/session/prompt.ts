@@ -264,13 +264,58 @@ export namespace SessionPrompt {
       }
 
       if (!lastUser) throw new Error("No user message found in stream. This should never happen.")
+
+      // Check if last assistant executed any tools
+      const lastAssistantParts = lastAssistant ? await MessageV2.parts(lastAssistant.id) : []
+      const hadToolExecution = lastAssistantParts.some((part) => part.type === "tool")
+
+      // Log current loop state for debugging
+      log.info("loop iteration", {
+        step,
+        sessionID,
+        lastAssistantFinish: lastAssistant?.finish,
+        lastAssistantPartsCount: lastAssistantParts.length,
+        hadToolExecution,
+        lastUserID: lastUser.id,
+        lastAssistantID: lastAssistant?.id,
+        continuationCount,
+      })
+
+      // Only consider exiting if:
+      // 1. lastAssistant has a finish reason
+      // 2. It's not a continuation reason (tool-calls, unknown, end_turn)
+      // 3. lastAssistant is newer than lastUser
+      // 4. AND lastAssistant didn't execute any tools (if it did, we should continue)
       if (
         lastAssistant?.finish &&
-        !["tool-calls", "unknown"].includes(lastAssistant.finish) &&
-        lastUser.id < lastAssistant.id
+        !["tool-calls", "unknown", "end_turn"].includes(lastAssistant.finish) &&
+        lastUser.id < lastAssistant.id &&
+        !hadToolExecution // NEW: Don't exit if tools were executed
       ) {
-        log.info("exiting loop", { sessionID })
-        break
+        // Before exiting, check if there are pending todos (created in previous iterations)
+        const currentTodos = await (async () => {
+          try {
+            const { Todo } = await import("./todo")
+            return await Todo.get(sessionID)
+          } catch {
+            return []
+          }
+        })()
+        const hasPendingTodos = currentTodos.some((t) => t.status === "pending" || t.status === "in_progress")
+
+        if (hasPendingTodos) {
+          log.info("Pending todos detected before exit, will continue", {
+            finishReason: lastAssistant.finish,
+            pendingTodos: currentTodos.filter((t) => t.status === "pending" || t.status === "in_progress"),
+          })
+          // Don't exit - fall through to continue processing
+        } else {
+          log.info("exiting loop - no tools, no pending todos, finish reason indicates done", {
+            sessionID,
+            finishReason: lastAssistant.finish,
+          })
+          break
+        }
       }
 
       step++
@@ -552,13 +597,26 @@ export namespace SessionPrompt {
       // Handle different finish reasons
       if (result === "stop") break
 
-      // Auto-continuation for extended thinking models
-      if (result === "end_turn") {
+      // Check for pending todos NOW (after processor ran and may have created/updated todos)
+      const currentTodos = await (async () => {
+        try {
+          const { Todo } = await import("./todo")
+          return await Todo.get(sessionID)
+        } catch {
+          return []
+        }
+      })()
+      const hasPendingTodos = currentTodos.some((t) => t.status === "pending" || t.status === "in_progress")
+
+      // Auto-continuation for extended thinking models OR pending todos
+      if (result === "end_turn" || hasPendingTodos) {
+        const reason = result === "end_turn" ? "end_turn finish reason" : "pending todos"
+
         // Check if auto-continuation is enabled (defaults to true)
         const autoContinue = agent.autoContinue ?? true
         const maxContinuations = agent.maxContinuations ?? 20
 
-        if (!autoContinue) {
+        if (!autoContinue && result === "end_turn") {
           log.info("Auto-continuation disabled, stopping after end_turn", { agent: agent.name })
           break
         }
@@ -568,16 +626,19 @@ export namespace SessionPrompt {
             continuationCount,
             maxContinuations,
             sessionID,
+            reason,
           })
           break
         }
 
-        // Model wants to continue - automatically submit a continuation message
-        log.info("Auto-continuing due to end_turn finish reason", {
+        // Model wants to continue or has pending todos - automatically submit a continuation message
+        log.info("Auto-continuing", {
           step,
           continuationCount,
           maxContinuations,
           sessionID,
+          reason,
+          pendingTodos: hasPendingTodos ? currentTodos.filter((t) => t.status === "pending" || t.status === "in_progress") : undefined,
         })
 
         continuationCount++
@@ -592,7 +653,7 @@ export namespace SessionPrompt {
           time: {
             created: Date.now(),
           },
-          system: false,
+          model: lastUser.model,
         })
 
         // Continue to next iteration to process the continuation

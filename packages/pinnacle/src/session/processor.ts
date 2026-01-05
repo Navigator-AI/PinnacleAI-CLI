@@ -248,6 +248,7 @@ export namespace SessionProcessor {
                     metadata: value.providerMetadata,
                   })
                   input.assistantMessage.finish = value.finishReason
+                  log.info("Received finish-step", { finishReason: value.finishReason, sessionID: input.sessionID })
                   input.assistantMessage.cost += usage.cost
                   input.assistantMessage.tokens = usage.tokens
                   await Session.updatePart({
@@ -403,6 +404,12 @@ export namespace SessionProcessor {
 
           // Check finish reason for auto-continuation support (extended thinking)
           const finishReason = input.assistantMessage.finish
+          log.info("Checking finish reason for continuation", {
+            finishReason,
+            sessionID: input.sessionID,
+            willContinue: finishReason === "end_turn"
+          })
+
           if (finishReason === "end_turn") {
             log.info("Auto-continuing conversation due to end_turn finish reason")
             return "end_turn"

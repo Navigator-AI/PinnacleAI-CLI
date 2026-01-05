@@ -297,12 +297,12 @@ test("migrates mode field to agent field", async () => {
   })
 })
 
-test("loads config from .opencode directory", async () => {
+test("loads config from .pinnacle directory", async () => {
   await using tmp = await tmpdir({
     init: async (dir) => {
-      const opencodeDir = path.join(dir, ".opencode")
-      await fs.mkdir(opencodeDir, { recursive: true })
-      const agentDir = path.join(opencodeDir, "agent")
+      const pinnacleDir = path.join(dir, ".pinnacle")
+      await fs.mkdir(pinnacleDir, { recursive: true })
+      const agentDir = path.join(pinnacleDir, "agent")
       await fs.mkdir(agentDir, { recursive: true })
 
       await Bun.write(
@@ -453,9 +453,9 @@ test("merges plugin arrays from global and local configs", async () => {
 test("does not error when only custom agent is a subagent", async () => {
   await using tmp = await tmpdir({
     init: async (dir) => {
-      const opencodeDir = path.join(dir, ".opencode")
-      await fs.mkdir(opencodeDir, { recursive: true })
-      const agentDir = path.join(opencodeDir, "agent")
+      const pinnacleDir = path.join(dir, ".pinnacle")
+      await fs.mkdir(pinnacleDir, { recursive: true })
+      const agentDir = path.join(pinnacleDir, "agent")
       await fs.mkdir(agentDir, { recursive: true })
 
       await Bun.write(

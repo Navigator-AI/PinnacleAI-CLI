@@ -480,6 +480,7 @@ export namespace Config {
       agent_cycle_reverse: z.string().optional().default("shift+tab").describe("Previous agent"),
       input_clear: z.string().optional().default("ctrl+c").describe("Clear input field"),
       input_paste: z.string().optional().default("ctrl+v").describe("Paste from clipboard"),
+      input_improve_prompt: z.string().optional().default("alt+i").describe("Improve current prompt"),
       input_submit: z.string().optional().default("return").describe("Submit input"),
       input_newline: z
         .string()

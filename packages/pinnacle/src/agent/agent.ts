@@ -45,6 +45,18 @@ export namespace Agent {
       tools: z.record(z.string(), z.boolean()),
       options: z.record(z.string(), z.any()),
       maxSteps: z.number().int().positive().optional(),
+      autoContinue: z
+        .boolean()
+        .optional()
+        .describe(
+          "Enable automatic continuation when model returns end_turn (for extended thinking models). Defaults to true."
+        ),
+      maxContinuations: z
+        .number()
+        .int()
+        .positive()
+        .optional()
+        .describe("Maximum number of automatic continuations allowed per turn. Defaults to 20."),
     })
     .meta({
       ref: "Agent",

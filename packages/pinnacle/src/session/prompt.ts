@@ -239,6 +239,7 @@ export namespace SessionPrompt {
     using _ = defer(() => cancel(sessionID))
 
     let step = 0
+    let continuationCount = 0 // Track auto-continuations for extended thinking
     while (true) {
       SessionStatus.set(sessionID, { type: "busy" })
       log.info("loop", { step, sessionID })
@@ -547,7 +548,59 @@ export namespace SessionPrompt {
         tools,
         model,
       })
+
+      // Handle different finish reasons
       if (result === "stop") break
+
+      // Auto-continuation for extended thinking models
+      if (result === "end_turn") {
+        // Check if auto-continuation is enabled (defaults to true)
+        const autoContinue = agent.autoContinue ?? true
+        const maxContinuations = agent.maxContinuations ?? 20
+
+        if (!autoContinue) {
+          log.info("Auto-continuation disabled, stopping after end_turn", { agent: agent.name })
+          break
+        }
+
+        if (continuationCount >= maxContinuations) {
+          log.warn("Maximum auto-continuations reached, stopping", {
+            continuationCount,
+            maxContinuations,
+            sessionID,
+          })
+          break
+        }
+
+        // Model wants to continue - automatically submit a continuation message
+        log.info("Auto-continuing due to end_turn finish reason", {
+          step,
+          continuationCount,
+          maxContinuations,
+          sessionID,
+        })
+
+        continuationCount++
+
+        // Create an empty user message to continue the conversation
+        await Session.updateMessage({
+          id: Identifier.ascending("message"),
+          parentID: processor.message.id,
+          role: "user",
+          agent: agent.name,
+          sessionID,
+          time: {
+            created: Date.now(),
+          },
+          system: false,
+        })
+
+        // Continue to next iteration to process the continuation
+        continue
+      }
+
+      // For "continue" result (normal tool use), reset continuation counter and continue the loop
+      continuationCount = 0 // Reset on normal tool use
       continue
     }
     SessionCompaction.prune({ sessionID })

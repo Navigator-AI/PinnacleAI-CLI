@@ -400,6 +400,14 @@ export namespace SessionProcessor {
           await Session.updateMessage(input.assistantMessage)
           if (blocked) return "stop"
           if (input.assistantMessage.error) return "stop"
+
+          // Check finish reason for auto-continuation support (extended thinking)
+          const finishReason = input.assistantMessage.finish
+          if (finishReason === "end_turn") {
+            log.info("Auto-continuing conversation due to end_turn finish reason")
+            return "end_turn"
+          }
+
           return "continue"
         }
       },

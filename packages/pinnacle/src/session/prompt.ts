@@ -646,7 +646,6 @@ export namespace SessionPrompt {
         // Create an empty user message to continue the conversation
         await Session.updateMessage({
           id: Identifier.ascending("message"),
-          parentID: processor.message.id,
           role: "user",
           agent: agent.name,
           sessionID,

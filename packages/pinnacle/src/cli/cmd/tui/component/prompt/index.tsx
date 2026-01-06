@@ -28,7 +28,9 @@ import { createColors, createFrames } from "../../ui/spinner.ts"
 import { useDialog } from "@tui/ui/dialog"
 import { DialogProvider as DialogProviderConnect } from "../dialog-provider"
 import { DialogAlert } from "../../ui/dialog-alert"
+import { DialogPromptImprove } from "../../ui/dialog-prompt-improve"
 import { useToast } from "../../ui/toast"
+import { PromptImprover } from "@/session/prompt-improver"
 
 export type PromptProps = {
   sessionID?: string
@@ -181,6 +183,8 @@ export function Prompt(props: PromptProps) {
     extmarkToPartIndex: new Map(),
     interrupt: 0,
   })
+
+  const [improving, setImproving] = createSignal(false)
 
   command.register(() => {
     return [
@@ -811,6 +815,87 @@ export function Prompt(props: PromptProps) {
                   }
                   // If no image, let the default paste behavior continue
                 }
+
+                // Handle Alt+I for prompt improvement
+                if (e.meta && e.name === "i") {
+                  e.preventDefault()
+
+                  const currentPrompt = store.prompt.input.trim()
+                  if (!currentPrompt) {
+                    toast.show({
+                      variant: "warning",
+                      message: "Enter a prompt first",
+                      duration: 2000,
+                    })
+                    return
+                  }
+
+                  const selectedModel = local.model.current()
+                  if (!selectedModel) {
+                    toast.show({
+                      variant: "warning",
+                      message: "Connect a provider to improve prompts",
+                      duration: 3000,
+                    })
+                    return
+                  }
+
+                  setImproving(true)
+                  toast.show({
+                    variant: "info",
+                    message: "Improving prompt...",
+                    duration: 2000,
+                  })
+
+                  // Create temporary session for improvement
+                  const tempSessionID = await sdk.client.session.create({}).then((x: any) => x.data!.id)
+                  const messageID = Identifier.ascending("message")
+
+                  PromptImprover.improve({
+                    original: currentPrompt,
+                    sdk,
+                    sessionID: tempSessionID,
+                    messageID,
+                    model: selectedModel,
+                    agent: local.agent.current().name,
+                  })
+                    .then(async (improvedPrompt) => {
+                      // Delete temp session
+                      sdk.client.session.delete({ sessionID: tempSessionID })
+
+                      const result = await DialogPromptImprove.show(dialog, currentPrompt, improvedPrompt)
+
+                      if (result === "accept") {
+                        input.setText(improvedPrompt)
+                        setStore("prompt", "input", improvedPrompt)
+                        input.gotoBufferEnd()
+                        toast.show({
+                          variant: "success",
+                          message: "Prompt updated",
+                          duration: 2000,
+                        })
+                      }
+                      if (result === "edit") {
+                        input.setText(improvedPrompt)
+                        setStore("prompt", "input", improvedPrompt)
+                        input.gotoBufferEnd()
+                        input.focus()
+                      }
+                    })
+                    .catch((error) => {
+                      toast.show({
+                        variant: "error",
+                        message: `Failed to improve prompt: ${error.message}`,
+                        duration: 3000,
+                      })
+                    })
+                    .finally(() => {
+                      setImproving(false)
+                    })
+
+                  return
+                }
+
                 if (keybind.match("input_clear", e) && store.prompt.input !== "") {
                   input.clear()
                   input.extmarks.clear()
@@ -1073,6 +1158,9 @@ export function Prompt(props: PromptProps) {
                   </text>
                   <text fg={theme.text}>
                     {keybind.print("command_list")} <span style={{ fg: theme.textMuted }}>commands</span>
+                  </text>
+                  <text fg={theme.text}>
+                    {keybind.print("input_improve_prompt" as any)} <span style={{ fg: theme.textMuted }}>improve</span>
                   </text>
                 </Match>
                 <Match when={store.mode === "shell"}>

@@ -13,6 +13,14 @@
   <a href="https://github.com/Yaswanth-ampolu/pinnacleai-cli/actions/workflows/publish.yml"><img alt="Build status" src="https://img.shields.io/github/actions/workflow/status/Yaswanth-ampolu/pinnacleai-cli/publish.yml?style=flat-square&branch=dev" /></a>
 </p>
 
+<p align="center">
+  <picture>
+    <source srcset="packages/console/app/src/asset/logo-ornate-dark.svg" media="(prefers-color-scheme: dark)">
+    <source srcset="packages/console/app/src/asset/logo-ornate-light.svg" media="(prefers-color-scheme: light)">
+    <img src="packages/console/app/src/asset/logo-ornate-light.svg" alt="PinnacleAI Glassmorphic Logo" width="200">
+  </picture>
+</p>
+
 [![PinnacleAI Terminal UI](packages/console/app/src/asset/lander/screenshot-splash.png)](https://github.com/Yaswanth-ampolu/pinnacleai-cli)
 
 ---
@@ -138,7 +146,6 @@ PinnacleAI is built as a monorepo with the following packages:
 **Desktop App**
 ![Desktop App](packages/console/app/src/asset/lander/screenshot-splash.png)
 
-*To add your own screenshots, place them in `packages/console/app/src/asset/lander/` directory*
 
 ---
 

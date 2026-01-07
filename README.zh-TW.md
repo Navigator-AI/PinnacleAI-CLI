@@ -14,6 +14,14 @@
   <a href="https://github.com/sst/pinnacle-cli/actions/workflows/publish.yml"><img alt="Build status" src="https://img.shields.io/github/actions/workflow/status/sst/pinnacle-cli/publish.yml?style=flat-square&branch=dev" /></a>
 </p>
 
+<p align="center">
+  <picture>
+    <source srcset="packages/console/app/src/asset/logo-ornate-dark.svg" media="(prefers-color-scheme: dark)">
+    <source srcset="packages/console/app/src/asset/logo-ornate-light.svg" media="(prefers-color-scheme: light)">
+    <img src="packages/console/app/src/asset/logo-ornate-light.svg" alt="Pinnacle CLI Glassmorphic Logo" width="200">
+  </picture>
+</p>
+
 [![Pinnacle CLI Terminal UI](packages/web/src/assets/lander/screenshot.png)](https://pinnacle-cli.ai)
 
 ---

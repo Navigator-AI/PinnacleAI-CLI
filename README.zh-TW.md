@@ -1,9 +1,9 @@
 <p align="center">
   <a href="https://pinnacle-cli.ai">
     <picture>
-      <source srcset="packages/console/app/src/asset/logo-ornate-dark.svg" media="(prefers-color-scheme: dark)">
-      <source srcset="packages/console/app/src/asset/logo-ornate-light.svg" media="(prefers-color-scheme: light)">
-      <img src="packages/console/app/src/asset/logo-ornate-light.svg" alt="Pinnacle CLI logo">
+      <source srcset="packages/console/app/src/asset/brand/wordmark-transparent-dark.svg" media="(prefers-color-scheme: dark)">
+      <source srcset="packages/console/app/src/asset/brand/wordmark-transparent-light.svg" media="(prefers-color-scheme: light)">
+      <img src="packages/console/app/src/asset/brand/wordmark-transparent-light.svg" alt="Pinnacle CLI logo" width="400">
     </picture>
   </a>
 </p>

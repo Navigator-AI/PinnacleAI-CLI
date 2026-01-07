@@ -20,7 +20,17 @@ export namespace PromptImprover {
     return new Promise((resolve, reject) => {
       let improved = ""
       let eventListener: any
+      let timeoutId: any
       let assistantMessageID: string | null = null
+      let isCompleted = false
+
+      // Cleanup function to remove listener and timeout
+      const cleanup = () => {
+        if (isCompleted) return
+        isCompleted = true
+        eventListener?.()
+        if (timeoutId) clearTimeout(timeoutId)
+      }
 
       // Listen for message part updates (streaming response)
       eventListener = input.sdk.event.listen((e: any) => {
@@ -36,10 +46,19 @@ export namespace PromptImprover {
           }
 
           // Check if assistant message is complete
-          if (assistantMessageID && msg.id === assistantMessageID && msg.time?.completed) {
-            // Message is done, cleanup and resolve
-            eventListener?.()
-            resolve(improved.trim() || "No response received")
+          if (assistantMessageID && msg.id === assistantMessageID) {
+            // Check for error/failed state
+            if (msg.finish?.type === "error" || msg.finish?.type === "failed") {
+              cleanup()
+              reject(new Error(msg.finish?.reason || "Failed to improve prompt"))
+              return
+            }
+
+            // Check if message is completed successfully
+            if (msg.time?.completed) {
+              cleanup()
+              resolve(improved.trim() || "No response received")
+            }
           }
         }
 
@@ -70,8 +89,8 @@ export namespace PromptImprover {
       })
 
       // Timeout after 30 seconds
-      setTimeout(() => {
-        eventListener?.()
+      timeoutId = setTimeout(() => {
+        cleanup()
         reject(new Error("Timeout waiting for improved prompt"))
       }, 30000)
     })

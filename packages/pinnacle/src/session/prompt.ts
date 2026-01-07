@@ -240,6 +240,7 @@ export namespace SessionPrompt {
 
     let step = 0
     let continuationCount = 0 // Track auto-continuations for extended thinking
+    let emptySessionRetries = 0 // Track retries when no user message found
     while (true) {
       SessionStatus.set(sessionID, { type: "busy" })
       log.info("loop", { step, sessionID })
@@ -263,7 +264,23 @@ export namespace SessionPrompt {
         }
       }
 
-      if (!lastUser) throw new Error("No user message found in stream. This should never happen.")
+      if (!lastUser) {
+        // Handle race condition: session might be empty if message hasn't persisted yet
+        // This can happen with temporary sessions (e.g., Alt+I prompt improvement)
+        // Wait a bit and retry instead of crashing, but limit retries to avoid infinite loop
+        const MAX_RETRIES = 10 // Max 1 second total wait (10 * 100ms)
+        if (emptySessionRetries < MAX_RETRIES) {
+          emptySessionRetries++
+          log.warn("No user message found in stream, retrying...", { sessionID, step, retry: emptySessionRetries })
+          await new Promise(resolve => setTimeout(resolve, 100))
+          continue
+        } else {
+          throw new Error(`No user message found in stream after ${MAX_RETRIES} retries. Session may be corrupted.`)
+        }
+      }
+
+      // Reset retry counter once we find a user message
+      emptySessionRetries = 0
 
       // Check if last assistant executed any tools
       const lastAssistantParts = lastAssistant ? await MessageV2.parts(lastAssistant.id) : []

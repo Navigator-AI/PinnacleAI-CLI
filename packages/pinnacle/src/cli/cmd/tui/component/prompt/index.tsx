@@ -820,6 +820,16 @@ export function Prompt(props: PromptProps) {
                 if (e.meta && e.name === "i") {
                   e.preventDefault()
 
+                  // Prevent concurrent Alt+I calls
+                  if (improving()) {
+                    toast.show({
+                      variant: "warning",
+                      message: "Already improving prompt...",
+                      duration: 2000,
+                    })
+                    return
+                  }
+
                   const currentPrompt = store.prompt.input.trim()
                   if (!currentPrompt) {
                     toast.show({
@@ -860,9 +870,6 @@ export function Prompt(props: PromptProps) {
                     agent: local.agent.current().name,
                   })
                     .then(async (improvedPrompt) => {
-                      // Delete temp session
-                      sdk.client.session.delete({ sessionID: tempSessionID })
-
                       const result = await DialogPromptImprove.show(dialog, currentPrompt, improvedPrompt)
 
                       if (result === "accept") {
@@ -890,6 +897,12 @@ export function Prompt(props: PromptProps) {
                       })
                     })
                     .finally(() => {
+                      // Cleanup: Delete temp session after a small delay to ensure all events are processed
+                      setTimeout(() => {
+                        sdk.client.session.delete({ sessionID: tempSessionID }).catch(() => {
+                          // Ignore deletion errors - session might already be cleaned up
+                        })
+                      }, 500)
                       setImproving(false)
                     })
 

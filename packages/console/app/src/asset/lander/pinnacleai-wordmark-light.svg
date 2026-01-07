@@ -1,63 +1,34 @@
-<svg width="240" height="32" viewBox="0 0 240 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-<!-- Logo "P" -->
-<rect x="4" y="4" width="4" height="24" fill="#3B82F6"/>
-<rect x="8" y="4" width="12" height="4" fill="#3B82F6"/>
-<rect x="16" y="8" width="4" height="8" fill="#3B82F6"/>
-<rect x="8" y="16" width="12" height="4" fill="#3B82F6"/>
+<svg width="600" height="100" viewBox="0 0 150 24" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+  <defs>
+    <linearGradient id="indigoLight" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#4F46E5"/>
+    </linearGradient>
+    <linearGradient id="slateText" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="50%" stop-color="#475569"/>
+      <stop offset="50%" stop-color="#64748B"/>
+    </linearGradient>
+  </defs>
 
-<!-- Text: PINNACLEAI -->
-<g transform="translate(32, 0)">
-  <!-- P -->
-  <rect x="0" y="4" width="3" height="24" fill="#1F2937"/>
-  <rect x="3" y="4" width="10" height="3" fill="#1F2937"/>
-  <rect x="10" y="7" width="3" height="7" fill="#1F2937"/>
-  <rect x="3" y="14" width="10" height="3" fill="#1F2937"/>
+  <!-- PINNACLE in slate -->
+  <g fill="url(#slateText)" fill-rule="evenodd">
+    <path transform="translate(15,6) scale(2)" d="M 0 0 h 4 v 3 h -3 v 2 h -1 v -5 z M 1 1 h 2 v 1 h -2 z"/>
+    <path d="M0 0 h1 v5 h-1 z" transform="translate(25,6) scale(2)"/>
+    <path d="M0 0 h1 v1 h1 v1 h1 v-2 h1 v5 h-1 v-1 h-1 v-1 h-1 v2 h-1 z" transform="translate(29,6) scale(2)"/>
+    <path d="M0 0 h1 v1 h1 v1 h1 v-2 h1 v5 h-1 v-1 h-1 v-1 h-1 v2 h-1 z" transform="translate(39,6) scale(2)"/>
+    <path d="M1 0 h2 v1 h1 v4 h-1 v-2 h-2 v2 h-1 v-4 h1 v-1 z M1 2 h2 v-1 h-2 z" transform="translate(49,6) scale(2)"/>
+    <path d="M1 0 h3 v1 h-2 v3 h2 v1 h-3 v-1 h-1 v-3 h1 z" transform="translate(59,6) scale(2)"/>
+    <path d="M0 0 h1 v4 h3 v1 h-4 z" transform="translate(69,6) scale(2)"/>
+    <path d="M0 0 h4 v1 h-3 v1 h2 v1 h-2 v1 h3 v1 h-4 z" transform="translate(79,6) scale(2)"/>
+  </g>
 
-  <!-- I -->
-  <rect x="18" y="4" width="3" height="24" fill="#1F2937"/>
-
-  <!-- N -->
-  <rect x="26" y="4" width="3" height="24" fill="#1F2937"/>
-  <rect x="29" y="9" width="3" height="3" fill="#1F2937"/>
-  <rect x="32" y="14" width="3" height="3" fill="#1F2937"/>
-  <rect x="35" y="19" width="3" height="3" fill="#1F2937"/>
-  <rect x="38" y="4" width="3" height="24" fill="#1F2937"/>
-
-  <!-- N -->
-  <rect x="46" y="4" width="3" height="24" fill="#1F2937"/>
-  <rect x="49" y="9" width="3" height="3" fill="#1F2937"/>
-  <rect x="52" y="14" width="3" height="3" fill="#1F2937"/>
-  <rect x="55" y="19" width="3" height="3" fill="#1F2937"/>
-  <rect x="58" y="4" width="3" height="24" fill="#1F2937"/>
-
-  <!-- A -->
-  <rect x="66" y="4" width="3" height="24" fill="#1F2937"/>
-  <rect x="69" y="4" width="10" height="3" fill="#1F2937"/>
-  <rect x="69" y="14" width="10" height="3" fill="#1F2937"/>
-  <rect x="76" y="4" width="3" height="24" fill="#1F2937"/>
-
-  <!-- C -->
-  <rect x="84" y="4" width="3" height="24" fill="#1F2937"/>
-  <rect x="87" y="4" width="10" height="3" fill="#1F2937"/>
-  <rect x="87" y="25" width="10" height="3" fill="#1F2937"/>
-
-  <!-- L -->
-  <rect x="102" y="4" width="3" height="24" fill="#1F2937"/>
-  <rect x="105" y="25" width="8" height="3" fill="#1F2937"/>
-
-  <!-- E -->
-  <rect x="118" y="4" width="3" height="24" fill="#1F2937"/>
-  <rect x="121" y="4" width="10" height="3" fill="#1F2937"/>
-  <rect x="121" y="14" width="8" height="3" fill="#1F2937"/>
-  <rect x="121" y="25" width="10" height="3" fill="#1F2937"/>
-
-  <!-- A (AI) -->
-  <rect x="136" y="4" width="3" height="24" fill="#3B82F6"/>
-  <rect x="139" y="4" width="10" height="3" fill="#3B82F6"/>
-  <rect x="139" y="14" width="10" height="3" fill="#3B82F6"/>
-  <rect x="146" y="4" width="3" height="24" fill="#3B82F6"/>
-
-  <!-- I (AI) -->
-  <rect x="154" y="4" width="3" height="24" fill="#3B82F6"/>
-</g>
+  <!-- AI CLI in indigo -->
+  <g fill="url(#indigoLight)" fill-rule="evenodd">
+    <path d="M1 0 h2 v1 h1 v4 h-1 v-2 h-2 v2 h-1 v-4 h1 v-1 z M1 2 h2 v-1 h-2 z" transform="translate(90,6) scale(2)"/>
+    <path d="M0 0 h1 v5 h-1 z" transform="translate(100,6) scale(2)"/>
+    <rect x="106" y="9" width="2" height="2" opacity="0.4"/>
+    <path d="M1 0 h3 v1 h-2 v3 h2 v1 h-3 v-1 h-1 v-3 h1 z" transform="translate(112,6) scale(2)"/>
+    <path d="M0 0 h1 v4 h3 v1 h-4 z" transform="translate(122,6) scale(2)"/>
+    <path d="M0 0 h1 v5 h-1 z" transform="translate(132,6) scale(2)"/>
+  </g>
 </svg>

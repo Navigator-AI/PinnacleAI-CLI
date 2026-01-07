@@ -1,56 +1,34 @@
-<svg width="180" height="24" viewBox="0 0 180 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-<!-- P -->
-<rect x="3" y="3" width="2" height="18" fill="#E5E7EB"/>
-<rect x="5" y="3" width="8" height="2" fill="#E5E7EB"/>
-<rect x="11" y="5" width="2" height="5" fill="#E5E7EB"/>
-<rect x="5" y="10" width="8" height="2" fill="#E5E7EB"/>
+<svg width="600" height="100" viewBox="0 0 150 24" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+  <defs>
+    <linearGradient id="purpleGrad" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0%" stop-color="#A78BFA"/>
+      <stop offset="100%" stop-color="#8B5CF6"/>
+    </linearGradient>
+    <linearGradient id="lightGray" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="50%" stop-color="#F9FAFB"/>
+      <stop offset="50%" stop-color="#D1D5DB"/>
+    </linearGradient>
+  </defs>
 
-<!-- I -->
-<rect x="17" y="3" width="2" height="18" fill="#E5E7EB"/>
+  <!-- PINNACLE in light gray -->
+  <g fill="url(#lightGray)" fill-rule="evenodd">
+    <path transform="translate(15,6) scale(2)" d="M 0 0 h 4 v 3 h -3 v 2 h -1 v -5 z M 1 1 h 2 v 1 h -2 z"/>
+    <path d="M0 0 h1 v5 h-1 z" transform="translate(25,6) scale(2)"/>
+    <path d="M0 0 h1 v1 h1 v1 h1 v-2 h1 v5 h-1 v-1 h-1 v-1 h-1 v2 h-1 z" transform="translate(29,6) scale(2)"/>
+    <path d="M0 0 h1 v1 h1 v1 h1 v-2 h1 v5 h-1 v-1 h-1 v-1 h-1 v2 h-1 z" transform="translate(39,6) scale(2)"/>
+    <path d="M1 0 h2 v1 h1 v4 h-1 v-2 h-2 v2 h-1 v-4 h1 v-1 z M1 2 h2 v-1 h-2 z" transform="translate(49,6) scale(2)"/>
+    <path d="M1 0 h3 v1 h-2 v3 h2 v1 h-3 v-1 h-1 v-3 h1 z" transform="translate(59,6) scale(2)"/>
+    <path d="M0 0 h1 v4 h3 v1 h-4 z" transform="translate(69,6) scale(2)"/>
+    <path d="M0 0 h4 v1 h-3 v1 h2 v1 h-2 v1 h3 v1 h-4 z" transform="translate(79,6) scale(2)"/>
+  </g>
 
-<!-- N -->
-<rect x="23" y="3" width="2" height="18" fill="#E5E7EB"/>
-<rect x="25" y="7" width="2" height="2" fill="#E5E7EB"/>
-<rect x="27" y="11" width="2" height="2" fill="#E5E7EB"/>
-<rect x="29" y="15" width="2" height="2" fill="#E5E7EB"/>
-<rect x="31" y="3" width="2" height="18" fill="#E5E7EB"/>
-
-<!-- N -->
-<rect x="37" y="3" width="2" height="18" fill="#E5E7EB"/>
-<rect x="39" y="7" width="2" height="2" fill="#E5E7EB"/>
-<rect x="41" y="11" width="2" height="2" fill="#E5E7EB"/>
-<rect x="43" y="15" width="2" height="2" fill="#E5E7EB"/>
-<rect x="45" y="3" width="2" height="18" fill="#E5E7EB"/>
-
-<!-- A -->
-<rect x="51" y="3" width="2" height="18" fill="#E5E7EB"/>
-<rect x="53" y="3" width="8" height="2" fill="#E5E7EB"/>
-<rect x="53" y="10" width="8" height="2" fill="#E5E7EB"/>
-<rect x="59" y="3" width="2" height="18" fill="#E5E7EB"/>
-
-<!-- C -->
-<rect x="65" y="3" width="2" height="18" fill="#E5E7EB"/>
-<rect x="67" y="3" width="8" height="2" fill="#E5E7EB"/>
-<rect x="67" y="19" width="8" height="2" fill="#E5E7EB"/>
-
-<!-- L -->
-<rect x="79" y="3" width="2" height="18" fill="#E5E7EB"/>
-<rect x="81" y="19" width="6" height="2" fill="#E5E7EB"/>
-
-<!-- E -->
-<rect x="91" y="3" width="2" height="18" fill="#E5E7EB"/>
-<rect x="93" y="3" width="8" height="2" fill="#E5E7EB"/>
-<rect x="93" y="10" width="6" height="2" fill="#E5E7EB"/>
-<rect x="93" y="19" width="8" height="2" fill="#E5E7EB"/>
-
-<!-- Space -->
-
-<!-- A (AI) -->
-<rect x="107" y="3" width="2" height="18" fill="#60A5FA"/>
-<rect x="109" y="3" width="8" height="2" fill="#60A5FA"/>
-<rect x="109" y="10" width="8" height="2" fill="#60A5FA"/>
-<rect x="115" y="3" width="2" height="18" fill="#60A5FA"/>
-
-<!-- I (AI) -->
-<rect x="121" y="3" width="2" height="18" fill="#60A5FA"/>
+  <!-- AI CLI in purple -->
+  <g fill="url(#purpleGrad)" fill-rule="evenodd">
+    <path d="M1 0 h2 v1 h1 v4 h-1 v-2 h-2 v2 h-1 v-4 h1 v-1 z M1 2 h2 v-1 h-2 z" transform="translate(90,6) scale(2)"/>
+    <path d="M0 0 h1 v5 h-1 z" transform="translate(100,6) scale(2)"/>
+    <rect x="106" y="9" width="2" height="2" opacity="0.4"/>
+    <path d="M1 0 h3 v1 h-2 v3 h2 v1 h-3 v-1 h-1 v-3 h1 z" transform="translate(112,6) scale(2)"/>
+    <path d="M0 0 h1 v4 h3 v1 h-4 z" transform="translate(122,6) scale(2)"/>
+    <path d="M0 0 h1 v5 h-1 z" transform="translate(132,6) scale(2)"/>
+  </g>
 </svg>

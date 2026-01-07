@@ -1,68 +1,34 @@
-<svg width="500" height="64" viewBox="0 0 500 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-<!-- Logo "P" -->
-<rect x="8" y="8" width="6" height="48" fill="#60A5FA"/>
-<rect x="14" y="8" width="30" height="6" fill="#60A5FA"/>
-<rect x="38" y="14" width="6" height="16" fill="#60A5FA"/>
-<rect x="14" y="30" width="30" height="6" fill="#60A5FA"/>
+<svg width="600" height="100" viewBox="0 0 150 24" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+  <defs>
+    <linearGradient id="purpleGrad" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0%" stop-color="#A78BFA"/>
+      <stop offset="100%" stop-color="#8B5CF6"/>
+    </linearGradient>
+    <linearGradient id="lightGray" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="50%" stop-color="#F9FAFB"/>
+      <stop offset="50%" stop-color="#D1D5DB"/>
+    </linearGradient>
+  </defs>
 
-<!-- Text: PINNACLEAI -->
-<g transform="translate(60, 0)">
-  <!-- P -->
-  <rect x="0" y="8" width="5" height="48" fill="#E5E7EB"/>
-  <rect x="5" y="8" width="20" height="5" fill="#E5E7EB"/>
-  <rect x="20" y="13" width="5" height="15" fill="#E5E7EB"/>
-  <rect x="5" y="28" width="20" height="5" fill="#E5E7EB"/>
+  <!-- PINNACLE in light gray -->
+  <g fill="url(#lightGray)" fill-rule="evenodd">
+    <path transform="translate(15,6) scale(2)" d="M 0 0 h 4 v 3 h -3 v 2 h -1 v -5 z M 1 1 h 2 v 1 h -2 z"/>
+    <path d="M0 0 h1 v5 h-1 z" transform="translate(25,6) scale(2)"/>
+    <path d="M0 0 h1 v1 h1 v1 h1 v-2 h1 v5 h-1 v-1 h-1 v-1 h-1 v2 h-1 z" transform="translate(29,6) scale(2)"/>
+    <path d="M0 0 h1 v1 h1 v1 h1 v-2 h1 v5 h-1 v-1 h-1 v-1 h-1 v2 h-1 z" transform="translate(39,6) scale(2)"/>
+    <path d="M1 0 h2 v1 h1 v4 h-1 v-2 h-2 v2 h-1 v-4 h1 v-1 z M1 2 h2 v-1 h-2 z" transform="translate(49,6) scale(2)"/>
+    <path d="M1 0 h3 v1 h-2 v3 h2 v1 h-3 v-1 h-1 v-3 h1 z" transform="translate(59,6) scale(2)"/>
+    <path d="M0 0 h1 v4 h3 v1 h-4 z" transform="translate(69,6) scale(2)"/>
+    <path d="M0 0 h4 v1 h-3 v1 h2 v1 h-2 v1 h3 v1 h-4 z" transform="translate(79,6) scale(2)"/>
+  </g>
 
-  <!-- I -->
-  <rect x="32" y="8" width="5" height="48" fill="#E5E7EB"/>
-
-  <!-- N -->
-  <rect x="44" y="8" width="5" height="48" fill="#E5E7EB"/>
-  <rect x="49" y="16" width="5" height="5" fill="#E5E7EB"/>
-  <rect x="54" y="24" width="5" height="5" fill="#E5E7EB"/>
-  <rect x="59" y="32" width="5" height="5" fill="#E5E7EB"/>
-  <rect x="64" y="8" width="5" height="48" fill="#E5E7EB"/>
-
-  <!-- N -->
-  <rect x="76" y="8" width="5" height="48" fill="#E5E7EB"/>
-  <rect x="81" y="16" width="5" height="5" fill="#E5E7EB"/>
-  <rect x="86" y="24" width="5" height="5" fill="#E5E7EB"/>
-  <rect x="91" y="32" width="5" height="5" fill="#E5E7EB"/>
-  <rect x="96" y="8" width="5" height="48" fill="#E5E7EB"/>
-
-  <!-- A -->
-  <rect x="108" y="8" width="5" height="48" fill="#E5E7EB"/>
-  <rect x="113" y="8" width="20" height="5" fill="#E5E7EB"/>
-  <rect x="113" y="28" width="20" height="5" fill="#E5E7EB"/>
-  <rect x="128" y="8" width="5" height="48" fill="#E5E7EB"/>
-
-  <!-- C -->
-  <rect x="140" y="8" width="5" height="48" fill="#E5E7EB"/>
-  <rect x="145" y="8" width="20" height="5" fill="#E5E7EB"/>
-  <rect x="145" y="51" width="20" height="5" fill="#E5E7EB"/>
-
-  <!-- L -->
-  <rect x="172" y="8" width="5" height="48" fill="#E5E7EB"/>
-  <rect x="177" y="51" width="15" height="5" fill="#E5E7EB"/>
-
-  <!-- E -->
-  <rect x="199" y="8" width="5" height="48" fill="#E5E7EB"/>
-  <rect x="204" y="8" width="20" height="5" fill="#E5E7EB"/>
-  <rect x="204" y="28" width="15" height="5" fill="#E5E7EB"/>
-  <rect x="204" y="51" width="20" height="5" fill="#E5E7EB"/>
-
-  <!-- Space -->
-
-  <!-- A (AI) -->
-  <rect x="235" y="8" width="5" height="48" fill="#60A5FA"/>
-  <rect x="240" y="8" width="20" height="5" fill="#60A5FA"/>
-  <rect x="240" y="28" width="20" height="5" fill="#60A5FA"/>
-  <rect x="255" y="8" width="5" height="48" fill="#60A5FA"/>
-
-  <!-- I (AI) -->
-  <rect x="267" y="8" width="5" height="48" fill="#60A5FA"/>
-</g>
-
-<!-- CLI label -->
-<text x="385" y="40" font-family="monospace" font-size="24" font-weight="500" fill="#9CA3AF">CLI</text>
+  <!-- AI CLI in purple -->
+  <g fill="url(#purpleGrad)" fill-rule="evenodd">
+    <path d="M1 0 h2 v1 h1 v4 h-1 v-2 h-2 v2 h-1 v-4 h1 v-1 z M1 2 h2 v-1 h-2 z" transform="translate(90,6) scale(2)"/>
+    <path d="M0 0 h1 v5 h-1 z" transform="translate(100,6) scale(2)"/>
+    <rect x="106" y="9" width="2" height="2" opacity="0.4"/>
+    <path d="M1 0 h3 v1 h-2 v3 h2 v1 h-3 v-1 h-1 v-3 h1 z" transform="translate(112,6) scale(2)"/>
+    <path d="M0 0 h1 v4 h3 v1 h-4 z" transform="translate(122,6) scale(2)"/>
+    <path d="M0 0 h1 v5 h-1 z" transform="translate(132,6) scale(2)"/>
+  </g>
 </svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="50" viewBox="0 0 300 50">
+  <defs>
+    <linearGradient id="glassRefraction" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#e0ffff;stop-opacity:0.3" />
+      <stop offset="30%" style="stop-color:#f0ffff;stop-opacity:0.5" />
+      <stop offset="70%" style="stop-color:#e0ffff;stop-opacity:0.3" />
+      <stop offset="100%" style="stop-color:#d0efff;stop-opacity:0.2" />
+    </linearGradient>
+    <linearGradient id="edgeHighlight" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" style="stop-color:#ffffff;stop-opacity:0.7" />
+      <stop offset="25%" style="stop-color:#f0ffff;stop-opacity:0.9" />
+      <stop offset="50%" style="stop-color:#ffffff;stop-opacity:0.5" />
+      <stop offset="75%" style="stop-color:#e0ffff;stop-opacity:0.9" />
+      <stop offset="100%" style="stop-color:#ffffff;stop-opacity:0.7" />
+    </linearGradient>
+    <radialGradient id="lightDispersion" cx="50%" cy="50%" r="60%">
+      <stop offset="0%" style="stop-color:#ffffff;stop-opacity:0.4" />
+      <stop offset="50%" style="stop-color:#d0efff;stop-opacity:0.2" />
+      <stop offset="100%" style="stop-color:#c0dfff;stop-opacity:0.1" />
+    </radialGradient>
+  </defs>
+  <g font-family="monospace" font-weight="bold" font-size="28" text-anchor="middle" alignment-baseline="middle" transform="translate(150, 30)">
+    <text x="0" y="0" fill="url(#glassRefraction)" stroke="none" style="letter-spacing: 0.05em;">pinnacleai cli</text>
+    <text x="0" y="0" fill="url(#lightDispersion)" stroke="none" style="letter-spacing: 0.05em; mix-blend-mode: overlay;">pinnacleai cli</text>
+    <text x="0" y="0" fill="none" stroke="url(#edgeHighlight)" stroke-width="0.5" style="letter-spacing: 0.05em; stroke-opacity: 0.8;">pinnacleai cli</text>
+  </g>
+</svg>

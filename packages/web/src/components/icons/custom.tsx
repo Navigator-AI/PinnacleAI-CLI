@@ -36,16 +36,15 @@ export function IconGemini(props: JSX.SvgSVGAttributes<SVGSVGElement>) {
   )
 }
 
-export function IconOpencode(props: JSX.SvgSVGAttributes<SVGSVGElement>) {
+export function IconPinnacle(props: JSX.SvgSVGAttributes<SVGSVGElement>) {
   return (
-    <svg {...props} viewBox="0 0 70 70" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path
-        fill-rule="evenodd"
-        clip-rule="evenodd"
-        d="M0 13H35V58H0V13ZM26.25 22.1957H8.75V48.701H26.25V22.1957Z"
-        fill="currentColor"
-      />
-      <path d="M43.75 13H70V22.1957H52.5V48.701H70V57.8967H43.75V13Z" fill="currentColor" />
+    <svg {...props} viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      {/* Pinnacle P logo */}
+      <rect x="8" y="8" width="6" height="48" fill="currentColor"/>
+      <rect x="14" y="8" width="30" height="6" fill="currentColor"/>
+      <rect x="38" y="14" width="6" height="16" fill="currentColor"/>
+      <rect x="14" y="30" width="30" height="6" fill="currentColor"/>
+      <path d="M20 14H28V30H20V14Z" fill="currentColor" opacity="0.6"/>
     </svg>
   )
 }

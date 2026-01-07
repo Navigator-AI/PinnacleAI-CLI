@@ -1,0 +1,34 @@
+<svg width="600" height="100" viewBox="0 0 150 24" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+  <defs>
+    <linearGradient id="indigoLight" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#4F46E5"/>
+    </linearGradient>
+    <linearGradient id="slateText" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="50%" stop-color="#475569"/>
+      <stop offset="50%" stop-color="#64748B"/>
+    </linearGradient>
+  </defs>
+
+  <!-- PINNACLE in slate -->
+  <g fill="url(#slateText)" fill-rule="evenodd">
+    <path transform="translate(15,6) scale(2)" d="M 0 0 h 4 v 3 h -3 v 2 h -1 v -5 z M 1 1 h 2 v 1 h -2 z"/>
+    <path d="M0 0 h1 v5 h-1 z" transform="translate(25,6) scale(2)"/>
+    <path d="M0 0 h1 v1 h1 v1 h1 v-2 h1 v5 h-1 v-1 h-1 v-1 h-1 v2 h-1 z" transform="translate(29,6) scale(2)"/>
+    <path d="M0 0 h1 v1 h1 v1 h1 v-2 h1 v5 h-1 v-1 h-1 v-1 h-1 v2 h-1 z" transform="translate(39,6) scale(2)"/>
+    <path d="M1 0 h2 v1 h1 v4 h-1 v-2 h-2 v2 h-1 v-4 h1 v-1 z M1 2 h2 v-1 h-2 z" transform="translate(49,6) scale(2)"/>
+    <path d="M1 0 h3 v1 h-2 v3 h2 v1 h-3 v-1 h-1 v-3 h1 z" transform="translate(59,6) scale(2)"/>
+    <path d="M0 0 h1 v4 h3 v1 h-4 z" transform="translate(69,6) scale(2)"/>
+    <path d="M0 0 h4 v1 h-3 v1 h2 v1 h-2 v1 h3 v1 h-4 z" transform="translate(79,6) scale(2)"/>
+  </g>
+
+  <!-- AI CLI in indigo -->
+  <g fill="url(#indigoLight)" fill-rule="evenodd">
+    <path d="M1 0 h2 v1 h1 v4 h-1 v-2 h-2 v2 h-1 v-4 h1 v-1 z M1 2 h2 v-1 h-2 z" transform="translate(90,6) scale(2)"/>
+    <path d="M0 0 h1 v5 h-1 z" transform="translate(100,6) scale(2)"/>
+    <rect x="106" y="9" width="2" height="2" opacity="0.4"/>
+    <path d="M1 0 h3 v1 h-2 v3 h2 v1 h-3 v-1 h-1 v-3 h1 z" transform="translate(112,6) scale(2)"/>
+    <path d="M0 0 h1 v4 h3 v1 h-4 z" transform="translate(122,6) scale(2)"/>
+    <path d="M0 0 h1 v5 h-1 z" transform="translate(132,6) scale(2)"/>
+  </g>
+</svg>

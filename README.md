@@ -21,7 +21,6 @@
   </picture>
 </p>
 
-[![PinnacleAI Terminal UI](packages/console/app/src/asset/lander/screenshot-splash.png)](https://github.com/Yaswanth-ampolu/pinnacleai-cli)
 
 ---
 

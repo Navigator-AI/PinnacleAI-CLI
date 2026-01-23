@@ -5,8 +5,8 @@ set -e
 
 # Configuration
 REPO="Yaswanth-ampolu/pinnacleai-cli"
-TAG="v1.0.200"
-RELEASE_NAME="v1.0.200 - AI-Powered Prompt Improvement Feature"
+TAG="v1.0.201"
+RELEASE_NAME="v1.0.201 - Performance & Documentation Update"
 DIST_DIR="packages/pinnacle/dist"
 
 # Check if GITHUB_TOKEN is set
@@ -23,46 +23,110 @@ echo "Creating GitHub release $TAG..."
 RELEASE_NOTES=$(cat <<'EOF'
 ## 🚀 What's New
 
-### ✨ AI-Powered Prompt Improvement Feature
-Press **Alt+I** while typing a prompt to enhance it with AI before submission!
+### ⚡ Performance Improvements
+- **65% smaller logo files**: Optimized glassmorphic logo SVGs from 1.9MB to 675KB each using SVGO
+- Faster load times for web console and desktop app
+- Improved visual asset compression across the board
 
-**How it works:**
-1. Type your prompt in the input box
-2. Press **Alt+I** (or **Option+I** on Mac)
-3. AI improves your prompt using your connected model
-4. Choose to **Accept**, **Edit**, or **Cancel** the improved version
+### 📚 Comprehensive UI Documentation
+Added extensive documentation for customizing PinnacleAI's UI:
+- **TUI Customization Guide** - Complete guide for terminal interface theming and customization
+- **Web/Desktop UI Guide** - In-depth documentation for graphical interface customization
+- **Quick Reference** - Practical examples and copy-paste snippets
+- **37 Built-in TUI Themes** documented (dracula, tokyonight, nord, gruvbox, catppuccin, etc.)
 
-**Features:**
-- 🤖 Uses your currently connected AI model (Anthropic, OpenAI, etc.)
-- 📜 Scrollable dialog for long improved prompts
-- ⌨️ Quick keyboard shortcuts: a (accept), e (edit), c or Esc (cancel)
-- 💡 Visual hint showing "alt+i improve" in the input area
-- 🧹 Automatic cleanup of temporary sessions
+### 🎨 Enhanced Visual Branding
+- Showcased glassmorphic ornate logo in README files
+- Theme-aware logos for both dark and light modes
+- Improved brand asset organization
 
-### 🎨 Updated Branding
-- Consistent **PINNACLEAI CLI** branding across TUI and help text
-- Updated ASCII logo throughout the application
+### 🧹 GitHub Actions Cleanup
+- Streamlined CI/CD workflows
+- Backed up unused workflows for future use
+- Kept only essential automation active
 
-## 🐛 Bug Fixes
-- Fixed invalid parentID field in user messages
+### 📦 Windows Build Support
+- Full Windows x64 support with `pinnacle.exe`
+- Cross-platform builds for all major platforms:
+  - **Windows**: x64 (+ baseline)
+  - **macOS**: Apple Silicon (arm64), Intel (x64)
+  - **Linux**: x64, arm64 (glibc + musl variants)
 
 ## 📦 Installation
 
-### Quick Install (Linux/macOS)
+### Quick Install Script
 \`\`\`bash
+# Linux/macOS
 curl -fsSL https://raw.githubusercontent.com/Yaswanth-ampolu/pinnacleai-cli/dev/install.sh | bash
+
+# Windows (PowerShell)
+# Download pinnacle.exe from releases and add to PATH
+\`\`\`
+
+### Package Managers
+\`\`\`bash
+npm i -g @pinnacle-cli/core
+bun install -g @pinnacle-cli/core
+pnpm add -g @pinnacle-cli/core
+yarn global add @pinnacle-cli/core
 \`\`\`
 
 ### Manual Installation
 Download the appropriate binary for your platform below, extract, and add to PATH
 
-### Usage
+## 📚 Documentation
+
+### New Documentation Files
+- [UI Documentation Index](https://github.com/Yaswanth-ampolu/pinnacleai-cli/blob/dev/documentation/00-ui-documentation-index.md)
+- [UI Customization Guide](https://github.com/Yaswanth-ampolu/pinnacleai-cli/blob/dev/documentation/08-ui-customization-guide.md)
+- [UI Quick Reference](https://github.com/Yaswanth-ampolu/pinnacleai-cli/blob/dev/documentation/09-ui-quick-reference.md)
+- [TUI Customization Guide](https://github.com/Yaswanth-ampolu/pinnacleai-cli/blob/dev/documentation/10-tui-customization-guide.md)
+
+### Existing Documentation
+- [Prompt Improvement Feature](https://github.com/Yaswanth-ampolu/pinnacleai-cli/blob/dev/documentation/PROMPT_IMPROVEMENT_FEATURE.md)
+- [Project Overview](https://github.com/Yaswanth-ampolu/pinnacleai-cli/blob/dev/documentation/01-project-overview.md)
+
+## 🎨 Customization Examples
+
+### Change TUI Theme
 \`\`\`bash
+# Run pinnacle
 pinnacle
+
+# Press Ctrl+X
+# Type "Switch theme"
+# Choose from 37 themes!
 \`\`\`
 
-## 📚 Documentation
-- [Prompt Improvement Feature Guide](https://github.com/Yaswanth-ampolu/pinnacleai-cli/blob/dev/documentation/PROMPT_IMPROVEMENT_FEATURE.md)
+### Create Custom TUI Theme
+\`\`\`bash
+mkdir -p .pinnacle/themes
+# Create your-theme.json following the guide
+\`\`\`
+
+See the [TUI Customization Guide](https://github.com/Yaswanth-ampolu/pinnacleai-cli/blob/dev/documentation/10-tui-customization-guide.md) for details!
+
+## 🔧 Platform Support
+
+| Platform | Architecture | Binary Name |
+|----------|-------------|-------------|
+| Windows | x64 | `pinnacle.exe` |
+| Windows | x64 (baseline) | `pinnacle.exe` |
+| macOS | Apple Silicon (arm64) | `pinnacle` |
+| macOS | Intel (x64) | `pinnacle` |
+| Linux | x64 (glibc) | `pinnacle` |
+| Linux | arm64 (glibc) | `pinnacle` |
+| Linux | x64 (musl) | `pinnacle` |
+| Linux | arm64 (musl) | `pinnacle` |
+
+## 🐛 Previous Updates (v1.0.200)
+- ✨ AI-Powered Prompt Improvement (Alt+I)
+- 🎨 Updated branding
+- 🐛 Fixed invalid parentID field in user messages
+
+---
+
+**Full Changelog**: https://github.com/Yaswanth-ampolu/pinnacleai-cli/compare/v1.0.200...v1.0.201
 EOF
 )
 

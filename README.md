@@ -41,6 +41,26 @@ PinnacleAI is an intelligent CLI tool that provides AI-powered coding assistance
 
 ### Installation
 
+#### Quick Install (Recommended)
+
+**Single User Installation:**
+```bash
+# Linux/macOS - Installs to ~/.pinnacle/bin
+curl -fsSL https://raw.githubusercontent.com/Yaswanth-ampolu/pinnacleai-cli/dev/install.sh | bash
+```
+
+**System-Wide Installation (All Users):**
+```bash
+# Linux/macOS - Installs to /usr/local/bin (requires sudo)
+# Recommended for servers with multiple users
+curl -fsSL https://raw.githubusercontent.com/Yaswanth-ampolu/pinnacleai-cli/dev/install-system.sh | sudo bash
+```
+
+**Windows:**
+1. Download `pinnacle-cli-windows-x64.tar.gz` from [Releases](https://github.com/Yaswanth-ampolu/pinnacleai-cli/releases)
+2. Extract to get `pinnacle.exe`
+3. Add to PATH
+
 #### Via Package Managers
 
 ```bash
@@ -55,6 +75,31 @@ pnpm add -g @pinnacle-cli/core
 
 # Yarn
 yarn global add @pinnacle-cli/core
+```
+
+#### From Binary Releases
+
+Download pre-built binaries from [Releases](https://github.com/Yaswanth-ampolu/pinnacleai-cli/releases):
+
+| Platform | Architecture | Download |
+|----------|--------------|----------|
+| **Windows** | x64 | `pinnacle-cli-windows-x64.tar.gz` |
+| **macOS** | Apple Silicon (M1/M2/M3) | `pinnacle-cli-darwin-arm64.tar.gz` |
+| **macOS** | Intel | `pinnacle-cli-darwin-x64.tar.gz` |
+| **Linux** | x64 (glibc) | `pinnacle-cli-linux-x64.tar.gz` |
+| **Linux** | arm64 (glibc) | `pinnacle-cli-linux-arm64.tar.gz` |
+| **Linux** | x64 (musl/Alpine) | `pinnacle-cli-linux-x64-musl.tar.gz` |
+
+After downloading, extract and add to PATH:
+```bash
+# Extract
+tar -xzf pinnacle-cli-*.tar.gz
+
+# Move to PATH
+sudo mv pinnacle-cli-*/bin/pinnacle /usr/local/bin/
+
+# Or for single user
+mv pinnacle-cli-*/bin/pinnacle ~/.local/bin/
 ```
 
 #### From Source
@@ -163,6 +208,31 @@ bun run build
 # Run tests
 bun test
 ```
+
+---
+
+### Documentation
+
+Comprehensive guides available in the [`documentation/`](./documentation/) directory:
+
+#### User Guides
+- **[UI Documentation Index](./documentation/00-ui-documentation-index.md)** - Master guide for all UI customization
+- **[UI Customization Guide](./documentation/08-ui-customization-guide.md)** - Web/Desktop UI customization
+- **[UI Quick Reference](./documentation/09-ui-quick-reference.md)** - Practical examples and code snippets
+- **[TUI Customization Guide](./documentation/10-tui-customization-guide.md)** - Terminal interface theming (37 built-in themes!)
+- **[Prompt Improvement Feature](./documentation/PROMPT_IMPROVEMENT_FEATURE.md)** - AI-powered prompt enhancement with Alt+I
+
+#### Installation & Deployment
+- **[Release Guide](./RELEASE_GUIDE.md)** - Creating releases and building binaries
+- **[System Installation Permissions](./SYSTEM_INSTALL_PERMISSIONS.md)** - Multi-user server installation guide
+
+#### Developer Guides
+- **[Project Overview](./documentation/01-project-overview.md)** - Architecture and structure
+- **[Build System](./documentation/02-build-system.md)** - Build process and tooling
+- **[CLI Architecture](./documentation/03-cli-architecture.md)** - Command-line interface design
+- **[AI Providers](./documentation/04-ai-providers.md)** - Multi-provider support
+- **[Implementation Guide](./documentation/06-implementation-guide.md)** - Development workflow
+- **[Technical Analysis](./documentation/07-technical-analysis.md)** - In-depth technical details
 
 ---
 

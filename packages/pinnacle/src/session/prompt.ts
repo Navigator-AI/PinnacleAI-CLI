@@ -1146,7 +1146,8 @@ export namespace SessionPrompt {
       })
     }
     const wasPlan = input.messages.some((msg) => msg.info.role === "assistant" && msg.info.agent === "plan")
-    if (wasPlan && input.agent.name === "build") {
+    const buildLikeAgents = ["build", "context", "triage", "docs"]
+    if (wasPlan && buildLikeAgents.includes(input.agent.name)) {
       userMessage.parts.push({
         id: Identifier.ascending("part"),
         messageID: userMessage.info.id,

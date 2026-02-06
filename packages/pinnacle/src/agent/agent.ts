@@ -11,9 +11,50 @@ const log = Log.create({ service: "agent" })
 
 import PROMPT_GENERATE from "./generate.txt"
 import PROMPT_COMPACTION from "./prompt/compaction.txt"
+import PROMPT_CONTEXT from "./prompt/context.txt"
 import PROMPT_EXPLORE from "./prompt/explore.txt"
 import PROMPT_SUMMARY from "./prompt/summary.txt"
 import PROMPT_TITLE from "./prompt/title.txt"
+
+/** Bash permission rules for read-only stage (Context Stage 1, Plan mode) */
+export const PLAN_BASH_PERMISSION: Record<string, string> = {
+  "cut*": "allow",
+  "diff*": "allow",
+  "du*": "allow",
+  "file *": "allow",
+  "find * -delete*": "ask",
+  "find * -exec*": "ask",
+  "find * -fprint*": "ask",
+  "find * -fls*": "ask",
+  "find * -fprintf*": "ask",
+  "find * -ok*": "ask",
+  "find *": "allow",
+  "git diff*": "allow",
+  "git log*": "allow",
+  "git show*": "allow",
+  "git status*": "allow",
+  "git branch": "allow",
+  "git branch -v": "allow",
+  "grep*": "allow",
+  "head*": "allow",
+  "less*": "allow",
+  "ls*": "allow",
+  "more*": "allow",
+  "pwd*": "allow",
+  "rg*": "allow",
+  "sort --output=*": "ask",
+  "sort -o *": "ask",
+  "sort*": "allow",
+  "stat*": "allow",
+  "tail*": "allow",
+  "tree -o *": "ask",
+  "tree*": "allow",
+  "uniq*": "allow",
+  "wc*": "allow",
+  "whereis*": "allow",
+  "which*": "allow",
+  "*": "ask",
+}
 
 export namespace Agent {
   export const Info = z
@@ -142,6 +183,31 @@ export namespace Agent {
         tools: {
           ...defaultTools,
         },
+        mode: "primary",
+        native: true,
+      },
+      context: {
+        name: "context",
+        tools: { ...defaultTools },
+        options: {},
+        permission: agentPermission,
+        mode: "primary",
+        native: true,
+        prompt: PROMPT_CONTEXT,
+      },
+      triage: {
+        name: "triage",
+        tools: { ...defaultTools },
+        options: {},
+        permission: agentPermission,
+        mode: "primary",
+        native: true,
+      },
+      docs: {
+        name: "docs",
+        tools: { ...defaultTools },
+        options: {},
+        permission: agentPermission,
         mode: "primary",
         native: true,
       },

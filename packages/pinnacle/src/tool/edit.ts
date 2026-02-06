@@ -16,6 +16,14 @@ import { FileTime } from "../file/time"
 import { Filesystem } from "../util/filesystem"
 import { Instance } from "../project/instance"
 import { Agent } from "../agent/agent"
+import {
+  getContextStage,
+  getProjectsPath,
+  isContextFilePath,
+  isInsideContextFolder,
+  isReadOnlyContextFile,
+  isValidProjectPath,
+} from "../agent/context-plan"
 import { Snapshot } from "@/snapshot"
 
 const MAX_DIAGNOSTICS_PER_FILE = 20
@@ -44,6 +52,36 @@ export const EditTool = Tool.define("edit", {
     const agent = await Agent.get(ctx.agent)
 
     const filePath = path.isAbsolute(params.filePath) ? params.filePath : path.join(Instance.directory, params.filePath)
+
+    // Context mode: context files in .context/, project files in cwd (outside .context)
+    if (agent.name === "context") {
+      const stage = await getContextStage()
+      const targetsContextFile = isContextFilePath(filePath) && isInsideContextFolder(filePath)
+
+      if (targetsContextFile) {
+        if (stage === 1) {
+          throw new Error(
+            "Context Stage 1: You must create all four context files in .context/ before any edits. No edits are allowed until all four exist.",
+          )
+        }
+        if (isReadOnlyContextFile(filePath)) {
+          throw new Error(
+            "Context Stage 2: The plan file (*_plan.md) cannot be modified. Structure, execution, and history files may be updated to reflect changes.",
+          )
+        }
+      } else {
+        if (stage === 1) {
+          throw new Error(
+            "Context Stage 1: You must create all four context files in .context/ before any edits. No project file edits are allowed until all four exist.",
+          )
+        }
+        if (!isValidProjectPath(filePath)) {
+          throw new Error(
+            `Context mode: Project files must be inside the projects/ folder. Path must be under ${getProjectsPath()}`,
+          )
+        }
+      }
+    }
     if (!Filesystem.contains(Instance.directory, filePath)) {
       const parentDir = path.dirname(filePath)
       if (agent.permission.external_directory === "ask") {

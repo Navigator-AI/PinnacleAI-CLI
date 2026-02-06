@@ -686,6 +686,9 @@ export namespace Config {
         .object({
           build: Agent.optional(),
           plan: Agent.optional(),
+          context: Agent.optional(),
+          triage: Agent.optional(),
+          docs: Agent.optional(),
         })
         .catchall(Agent)
         .optional()
@@ -695,6 +698,9 @@ export namespace Config {
           // primary
           plan: Agent.optional(),
           build: Agent.optional(),
+          context: Agent.optional(),
+          triage: Agent.optional(),
+          docs: Agent.optional(),
           // subagent
           general: Agent.optional(),
           explore: Agent.optional(),

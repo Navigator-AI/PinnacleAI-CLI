@@ -1,5 +1,6 @@
 import z from "zod"
 import * as path from "path"
+import fs from "fs/promises"
 import { Tool } from "./tool"
 import { LSP } from "../lsp"
 import { Permission } from "../permission"
@@ -10,6 +11,15 @@ import { FileTime } from "../file/time"
 import { Filesystem } from "../util/filesystem"
 import { Instance } from "../project/instance"
 import { Agent } from "../agent/agent"
+import {
+  getContextPath,
+  getContextStage,
+  getProjectsPath,
+  isContextFilePath,
+  isInsideContextFolder,
+  isReadOnlyContextFile,
+  isValidProjectPath,
+} from "../agent/context-plan"
 
 const MAX_DIAGNOSTICS_PER_FILE = 20
 const MAX_PROJECT_DIAGNOSTICS_FILES = 5
@@ -24,6 +34,42 @@ export const WriteTool = Tool.define("write", {
     const agent = await Agent.get(ctx.agent)
 
     const filepath = path.isAbsolute(params.filePath) ? params.filePath : path.join(Instance.directory, params.filePath)
+
+    // Context mode: context files in .context/, project files in cwd (outside .context)
+    if (agent.name === "context") {
+      const stage = await getContextStage()
+      const targetsContextFile = isContextFilePath(filepath)
+
+      if (targetsContextFile) {
+        // Context files must be inside .context/
+        if (!isInsideContextFolder(filepath)) {
+          throw new Error(
+            `Context mode: Context artifacts (plan, structure, execution, history) must be in .context/. Path must be under ${getContextPath()}`,
+          )
+        }
+        if (stage === 1) {
+          // Stage 1: only context files allowed
+        } else {
+          if (isReadOnlyContextFile(filepath)) {
+            throw new Error(
+              "Context Stage 2: The plan file (*_plan.md) cannot be modified. Structure, execution, and history files may be updated to reflect changes.",
+            )
+          }
+        }
+      } else {
+        // Project files must be in cwd but NOT in .context/
+        if (stage === 1) {
+          throw new Error(
+            "Context Stage 1: You must create the four context files in .context/ first: *_plan.md, *_structure.md, *_execution.md, *_history.md. No project files may be written until all four exist.",
+          )
+        }
+        if (!isValidProjectPath(filepath)) {
+          throw new Error(
+            `Context mode: Project files must be created inside the projects/ folder. Path must be under ${getProjectsPath()}. Create the projects folder if it doesn't exist.`,
+          )
+        }
+      }
+    }
     if (!Filesystem.contains(Instance.directory, filepath)) {
       const parentDir = path.dirname(filepath)
       if (agent.permission.external_directory === "ask") {
@@ -56,6 +102,12 @@ export const WriteTool = Tool.define("write", {
     const file = Bun.file(filepath)
     const exists = await file.exists()
     if (exists) await FileTime.assert(ctx.sessionID, filepath)
+
+    // Context mode: ensure .context or projects folder and parent dirs exist
+    if (agent.name === "context") {
+      const parentDir = path.dirname(filepath)
+      await fs.mkdir(parentDir, { recursive: true })
+    }
 
     if (agent.permission.edit === "ask")
       await Permission.ask({

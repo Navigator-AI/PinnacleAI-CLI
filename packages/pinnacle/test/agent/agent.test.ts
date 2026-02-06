@@ -14,6 +14,9 @@ test("loads built-in agents when no custom agents configured", async () => {
       const names = agents.map((a) => a.name)
       expect(names).toContain("build")
       expect(names).toContain("plan")
+      expect(names).toContain("context")
+      expect(names).toContain("triage")
+      expect(names).toContain("docs")
     },
   })
 })
@@ -62,6 +65,9 @@ test("throws error when all primary agents are disabled", async () => {
           agent: {
             build: { disable: true },
             plan: { disable: true },
+            context: { disable: true },
+            triage: { disable: true },
+            docs: { disable: true },
           },
         }),
       )
@@ -129,6 +135,9 @@ Custom primary agent`,
           agent: {
             build: { disable: true },
             plan: { disable: true },
+            context: { disable: true },
+            triage: { disable: true },
+            docs: { disable: true },
           },
         }),
       )

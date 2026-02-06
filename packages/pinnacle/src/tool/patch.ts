@@ -8,6 +8,14 @@ import { Bus } from "../bus"
 import { FileWatcher } from "../file/watcher"
 import { Instance } from "../project/instance"
 import { Agent } from "../agent/agent"
+import {
+  getContextStage,
+  getProjectsPath,
+  isContextFilePath,
+  isInsideContextFolder,
+  isReadOnlyContextFile,
+  isValidProjectPath,
+} from "../agent/context-plan"
 import { Patch } from "../patch"
 import { Filesystem } from "../util/filesystem"
 import { createTwoFilesPatch } from "diff"
@@ -148,6 +156,40 @@ export const PatchTool = Tool.define("patch", {
 
           totalDiff += deleteDiff + "\n"
           break
+      }
+    }
+
+    // Context mode: context files in .context/, project files in cwd (outside .context)
+    if (agent.name === "context") {
+      const stage = await getContextStage()
+      if (stage === 1) {
+        throw new Error(
+          "Context Stage 1: You must create all four context files in .context/ before any patches. No patches are allowed until all four exist.",
+        )
+      }
+      for (const c of fileChanges) {
+        const isContextFile = isContextFilePath(c.filePath) && isInsideContextFolder(c.filePath)
+        const isProjectFile = isValidProjectPath(c.filePath)
+        if (isContextFile) {
+          if (isReadOnlyContextFile(c.filePath)) {
+            throw new Error(
+              "Context Stage 2: The plan file (*_plan.md) cannot be modified. Structure, execution, and history files may be updated to reflect changes.",
+            )
+          }
+        } else if (!isProjectFile) {
+          throw new Error(
+            `Context mode: Project files must be inside the projects/ folder. Path must be under ${getProjectsPath()}`,
+          )
+        }
+        if (c.movePath) {
+          const moveIsContext = isContextFilePath(c.movePath) && isInsideContextFolder(c.movePath)
+          const moveIsProject = isValidProjectPath(c.movePath)
+          if (!moveIsContext && !moveIsProject) {
+            throw new Error(
+              `Context mode: Patched file destinations must be in projects/ or .context/.`,
+            )
+          }
+        }
       }
     }
 

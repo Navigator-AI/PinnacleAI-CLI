@@ -6,7 +6,8 @@ import { Log } from "../util/log"
 import { Instance } from "../project/instance"
 import { lazy } from "@/util/lazy"
 import { Language } from "web-tree-sitter"
-import { Agent } from "@/agent/agent"
+import { Agent, PLAN_BASH_PERMISSION } from "@/agent/agent"
+import { getContextStage } from "@/agent/context-plan"
 import { $ } from "bun"
 import { Filesystem } from "@/util/filesystem"
 import { Wildcard } from "@/util/wildcard"
@@ -113,7 +114,14 @@ export const BashTool = Tool.define("bash", async () => {
 
       await checkExternalDirectory(cwd)
 
-      const permissions = agent.permission.bash
+      // Context Stage 1: use read-only bash permission (plan before build)
+      let permissions = agent.permission.bash
+      if (agent.name === "context") {
+        const stage = await getContextStage()
+        if (stage === 1) {
+          permissions = PLAN_BASH_PERMISSION as typeof agent.permission.bash
+        }
+      }
 
       const askPatterns = new Set<string>()
       for (const node of tree.rootNode.descendantsOfType("command")) {

@@ -1,6 +1,7 @@
 # Comprehensive Test Prompts for Auto-Continuation
 
 ## Test 1: Todo-Heavy Multi-Step Project (RECOMMENDED START)
+
 ```
 Create a complete REST API for a task management system with the following:
 1. Python FastAPI backend with SQLite database
@@ -16,6 +17,7 @@ The API should run on port 3719 and include proper error handling.
 ```
 
 **Expected behavior:**
+
 - Should create TodoWrite with 8+ subtasks
 - Should work through each todo automatically
 - Should use Write, Bash, Read tools repeatedly
@@ -25,6 +27,7 @@ The API should run on port 3719 and include proper error handling.
 ---
 
 ## Test 2: Complex File Operations
+
 ```
 Refactor an existing codebase:
 1. Find all Python files in current directory
@@ -37,6 +40,7 @@ Refactor an existing codebase:
 ```
 
 **Tests:**
+
 - Multiple Glob/Grep operations
 - Many Read operations
 - Many Edit operations
@@ -46,6 +50,7 @@ Refactor an existing codebase:
 ---
 
 ## Test 3: Planning + Execution Mix
+
 ```
 I need to build a web scraper that:
 - Scrapes Hacker News front page every hour
@@ -59,6 +64,7 @@ Plan this out first, then implement it completely.
 ```
 
 **Tests:**
+
 - Should create plan (TodoWrite)
 - Should transition from planning to execution
 - Mix of thinking, planning, and tool execution
@@ -67,6 +73,7 @@ Plan this out first, then implement it completely.
 ---
 
 ## Test 4: Extended Thinking Scenario
+
 ```
 Analyze the following architectural problem and propose 3 different solutions:
 
@@ -86,6 +93,7 @@ Then implement the best solution with configuration files and setup scripts.
 ```
 
 **Tests:**
+
 - Extended thinking (multiple end_turn continuations)
 - Complex analysis before coding
 - Should continue through thinking phases
@@ -94,12 +102,14 @@ Then implement the best solution with configuration files and setup scripts.
 ---
 
 ## Test 5: Rapid Tool Chaining
+
 ```
 Quick task: Create a simple calculator web app with HTML, CSS, and JavaScript.
 Make it look nice with gradient background and buttons. Test it by opening in browser.
 ```
 
 **Tests:**
+
 - Fast tool succession (Write→Write→Write→Bash)
 - Should NOT pause between quick tools
 - Minimal thinking, maximum execution
@@ -107,6 +117,7 @@ Make it look nice with gradient background and buttons. Test it by opening in br
 ---
 
 ## Test 6: Error Recovery
+
 ```
 Create a Python script that:
 1. Connects to a database at localhost:5432
@@ -118,6 +129,7 @@ If PostgreSQL is not running, detect it and provide installation instructions.
 ```
 
 **Tests:**
+
 - Tool failure handling (Bash might fail)
 - Should continue after errors
 - Should adapt based on tool results
@@ -125,6 +137,7 @@ If PostgreSQL is not running, detect it and provide installation instructions.
 ---
 
 ## Test 7: Mixed Todo + Extended Thinking
+
 ```
 I want to optimize my codebase for performance.
 
@@ -139,6 +152,7 @@ Then create a detailed optimization plan and implement the top 5 improvements.
 ```
 
 **Tests:**
+
 - Thinking + TodoWrite
 - Analysis phase → Planning phase → Execution phase
 - Should flow through all phases without stopping
@@ -146,6 +160,7 @@ Then create a detailed optimization plan and implement the top 5 improvements.
 ---
 
 ## Test 8: Massive File Creation
+
 ```
 Create a full e-commerce website starter template with:
 - Frontend: React + TypeScript + Tailwind CSS
@@ -157,6 +172,7 @@ Create a full e-commerce website starter template with:
 ```
 
 **Tests:**
+
 - 20+ file writes
 - Multiple directories
 - Should handle large volume without pausing
@@ -167,14 +183,17 @@ Create a full e-commerce website starter template with:
 ## Recommended Testing Order
 
 ### Phase 1: Basic Functionality
+
 1. **Test 5** (Rapid Tool Chaining) - Quick baseline
 2. **Test 1** (Todo-Heavy) - Core todo functionality
 
 ### Phase 2: Complex Scenarios
+
 3. **Test 3** (Planning + Execution) - Plan mode transition
 4. **Test 4** (Extended Thinking) - Thinking continuations
 
 ### Phase 3: Edge Cases
+
 5. **Test 7** (Mixed) - Combined scenarios
 6. **Test 8** (Massive Files) - Volume handling
 7. **Test 6** (Error Recovery) - Failure modes
@@ -184,6 +203,7 @@ Create a full e-commerce website starter template with:
 ## What to Watch For
 
 ### ✅ Good Signs:
+
 - Tool execution shows briefly, then next tool starts
 - TodoWrite creates todos → immediately starts working on first
 - Logs show: "Auto-continuing { reason: 'pending todos' }"
@@ -191,6 +211,7 @@ Create a full e-commerce website starter template with:
 - No "?" prompts until ALL work is done
 
 ### ❌ Bad Signs:
+
 - "?" appears after TodoWrite before starting work
 - "?" appears after each tool execution
 - Logs show: "exiting loop due to finish reason"
@@ -198,6 +219,7 @@ Create a full e-commerce website starter template with:
 - Requires manual continuation between steps
 
 ### 🐛 Debug Logs to Check:
+
 ```
 loop iteration { hadToolExecution: true/false, hasPendingTodos: ... }
 Auto-continuing { reason: "pending todos" / "end_turn finish reason" }
@@ -229,6 +251,7 @@ If you want super quick tests:
 ## Expected Behavior Summary
 
 **For Test 1 (Recommended):**
+
 ```
 User: [Gives prompt]
 Claude: Creates TodoWrite with 8 items → "?" for <1s

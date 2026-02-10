@@ -67,7 +67,9 @@ export namespace Share {
 
   export const URL =
     process.env["PINNACLE_API"] ??
-    (Installation.isPreview() || Installation.isLocal() ? "https://api.dev.pinnacle-cli.ai" : "https://api.pinnacle-cli.ai")
+    (Installation.isPreview() || Installation.isLocal()
+      ? "https://api.dev.pinnacle-cli.ai"
+      : "https://api.pinnacle-cli.ai")
 
   export async function create(sessionID: string) {
     return fetch(`${URL}/share_create`, {

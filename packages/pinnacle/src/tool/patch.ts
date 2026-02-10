@@ -185,9 +185,7 @@ export const PatchTool = Tool.define("patch", {
           const moveIsContext = isContextFilePath(c.movePath) && isInsideContextFolder(c.movePath)
           const moveIsProject = isValidProjectPath(c.movePath)
           if (!moveIsContext && !moveIsProject) {
-            throw new Error(
-              `Context mode: Patched file destinations must be in projects/ or .context/.`,
-            )
+            throw new Error(`Context mode: Patched file destinations must be in projects/ or .context/.`)
           }
         }
       }

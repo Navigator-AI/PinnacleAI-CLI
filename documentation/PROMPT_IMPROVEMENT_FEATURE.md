@@ -7,6 +7,7 @@ This document explains how we implemented the **Prompt Improvement** feature in 
 ## Feature Description
 
 **What it does:**
+
 - User types a prompt in the input box
 - Presses **Alt+I** (or **Option+I** on Mac)
 - AI improves the prompt using the user's connected model
@@ -16,6 +17,7 @@ This document explains how we implemented the **Prompt Improvement** feature in 
   - **'c'** or **Esc** = Cancel (keeps original)
 
 **User Experience:**
+
 ```
 1. User types: "fix bug"
 2. User presses: Alt+I
@@ -77,6 +79,7 @@ PinnacleAI-CLI uses an event-driven architecture:
 ### The Key Insight
 
 When you send a prompt:
+
 ```
 User sends:     msg_ABC123 (user message)
                      ↓
@@ -86,6 +89,7 @@ AI responds:    msg_XYZ789 (assistant message) ← DIFFERENT ID!
 ```
 
 **The critical mistake we initially made:**
+
 - ❌ Listening for events with the USER message ID
 - ✅ Need to listen for the ASSISTANT message ID
 
@@ -95,7 +99,7 @@ AI responds:    msg_XYZ789 (assistant message) ← DIFFERENT ID!
 // 1. Send the prompt
 sdk.client.session.prompt({
   sessionID: tempSessionID,
-  messageID: userMessageID,    // Our message ID
+  messageID: userMessageID, // Our message ID
   agent: agent.name,
   model: selectedModel,
   parts: [{ type: "text", text: promptText }],
@@ -106,28 +110,29 @@ sdk.event.listen((e) => {
   const event = e.details
 
   // STEP 1: Find the assistant's response message
-  if (event.type === "message.updated" &&
-      event.properties?.info?.sessionID === tempSessionID) {
+  if (event.type === "message.updated" && event.properties?.info?.sessionID === tempSessionID) {
     const msg = event.properties.info
 
     if (msg.role === "assistant" && !assistantMessageID) {
-      assistantMessageID = msg.id  // ← Capture THIS ID!
+      assistantMessageID = msg.id // ← Capture THIS ID!
     }
 
     // STEP 2: Check if assistant message is complete
     if (assistantMessageID && msg.id === assistantMessageID && msg.time?.completed) {
-      resolve(improved)  // ← We're done!
+      resolve(improved) // ← We're done!
     }
   }
 
   // STEP 3: Collect text from assistant's message parts
-  if (event.type === "message.part.updated" &&
-      assistantMessageID &&
-      event.properties?.part?.messageID === assistantMessageID) {
+  if (
+    event.type === "message.part.updated" &&
+    assistantMessageID &&
+    event.properties?.part?.messageID === assistantMessageID
+  ) {
     const part = event.properties.part
 
     if (part.type === "text" && part.text) {
-      improved = part.text  // ← Accumulate text
+      improved = part.text // ← Accumulate text
     }
   }
 })
@@ -159,12 +164,14 @@ sdk.event.listen((e) => {
 **Cause**: Listening for events on the USER message ID instead of ASSISTANT message ID
 
 **How we debugged:**
+
 1. Added toast messages to show what events were firing
 2. Saw `message.updated` events coming through
 3. Realized we were checking wrong message ID
 4. Fixed by capturing assistant message ID from events
 
 **The fix:**
+
 ```typescript
 // WRONG - listening for our user message
 if (event.properties?.part?.messageID === input.messageID) { ... }
@@ -279,6 +286,7 @@ return new Promise((resolve, reject) => {
 ## Future Enhancements
 
 Potential improvements:
+
 1. Show diff between original and improved
 2. Add "improve again" option if not satisfied
 3. Cache common improvements
@@ -305,6 +313,7 @@ Potential improvements:
 ## Summary
 
 The key to adding AI-powered features in PinnacleAI-CLI:
+
 1. **Use the SDK event system** - don't try to bypass it
 2. **Understand message flow** - user message → assistant message (different IDs!)
 3. **Study existing patterns** - see how prompts/messages already work

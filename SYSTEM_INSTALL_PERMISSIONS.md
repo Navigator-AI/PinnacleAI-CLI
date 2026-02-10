@@ -31,12 +31,13 @@ $ ls -l /usr/local/bin/pinnacle
 ### Permission Breakdown:
 
 | Permission | Owner (root) | Group (root) | **Others (ALL USERS)** |
-|------------|--------------|--------------|------------------------|
-| Read | ✅ Yes | ✅ Yes | **✅ Yes** |
-| Write | ✅ Yes | ❌ No | ❌ No |
-| Execute | ✅ Yes | ✅ Yes | **✅ Yes** |
+| ---------- | ------------ | ------------ | ---------------------- |
+| Read       | ✅ Yes       | ✅ Yes       | **✅ Yes**             |
+| Write      | ✅ Yes       | ❌ No        | ❌ No                  |
+| Execute    | ✅ Yes       | ✅ Yes       | **✅ Yes**             |
 
 **Key Point**: The **Others** column has `r-x` (read + execute), which means:
+
 - ✅ **ANY user on the system can READ the binary**
 - ✅ **ANY user on the system can EXECUTE the binary**
 - ❌ Only root can MODIFY the binary (security feature!)
@@ -48,6 +49,7 @@ $ ls -l /usr/local/bin/pinnacle
 ### ✅ Users CAN:
 
 1. **Run the binary**
+
    ```bash
    $ whoami
    john
@@ -60,6 +62,7 @@ $ ls -l /usr/local/bin/pinnacle
    ```
 
 2. **Have their own configuration**
+
    ```bash
    # Each user gets their own config directory:
    /home/john/.config/pinnacle/      # John's config
@@ -71,6 +74,7 @@ $ ls -l /usr/local/bin/pinnacle
    ```
 
 3. **Have their own API keys, sessions, themes**
+
    ```bash
    # John's setup
    ~/.config/pinnacle/pinnacle.jsonc   # John's config
@@ -83,6 +87,7 @@ $ ls -l /usr/local/bin/pinnacle
    ```
 
 4. **Write files in their own home directory**
+
    ```bash
    # When pinnacle runs, it runs as the user who launched it
    $ whoami
@@ -101,6 +106,7 @@ $ ls -l /usr/local/bin/pinnacle
 ### ❌ Users CANNOT:
 
 1. **Modify the binary**
+
    ```bash
    $ whoami
    john
@@ -171,6 +177,7 @@ john  12345  0.1  2.3  /usr/local/bin/pinnacle
 ### Scenario: 5 users on the server
 
 #### Per-User Installation (Current):
+
 ```
 /home/user1/.pinnacle/bin/pinnacle  (152 MB, user1:user1)
 /home/user2/.pinnacle/bin/pinnacle  (152 MB, user2:user2)
@@ -183,6 +190,7 @@ Updates required: 5 times (each user separately)
 ```
 
 #### System-Wide Installation:
+
 ```
 /usr/local/bin/pinnacle                (152 MB, root:root, 755 perms)
 
@@ -232,6 +240,7 @@ Updates required: 1 time (sudo update, all users get it)
 ## 🚀 Installation & Usage
 
 ### Admin Installs (One Time):
+
 ```bash
 # Download and run system installer
 sudo bash install-system.sh
@@ -242,6 +251,7 @@ sudo bash install-system.sh
 ```
 
 ### Users Can Immediately Use:
+
 ```bash
 # User john (no sudo needed!)
 $ pinnacle --version
@@ -258,6 +268,7 @@ $ pinnacle
 ## 📝 Example: Real-World Usage
 
 ### Admin (initial setup):
+
 ```bash
 $ whoami
 root
@@ -270,6 +281,7 @@ $ ls -l /usr/local/bin/pinnacle
 ```
 
 ### User 1 (developer):
+
 ```bash
 $ whoami
 developer1
@@ -285,6 +297,7 @@ $ pinnacle run "build my app"
 ```
 
 ### User 2 (another developer):
+
 ```bash
 $ whoami
 developer2
@@ -306,24 +319,31 @@ $ pinnacle run "test my code"
 ## ❓ FAQ
 
 ### Q: Can users break the installation?
+
 **A:** No. Users can only read and execute the binary. They cannot modify or delete it.
 
 ### Q: What if a user's config gets corrupted?
+
 **A:** Only that user's config is affected. Other users are unaffected. User can delete `~/.config/pinnacle/` and reconfigure.
 
 ### Q: Can users see each other's API keys?
+
 **A:** No. Each user's config is in their home directory with standard permissions (700 or 755). Other users cannot read it.
 
 ### Q: How do we update the binary?
+
 **A:** Admin runs `sudo bash install-system.sh` again. All users immediately get the update.
 
 ### Q: What if `/usr/local/bin` is not in PATH?
+
 **A:** Rare, but users can add to PATH or admin can add to `/etc/profile`:
+
 ```bash
 echo 'export PATH="/usr/local/bin:$PATH"' | sudo tee -a /etc/profile
 ```
 
 ### Q: Does the binary need root privileges to run?
+
 **A:** No! It runs with the user's permissions. Users don't need sudo to use pinnacle.
 
 ---
@@ -340,6 +360,7 @@ echo 'export PATH="/usr/local/bin:$PATH"' | sudo tee -a /etc/profile
 6. ✅ No special permissions needed to use pinnacle
 
 **The only limitation:**
+
 - ❌ Users cannot update the binary (requires sudo)
 - ✅ Solution: Admin updates once, all users benefit
 

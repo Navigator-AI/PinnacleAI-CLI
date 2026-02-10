@@ -37,6 +37,7 @@ export namespace Command {
   export const Default = {
     INIT: "init",
     REVIEW: "review",
+    SNAPSHOT: "snapshot",
   } as const
 
   const state = Instance.state(async () => {
@@ -53,6 +54,11 @@ export namespace Command {
         description: "review changes [commit|branch|pr], defaults to uncommitted",
         template: PROMPT_REVIEW.replace("${path}", Instance.worktree),
         subtask: true,
+      },
+      [Default.SNAPSHOT]: {
+        name: Default.SNAPSHOT,
+        description: "snapshot feature",
+        template: "",
       },
     }
 

@@ -40,11 +40,11 @@ export function IconPinnacle(props: JSX.SvgSVGAttributes<SVGSVGElement>) {
   return (
     <svg {...props} viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
       {/* Pinnacle P logo */}
-      <rect x="8" y="8" width="6" height="48" fill="currentColor"/>
-      <rect x="14" y="8" width="30" height="6" fill="currentColor"/>
-      <rect x="38" y="14" width="6" height="16" fill="currentColor"/>
-      <rect x="14" y="30" width="30" height="6" fill="currentColor"/>
-      <path d="M20 14H28V30H20V14Z" fill="currentColor" opacity="0.6"/>
+      <rect x="8" y="8" width="6" height="48" fill="currentColor" />
+      <rect x="14" y="8" width="30" height="6" fill="currentColor" />
+      <rect x="38" y="14" width="6" height="16" fill="currentColor" />
+      <rect x="14" y="30" width="30" height="6" fill="currentColor" />
+      <path d="M20 14H28V30H20V14Z" fill="currentColor" opacity="0.6" />
     </svg>
   )
 }

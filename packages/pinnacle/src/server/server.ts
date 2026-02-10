@@ -1389,7 +1389,12 @@ export namespace Server {
         async (c) => {
           const sessionID = c.req.valid("param").sessionID
           const body = c.req.valid("json")
-          const msg = await SessionPrompt.command({ ...body, sessionID })
+          const msg =
+            body.command === "snapshot-ui" || body.command === "/snapshot-ui"
+              ? await (await import("@/snapshot_ui")).SnapshotUI.run({ ...body, sessionID })
+              : body.command === Command.Default.SNAPSHOT
+                ? await (await import("@/feature/snapshot")).SnapshotFeature.run({ ...body, sessionID })
+                : await SessionPrompt.command({ ...body, sessionID })
           return c.json(msg)
         },
       )

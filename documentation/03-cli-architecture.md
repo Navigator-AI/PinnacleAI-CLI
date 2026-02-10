@@ -3,9 +3,11 @@
 ## Command Line Interface Structure
 
 ### Entry Point (`src/index.ts`)
+
 The CLI is built using **yargs** for command parsing and argument handling.
 
 #### Core CLI Setup
+
 ```typescript
 const cli = yargs(hideBin(process.argv))
   .parserConfiguration({ "populate--": true })
@@ -16,6 +18,7 @@ const cli = yargs(hideBin(process.argv))
 ```
 
 #### Global Options
+
 - `--print-logs`: Print logs to stderr
 - `--log-level`: Set log level (DEBUG, INFO, WARN, ERROR)
 - `--help/-h`: Show help
@@ -24,6 +27,7 @@ const cli = yargs(hideBin(process.argv))
 ### Command Architecture
 
 #### Available Commands
+
 1. **AcpCommand**: Agent Communication Protocol
 2. **McpCommand**: Model Context Protocol
 3. **TuiThreadCommand**: Terminal UI thread management
@@ -49,29 +53,31 @@ const cli = yargs(hideBin(process.argv))
 ### Agent System
 
 #### Agent Types
+
 ```typescript
 // From AGENTS.md and source analysis
 const agents = {
   build: {
     description: "Default, full access agent for development work",
     permissions: "full",
-    capabilities: ["file_edit", "bash_execution", "tool_access"]
+    capabilities: ["file_edit", "bash_execution", "tool_access"],
   },
   plan: {
     description: "Read-only agent for analysis and code exploration",
     permissions: "read_only",
     capabilities: ["file_read", "analysis", "planning"],
-    restrictions: ["denies_file_edits", "asks_permission_for_bash"]
+    restrictions: ["denies_file_edits", "asks_permission_for_bash"],
   },
   general: {
     description: "Complex searches and multi-step tasks",
     usage: "invoked with @general in messages",
-    capabilities: ["search", "multi_step_tasks"]
-  }
+    capabilities: ["search", "multi_step_tasks"],
+  },
 }
 ```
 
 #### Agent Switching
+
 - **Tab key**: Switch between build and plan agents
 - **@general**: Invoke general subagent in messages
 - **Permission system**: Different access levels per agent
@@ -79,6 +85,7 @@ const agents = {
 ### Tool System
 
 #### Core Tools (from `src/tool/`)
+
 1. **bash.ts**: Shell command execution
 2. **edit.ts**: File editing operations
 3. **read.ts**: File reading operations
@@ -94,6 +101,7 @@ const agents = {
 13. **websearch.ts**: Web search capabilities
 
 #### Tool Registry (`src/tool/registry.ts`)
+
 - **Dynamic loading**: Tools loaded on demand
 - **Permission checking**: Agent-based access control
 - **Error handling**: Graceful tool failure management
@@ -101,6 +109,7 @@ const agents = {
 ### Session Management
 
 #### Session Components
+
 1. **Message handling**: Conversation state management
 2. **Context preservation**: Maintain conversation context
 3. **History**: Persistent conversation history
@@ -108,6 +117,7 @@ const agents = {
 5. **Summary**: Generate conversation summaries
 
 #### Session Features
+
 - **Multi-turn conversations**: Maintain context across interactions
 - **State persistence**: Save and restore sessions
 - **Context window management**: Handle token limits
@@ -116,6 +126,7 @@ const agents = {
 ### Configuration System
 
 #### Configuration Files
+
 1. **`.pinnacle/pinnacle.jsonc`**: Main configuration
 2. **`.pinnacle/themes/`**: Custom themes
 3. **`.pinnacle/agent/`**: Agent customizations
@@ -124,26 +135,29 @@ const agents = {
 6. **`.pinnacle/tool/`**: Custom tools
 
 #### Configuration Schema
+
 ```typescript
 interface Config {
-  provider: Record<string, ProviderConfig>;
-  mcp: McpConfig;
-  tools: Record<string, boolean>;
-  instructions: string[];
-  enterprise?: EnterpriseConfig;
-  plugin?: string[];
+  provider: Record<string, ProviderConfig>
+  mcp: McpConfig
+  tools: Record<string, boolean>
+  instructions: string[]
+  enterprise?: EnterpriseConfig
+  plugin?: string[]
 }
 ```
 
 ### Error Handling
 
 #### Error Types
+
 1. **NamedError**: Structured error with metadata
 2. **FormatError**: User-friendly error formatting
 3. **Tool errors**: Tool-specific error handling
 4. **Network errors**: Provider communication failures
 
 #### Error Recovery
+
 - **Graceful degradation**: Continue operation when possible
 - **Retry mechanisms**: Automatic retry for transient failures
 - **User feedback**: Clear error messages and suggestions
@@ -151,12 +165,14 @@ interface Config {
 ### Logging System
 
 #### Log Levels
+
 - **DEBUG**: Detailed debugging information
 - **INFO**: General information
 - **WARN**: Warning messages
 - **ERROR**: Error conditions
 
 #### Log Features
+
 - **Structured logging**: JSON-formatted log entries
 - **File output**: Persistent log files
 - **Console output**: Optional stderr output

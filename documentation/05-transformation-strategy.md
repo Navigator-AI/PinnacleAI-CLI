@@ -7,6 +7,7 @@ This document outlines the complete strategy for developing and enhancing Pinnac
 ## Phase 1: Foundation Setup (Week 1-2)
 
 ### 1.1 Project Configuration
+
 ```bash
 # Core configuration tasks
 - Update all "opencode" references to "pinnacle"
@@ -18,6 +19,7 @@ This document outlines the complete strategy for developing and enhancing Pinnac
 ```
 
 ### 1.2 Repository Structure
+
 ```bash
 # Key files to modify
 ├── package.json                 # Change name, description, repository
@@ -28,6 +30,7 @@ This document outlines the complete strategy for developing and enhancing Pinnac
 ```
 
 ### 1.3 Build System Updates
+
 ```typescript
 // packages/pinnacle/script/build.ts
 const allTargets = [
@@ -39,33 +42,40 @@ const allTargets = [
 
 // Update binary names
 const name = [
-  "pinnacle",  // Changed from pkg.name
+  "pinnacle", // Changed from pkg.name
   item.os === "win32" ? "windows" : item.os,
   item.arch,
   // ... rest unchanged
-].filter(Boolean).join("-")
+]
+  .filter(Boolean)
+  .join("-")
 ```
 
 ## Phase 2: Core Functionality Migration (Week 3-4)
 
 ### 2.1 CLI Command Structure
+
 Keep the existing command architecture but rebrand:
 
 ```typescript
 // src/index.ts
 const cli = yargs(hideBin(process.argv))
-  .scriptName("pinnacle")  // Changed from "opencode"
+  .scriptName("pinnacle") // Changed from "opencode"
   .usage("\n" + UI.logo()) // New Pinnacle logo
 ```
 
 ### 2.2 Agent System Preservation
+
 Maintain the three-agent system:
+
 - **build**: Full access development agent
-- **plan**: Read-only analysis agent  
+- **plan**: Read-only analysis agent
 - **general**: Complex task agent
 
 ### 2.3 Tool System Migration
+
 Keep all existing tools but update branding:
+
 - File operations (read, write, edit)
 - Shell execution (bash)
 - LSP integration
@@ -75,18 +85,22 @@ Keep all existing tools but update branding:
 ## Phase 3: Provider Integration (Week 5-6)
 
 ### 3.1 AI Provider Support
+
 Maintain compatibility with all existing providers:
+
 - OpenAI, Anthropic, Google, Azure
 - Specialized providers (Groq, Perplexity, etc.)
 - Custom/enterprise providers
 
 ### 3.2 Configuration Migration
+
 ```json
 // .pinnacle/pinnacle.jsonc (renamed from opencode.jsonc)
 {
   "$schema": "https://pinnacle-cli.ai/config.json",
   "provider": {
-    "pinnacle": {  // Our default provider
+    "pinnacle": {
+      // Our default provider
       "options": {}
     }
   },
@@ -99,6 +113,7 @@ Maintain compatibility with all existing providers:
 ## Phase 4: Customization & Improvements (Week 7-8)
 
 ### 4.1 Unique Features to Add
+
 1. **Enhanced Code Analysis**
    - Better static analysis integration
    - Custom linting rules
@@ -115,6 +130,7 @@ Maintain compatibility with all existing providers:
    - Session analytics
 
 ### 4.2 Performance Optimizations
+
 1. **Faster Startup**
    - Lazy loading of components
    - Optimized binary size
@@ -128,6 +144,7 @@ Maintain compatibility with all existing providers:
 ## Phase 5: Distribution & Deployment (Week 9-10)
 
 ### 5.1 Package Distribution
+
 ```bash
 # New package names
 npm: pinnacle-cli
@@ -137,6 +154,7 @@ chocolatey: pinnacle
 ```
 
 ### 5.2 Installation Methods
+
 ```bash
 # Primary installation
 curl -fsSL https://pinnacle.ai/install | bash
@@ -148,6 +166,7 @@ scoop install pinnacle
 ```
 
 ### 5.3 Infrastructure Setup
+
 - New domain: pinnacle.ai
 - CDN for binary distribution
 - Documentation site
@@ -156,6 +175,7 @@ scoop install pinnacle
 ## Technical Implementation Details
 
 ### File Renaming Strategy
+
 ```bash
 # Automated renaming script
 find . -type f -name "*.ts" -o -name "*.js" -o -name "*.json" | \
@@ -170,20 +190,22 @@ mv packages/opencode packages/pinnacle
 ```
 
 ### Configuration Migration
+
 ```typescript
 // Migration utility
 export function migrateConfig() {
-  const oldPath = path.join(os.homedir(), '.opencode')
-  const newPath = path.join(os.homedir(), '.pinnacle')
+  const oldPath = path.join(os.homedir(), ".opencode")
+  const newPath = path.join(os.homedir(), ".pinnacle")
 
   if (fs.existsSync(oldPath) && !fs.existsSync(newPath)) {
     fs.renameSync(oldPath, newPath)
-    console.log('Migrated configuration from .opencode to .pinnacle')
+    console.log("Migrated configuration from .opencode to .pinnacle")
   }
 }
 ```
 
 ### Brand Identity Updates
+
 ```typescript
 // New branding constants
 export const PINNACLE_VERSION = "1.0.0"
@@ -205,6 +227,7 @@ export const UI = {
 ## Quality Assurance
 
 ### Testing Strategy
+
 1. **Functionality Testing**
    - All existing commands work
    - Agent switching functions
@@ -222,6 +245,7 @@ export const UI = {
    - Update mechanisms
 
 ### Validation Checklist
+
 - [ ] All commands renamed and functional
 - [ ] Configuration files migrated
 - [ ] Build system produces correct binaries
@@ -234,12 +258,14 @@ export const UI = {
 ## Risk Mitigation
 
 ### Potential Issues
+
 1. **Dependency Conflicts**: Some packages may have hardcoded references
 2. **Binary Compatibility**: Ensure all platforms build correctly
 3. **Configuration Migration**: Handle edge cases in config migration
 4. **Update Mechanism**: Ensure smooth updates
 
 ### Mitigation Strategies
+
 1. **Thorough Testing**: Test on all supported platforms
 2. **Gradual Rollout**: Beta testing with limited users
 3. **Rollback Plan**: Ability to revert changes if needed
@@ -248,12 +274,14 @@ export const UI = {
 ## Success Metrics
 
 ### Technical Metrics
+
 - Build success rate: 100% across all platforms
 - Test coverage: Maintain existing coverage
 - Performance: No regression in startup time or memory usage
 - Compatibility: All existing features work
 
 ### User Experience Metrics
+
 - Installation success rate: >95%
 - Configuration migration success: >98%
 - User satisfaction: Positive feedback on improvements

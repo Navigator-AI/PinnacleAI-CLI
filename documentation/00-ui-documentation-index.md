@@ -7,9 +7,11 @@ This directory contains comprehensive UI customization guides for PinnacleAI CLI
 ## Documentation Files
 
 ### 1. **UI Customization Guide** (`08-ui-customization-guide.md`)
+
 **For**: Web App, Desktop App, and Console/Marketing Website
 
 Comprehensive guide covering:
+
 - UI architecture (Solid.js, Kobalte, Tailwind CSS v4)
 - 3 UI implementations (Web, Desktop, Console)
 - 60+ reusable UI components
@@ -24,9 +26,11 @@ Comprehensive guide covering:
 ---
 
 ### 2. **UI Quick Reference** (`09-ui-quick-reference.md`)
+
 **For**: Web App, Desktop App, and Console
 
 Quick reference guide with:
+
 - Design system (colors, typography, spacing)
 - Component anatomy and examples
 - Layout patterns with diagrams
@@ -42,9 +46,11 @@ Quick reference guide with:
 ---
 
 ### 3. **TUI Customization Guide** (`10-tui-customization-guide.md`)
+
 **For**: Terminal User Interface (the actual `pinnacle` command in terminal)
 
 Comprehensive TUI guide covering:
+
 - TUI architecture (OpenTUI + SolidJS)
 - 37 built-in color themes
 - Creating custom themes (with JSON schema)
@@ -61,9 +67,11 @@ Comprehensive TUI guide covering:
 ## Which Guide Should I Use?
 
 ### I want to customize the **terminal interface** when I run `pinnacle`:
+
 → **Read: `10-tui-customization-guide.md`**
 
 This is the Terminal User Interface (TUI) that runs directly in your terminal with:
+
 - ASCII art logo
 - Interactive command prompt
 - Message display
@@ -71,9 +79,11 @@ This is the Terminal User Interface (TUI) that runs directly in your terminal wi
 - Color themes
 
 ### I want to customize the **web or desktop application**:
+
 → **Read: `08-ui-customization-guide.md` + `09-ui-quick-reference.md`**
 
 These are the graphical interfaces accessed via:
+
 - Web browser (http://localhost:3000)
 - Desktop app (Tauri application)
 - Console website (pinnacle-cli.ai)
@@ -85,12 +95,14 @@ These are the graphical interfaces accessed via:
 ### Changing TUI Colors (Terminal Interface)
 
 **Option 1: Use Built-in Theme**
+
 1. Run `pinnacle`
 2. Press `Ctrl+X`
 3. Type "Switch theme"
 4. Select from 37 themes (dracula, tokyonight, nord, etc.)
 
 **Option 2: Create Custom Theme**
+
 ```bash
 # Create theme file
 mkdir -p .pinnacle/themes
@@ -125,7 +137,7 @@ Then switch to it via `Ctrl+X` → "Switch theme"
 ```css
 :root {
   /* Change primary color */
-  --color-primary: #8b5cf6;  /* Purple */
+  --color-primary: #8b5cf6; /* Purple */
 
   /* Or use existing palette */
   --color-primary: var(--color-yuzu-600);
@@ -163,12 +175,12 @@ Add font files to `/packages/ui/src/styles/fonts/`
 
 ```tsx
 export const Logo = () => {
-  const theme = useTheme();
+  const theme = useTheme()
 
   return (
     <box>
       <text color={theme.primary}>
-{`
+        {`
  ██╗   ██╗ ██████╗ ██╗   ██╗██████╗
  ╚██╗ ██╔╝██╔═══██╗██║   ██║██╔══██╗
   ╚████╔╝ ██║   ██║██║   ██║██████╔╝
@@ -178,8 +190,8 @@ export const Logo = () => {
 `}
       </text>
     </box>
-  );
-};
+  )
+}
 ```
 
 Use https://patorjk.com/software/taag/ to generate ASCII art
@@ -200,9 +212,9 @@ Use https://patorjk.com/software/taag/ to generate ASCII art
     "leaderKeybinds": {
       "s": "saveSession",
       "t": "switchTheme",
-      "m": "switchModel"
-    }
-  }
+      "m": "switchModel",
+    },
+  },
 }
 ```
 
@@ -225,6 +237,7 @@ bun run dev
 ```
 
 **Files to edit**:
+
 - Components: `/packages/pinnacle/src/cli/cmd/tui/component/`
 - Themes: `/packages/pinnacle/src/cli/cmd/tui/context/theme/`
 - Routes: `/packages/pinnacle/src/cli/cmd/tui/routes/`
@@ -250,6 +263,7 @@ bun run dev
 ```
 
 **Files to edit**:
+
 - Components: `/packages/ui/src/components/`
 - Styles: `/packages/ui/src/styles/`
 - App pages: `/packages/app/src/pages/`
@@ -296,6 +310,7 @@ PinnacleAI CLI
 ## Color Systems
 
 ### TUI Color System (Terminal)
+
 - **Theme-based**: JSON files define all colors
 - **37 built-in themes**: dracula, tokyonight, nord, gruvbox, etc.
 - **Dark/Light variants**: Auto-detects terminal background
@@ -303,6 +318,7 @@ PinnacleAI CLI
 - **Properties**: 50+ color properties for UI, diff, markdown, syntax
 
 ### Web/Desktop Color System
+
 - **CSS Custom Properties**: Design tokens in CSS
 - **3-palette system**: Smoke (gray), Yuzu (yellow), Cobalt (blue)
 - **Radix UI inspired**: Systematic color scales
@@ -313,44 +329,52 @@ PinnacleAI CLI
 
 ## Technology Comparison
 
-| Feature | TUI | Web/Desktop |
-|---------|-----|-------------|
-| **Framework** | OpenTUI + SolidJS | SolidJS + Vite |
-| **Rendering** | Terminal (ANSI) | Browser (DOM) |
-| **Styling** | Theme JSON | CSS + Tailwind |
-| **Components** | `<box>`, `<text>` | `<div>`, `<button>` |
-| **Layout** | Flexbox (OpenTUI) | CSS Flexbox |
-| **Themes** | 37 JSON themes | CSS variables |
-| **Keybinds** | Terminal input | Browser events |
-| **Performance** | 60 FPS target | 60 FPS (Vite HMR) |
+| Feature         | TUI               | Web/Desktop         |
+| --------------- | ----------------- | ------------------- |
+| **Framework**   | OpenTUI + SolidJS | SolidJS + Vite      |
+| **Rendering**   | Terminal (ANSI)   | Browser (DOM)       |
+| **Styling**     | Theme JSON        | CSS + Tailwind      |
+| **Components**  | `<box>`, `<text>` | `<div>`, `<button>` |
+| **Layout**      | Flexbox (OpenTUI) | CSS Flexbox         |
+| **Themes**      | 37 JSON themes    | CSS variables       |
+| **Keybinds**    | Terminal input    | Browser events      |
+| **Performance** | 60 FPS target     | 60 FPS (Vite HMR)   |
 
 ---
 
 ## Common Tasks
 
 ### I want to change the TUI color scheme
+
 → `10-tui-customization-guide.md` Section 3 (Built-in Themes) or Section 4 (Custom Themes)
 
 ### I want to modify the TUI layout
+
 → `10-tui-customization-guide.md` Section 5 (Customizing Layout)
 
 ### I want to change TUI keybindings
+
 → `10-tui-customization-guide.md` Section 6 (Keybindings)
 
 ### I want to customize the web app colors
+
 → `08-ui-customization-guide.md` Section 6.1 (Changing Colors)
 
 ### I want to add a new component to web app
+
 → `08-ui-customization-guide.md` Section 6.4 (Adding New Components)
 → `09-ui-quick-reference.md` Example 1 (Notification Badge)
 
 ### I want to modify the main app layout
+
 → `08-ui-customization-guide.md` Section 6.3 (Modifying Layout)
 
 ### I want to customize button styles
+
 → `09-ui-quick-reference.md` Example 2 (Gradient Button)
 
 ### I want to create a completely custom theme
+
 → TUI: `10-tui-customization-guide.md` Section 4
 → Web: `08-ui-customization-guide.md` Section 6.6 (Example Custom Theme)
 
@@ -359,17 +383,20 @@ PinnacleAI CLI
 ## Resources
 
 ### TUI (Terminal)
+
 - OpenTUI: https://github.com/opentui/opentui
 - ASCII Art Generator: https://patorjk.com/software/taag/
 - Terminal Color Schemes: https://github.com/mbadolato/iTerm2-Color-Schemes
 
 ### Web/Desktop
+
 - SolidJS: https://www.solidjs.com/docs
 - Kobalte: https://kobalte.dev/docs
 - Tailwind CSS: https://tailwindcss.com/docs
 - Radix Colors: https://www.radix-ui.com/colors
 
 ### Design
+
 - Color Scheme Designer: https://coolors.co/
 - Contrast Checker: https://webaim.org/resources/contrastchecker/
 - Radix UI Themes: https://www.radix-ui.com/themes

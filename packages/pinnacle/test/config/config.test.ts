@@ -410,7 +410,7 @@ test("merges plugin arrays from global and local configs", async () => {
       // Create a nested project structure with local .pinnacle config
       const projectDir = path.join(dir, "project")
       const pinnacleDir = path.join(projectDir, ".pinnacle")
-      await fs.mkdir(pinnacleDir, { recursive: true})
+      await fs.mkdir(pinnacleDir, { recursive: true })
 
       // Global config with plugins
       await Bun.write(
@@ -488,7 +488,7 @@ test("deduplicates duplicate plugins from global and local configs", async () =>
       // Create a nested project structure with local .pinnacle config
       const projectDir = path.join(dir, "project")
       const pinnacleDir = path.join(projectDir, ".pinnacle")
-      await fs.mkdir(pinnacleDir, { recursive: true})
+      await fs.mkdir(pinnacleDir, { recursive: true })
 
       // Global config with plugins
       await Bun.write(

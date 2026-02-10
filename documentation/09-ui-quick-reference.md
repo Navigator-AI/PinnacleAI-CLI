@@ -7,6 +7,7 @@
 PinnacleAI uses a three-color system based on **Radix UI colors**:
 
 #### 1. **Smoke** (Neutral Grays)
+
 ```
 Light Mode:
 ├─ smoke-light-1: #fdfcfc  (Backgrounds)
@@ -22,6 +23,7 @@ Dark Mode:
 ```
 
 #### 2. **Yuzu** (Yellow/Lime Accent)
+
 ```
 Light Mode:
 ├─ yuzu-light-3: #f8fac5   (Highlight backgrounds)
@@ -34,6 +36,7 @@ Dark Mode:
 ```
 
 #### 3. **Cobalt** (Blue Interactive)
+
 ```
 Light Mode:
 ├─ cobalt-light-9: (Primary blue for buttons, links)
@@ -49,21 +52,21 @@ Dark Mode:
 ## Typography
 
 ### Fonts
+
 - **Sans-serif**: Inter (with font-feature-settings: "ss03" 1)
 - **Monospace**: IBM Plex Mono (with font-feature-settings: "ss01" 1)
 
 ### Font Sizes
+
 ```css
---font-size-small: 13px    /* Labels, captions */
---font-size-base: 14px     /* Body text, UI text */
---font-size-large: 16px    /* Headings, emphasis */
---font-size-x-large: 20px  /* Page titles */
+--font-size-small: 13px /* Labels, captions */ --font-size-base: 14px /* Body text, UI text */ --font-size-large: 16px
+  /* Headings, emphasis */ --font-size-x-large: 20px /* Page titles */;
 ```
 
 ### Font Weights
+
 ```css
---font-weight-regular: 400  /* Normal text */
---font-weight-medium: 500   /* Emphasis, headings */
+--font-weight-regular: 400 /* Normal text */ --font-weight-medium: 500 /* Emphasis, headings */;
 ```
 
 ---
@@ -73,15 +76,9 @@ Dark Mode:
 Based on 0.25rem (4px) increments:
 
 ```css
---spacing: 0.25rem  (4px base unit)
-
-Usage:
-calc(var(--spacing) * 1)  = 4px
-calc(var(--spacing) * 2)  = 8px   (Small gaps)
-calc(var(--spacing) * 3)  = 12px
-calc(var(--spacing) * 4)  = 16px  (Base padding)
-calc(var(--spacing) * 6)  = 24px  (Section spacing)
-calc(var(--spacing) * 8)  = 32px  (Large spacing)
+--spacing: 0.25rem (4px base unit) Usage: calc(var(--spacing) * 1) = 4px calc(var(--spacing) * 2) = 8px (Small gaps)
+  calc(var(--spacing) * 3) = 12px calc(var(--spacing) * 4) = 16px (Base padding) calc(var(--spacing) * 6) = 24px
+  (Section spacing) calc(var(--spacing) * 8) = 32px (Large spacing);
 ```
 
 ---
@@ -89,11 +86,9 @@ calc(var(--spacing) * 8)  = 32px  (Large spacing)
 ## Border Radius
 
 ```css
---radius-xs: 0.125rem  (2px)  - Small elements
---radius-sm: 0.25rem   (4px)  - Buttons, inputs
---radius-md: 0.375rem  (6px)  - Cards, panels
---radius-lg: 0.5rem    (8px)  - Modals, dialogs
---radius-xl: 0.625rem  (10px) - Hero sections
+--radius-xs:
+  0.125rem (2px) - Small elements --radius-sm: 0.25rem (4px) - Buttons, inputs --radius-md: 0.375rem (6px) - Cards,
+  panels --radius-lg: 0.5rem (8px) - Modals, dialogs --radius-xl: 0.625rem (10px) - Hero sections;
 ```
 
 ---
@@ -101,27 +96,27 @@ calc(var(--spacing) * 8)  = 32px  (Large spacing)
 ## Shadows
 
 ### Small Shadow (xs)
+
 ```css
 --shadow-xs:
-  0 1px 2px -1px rgba(19, 16, 16, 0.04),
-  0 1px 2px 0 rgba(19, 16, 16, 0.06),
-  0 1px 3px 0 rgba(19, 16, 16, 0.08);
+  0 1px 2px -1px rgba(19, 16, 16, 0.04), 0 1px 2px 0 rgba(19, 16, 16, 0.06), 0 1px 3px 0 rgba(19, 16, 16, 0.08);
 ```
+
 **Use for**: Buttons, small cards, tooltips
 
 ### Medium Shadow (md)
+
 ```css
 --shadow-md:
-  0 6px 8px -4px rgba(19, 16, 16, 0.12),
-  0 4px 3px -2px rgba(19, 16, 16, 0.12),
-  0 1px 2px -1px rgba(19, 16, 16, 0.12);
+  0 6px 8px -4px rgba(19, 16, 16, 0.12), 0 4px 3px -2px rgba(19, 16, 16, 0.12), 0 1px 2px -1px rgba(19, 16, 16, 0.12);
 ```
+
 **Use for**: Modals, popovers, dropdown menus
 
 ### Border Shadows (Interactive States)
+
 ```css
---shadow-xs-border-focus:  /* Blue focus ring */
---shadow-xs-border-select: /* Selected state */
+--shadow-xs-border-focus:  /* Blue focus ring */ --shadow-xs-border-select: /* Selected state */;
 ```
 
 ---
@@ -129,39 +124,38 @@ calc(var(--spacing) * 8)  = 32px  (Large spacing)
 ## Component Anatomy
 
 ### Button Component
+
 **Files**: `/packages/ui/src/components/Button.tsx` + `Button.css`
 
 **HTML Structure**:
+
 ```html
-<button
-  data-component="button"
-  data-variant="primary|secondary|ghost|danger"
-  data-size="small|medium|large"
->
+<button data-component="button" data-variant="primary|secondary|ghost|danger" data-size="small|medium|large">
   Button Text
 </button>
 ```
 
 **Variants**:
+
 - `primary` - Cobalt blue, white text (main actions)
 - `secondary` - Smoke gray background (secondary actions)
 - `ghost` - Transparent, hover effect (tertiary actions)
 - `danger` - Red variant (destructive actions)
 
 **Sizes**:
+
 - `small` - Compact buttons for tight spaces
 - `medium` - Default size
 - `large` - Hero/CTA buttons
 
 ### Card Component
+
 **Files**: `/packages/ui/src/components/Card.tsx` + `Card.css`
 
 **HTML Structure**:
+
 ```html
-<div
-  data-component="card"
-  data-variant="default|elevated|outlined"
->
+<div data-component="card" data-variant="default|elevated|outlined">
   <div data-slot="header">Card Header</div>
   <div data-slot="content">Card Content</div>
   <div data-slot="footer">Card Footer</div>
@@ -169,16 +163,19 @@ calc(var(--spacing) * 8)  = 32px  (Large spacing)
 ```
 
 **Variants**:
+
 - `default` - Subtle background, no border
 - `elevated` - With shadow
 - `outlined` - Border, no shadow
 
 ### Dialog/Modal Component
+
 **Files**: `/packages/ui/src/components/Dialog.tsx` + `Dialog.css`
 
 **HTML Structure**:
+
 ```html
-<Dialog.Root open={isOpen}>
+<Dialog.Root open="{isOpen}">
   <Dialog.Portal>
     <Dialog.Overlay data-component="dialog-overlay" />
     <Dialog.Content data-component="dialog-content">
@@ -218,6 +215,7 @@ calc(var(--spacing) * 8)  = 32px  (Large spacing)
 ```
 
 **Key Features**:
+
 - Collapsible sidebar (toggle button)
 - Resizable with `<ResizeHandle />`
 - Responsive: collapses on mobile (< 768px)
@@ -246,6 +244,7 @@ calc(var(--spacing) * 8)  = 32px  (Large spacing)
 ```
 
 **Key Features**:
+
 - Split-pane with resizable panels
 - File tabs with drag-to-reorder
 - Integrated terminal (ghostty-web)
@@ -257,15 +256,12 @@ calc(var(--spacing) * 8)  = 32px  (Large spacing)
 ## Common UI Patterns
 
 ### 1. **Data Attributes Pattern**
+
 All components use `data-*` attributes for styling:
 
 ```tsx
 // Component.tsx
-<div
-  data-component="feature-card"
-  data-variant={props.variant}
-  data-active={isActive()}
->
+<div data-component="feature-card" data-variant={props.variant} data-active={isActive()}>
   Content
 </div>
 ```
@@ -286,6 +282,7 @@ All components use `data-*` attributes for styling:
 ```
 
 ### 2. **Slot Pattern**
+
 For complex component layouts:
 
 ```tsx
@@ -314,6 +311,7 @@ For complex component layouts:
 ```
 
 ### 3. **Responsive Pattern**
+
 Mobile-first approach with breakpoints:
 
 ```css
@@ -344,42 +342,42 @@ Mobile-first approach with breakpoints:
 ### Example 1: Create a Notification Badge
 
 **1. Create Component Files**:
+
 ```bash
 cd packages/ui/src/components/
 touch NotificationBadge.tsx NotificationBadge.css
 ```
 
 **2. Write Component** (`NotificationBadge.tsx`):
+
 ```tsx
-import "./NotificationBadge.css";
-import { Component, Show } from "solid-js";
+import "./NotificationBadge.css"
+import { Component, Show } from "solid-js"
 
 export interface NotificationBadgeProps {
-  count: number;
-  max?: number;
-  variant?: "default" | "error" | "warning";
+  count: number
+  max?: number
+  variant?: "default" | "error" | "warning"
 }
 
 export const NotificationBadge: Component<NotificationBadgeProps> = (props) => {
   const displayCount = () => {
-    const max = props.max ?? 99;
-    return props.count > max ? `${max}+` : props.count;
-  };
+    const max = props.max ?? 99
+    return props.count > max ? `${max}+` : props.count
+  }
 
   return (
     <Show when={props.count > 0}>
-      <span
-        data-component="notification-badge"
-        data-variant={props.variant ?? "default"}
-      >
+      <span data-component="notification-badge" data-variant={props.variant ?? "default"}>
         {displayCount()}
       </span>
     </Show>
-  );
-};
+  )
+}
 ```
 
 **3. Style Component** (`NotificationBadge.css`):
+
 ```css
 [data-component="notification-badge"] {
   display: inline-flex;
@@ -412,15 +410,17 @@ export const NotificationBadge: Component<NotificationBadgeProps> = (props) => {
 ```
 
 **4. Export** (Add to `packages/ui/src/components/index.ts`):
+
 ```tsx
-export * from "./NotificationBadge";
+export * from "./NotificationBadge"
 ```
 
 **5. Use in App**:
-```tsx
-import { NotificationBadge } from "@pinnacle/ui";
 
-<IconButton>
+```tsx
+import { NotificationBadge } from "@pinnacle/ui"
+
+;<IconButton>
   <BellIcon />
   <NotificationBadge count={5} variant="error" />
 </IconButton>
@@ -433,15 +433,12 @@ import { NotificationBadge } from "@pinnacle/ui";
 **File**: `/packages/ui/src/components/Button.css`
 
 **Add at the end of the file**:
+
 ```css
 /* Gradient variant */
 [data-component="button"][data-variant="gradient"] {
   position: relative;
-  background: linear-gradient(
-    135deg,
-    var(--cobalt-light-9) 0%,
-    var(--yuzu-light-9) 100%
-  );
+  background: linear-gradient(135deg, var(--cobalt-light-9) 0%, var(--yuzu-light-9) 100%);
   color: white;
   border: none;
   overflow: hidden;
@@ -455,11 +452,7 @@ import { NotificationBadge } from "@pinnacle/ui";
   left: 0;
   right: 0;
   bottom: 0;
-  background: linear-gradient(
-    135deg,
-    var(--yuzu-light-9) 0%,
-    var(--cobalt-light-9) 100%
-  );
+  background: linear-gradient(135deg, var(--yuzu-light-9) 0%, var(--cobalt-light-9) 100%);
   opacity: 0;
   transition: opacity 200ms ease;
 }
@@ -475,6 +468,7 @@ import { NotificationBadge } from "@pinnacle/ui";
 ```
 
 **Usage**:
+
 ```tsx
 <Button variant="gradient">Get Started</Button>
 ```
@@ -489,11 +483,11 @@ Find the terminal configuration and modify:
 
 ```tsx
 const terminalTheme = {
-  background: "#0d1117",       // GitHub dark background
-  foreground: "#c9d1d9",       // Light gray text
-  cursor: "#58a6ff",           // Blue cursor
+  background: "#0d1117", // GitHub dark background
+  foreground: "#c9d1d9", // Light gray text
+  cursor: "#58a6ff", // Blue cursor
   cursorAccent: "#0d1117",
-  selection: "#58a6ff4d",      // Semi-transparent blue
+  selection: "#58a6ff4d", // Semi-transparent blue
   black: "#484f58",
   red: "#ff7b72",
   green: "#3fb950",
@@ -510,7 +504,7 @@ const terminalTheme = {
   brightMagenta: "#d2a8ff",
   brightCyan: "#56d4dd",
   brightWhite: "#f0f6fc",
-};
+}
 ```
 
 ---
@@ -546,15 +540,15 @@ const terminalTheme = {
 ```
 
 **Import in main styles**: `/packages/ui/src/styles/index.css`
+
 ```css
 @import "./effects.css";
 ```
 
 **Usage**:
+
 ```tsx
-<Card variant="glass">
-  Glassmorphic card content
-</Card>
+<Card variant="glass">Glassmorphic card content</Card>
 ```
 
 ---
@@ -562,6 +556,7 @@ const terminalTheme = {
 ## Keyboard Shortcuts (Current Implementation)
 
 ### Global Shortcuts
+
 - `Cmd/Ctrl + P` - Open command palette
 - `Cmd/Ctrl + K` - Quick search
 - `Cmd/Ctrl + B` - Toggle sidebar
@@ -569,12 +564,14 @@ const terminalTheme = {
 - `Esc` - Close dialogs/modals
 
 ### Editor Shortcuts
+
 - `Cmd/Ctrl + S` - Save file
 - `Cmd/Ctrl + F` - Find in file
 - `Cmd/Ctrl + Shift + F` - Find in project
 - `Cmd/Ctrl + /` - Toggle comment
 
 ### Session Shortcuts
+
 - `Cmd/Ctrl + Enter` - Send prompt
 - `Cmd/Ctrl + Shift + R` - Review changes
 - `Tab` - Accept suggestion
@@ -585,18 +582,20 @@ const terminalTheme = {
 ## Animation Guidelines
 
 ### Transition Durations
+
 ```css
 /* Quick interactions */
---duration-fast: 150ms;    /* Hover effects, button presses */
+--duration-fast: 150ms; /* Hover effects, button presses */
 
 /* Standard transitions */
---duration-base: 250ms;    /* Modals, panels, dropdowns */
+--duration-base: 250ms; /* Modals, panels, dropdowns */
 
 /* Slow animations */
---duration-slow: 350ms;    /* Page transitions, major changes */
+--duration-slow: 350ms; /* Page transitions, major changes */
 ```
 
 ### Easing Functions
+
 ```css
 /* Natural feeling */
 --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -609,6 +608,7 @@ const terminalTheme = {
 ```
 
 ### Example Usage
+
 ```css
 [data-component="modal"] {
   opacity: 0;
@@ -629,25 +629,30 @@ const terminalTheme = {
 ## Accessibility Checklist
 
 ### Colors
+
 - ✅ Text contrast ratio ≥ 4.5:1 for normal text
 - ✅ Text contrast ratio ≥ 3:1 for large text (18px+)
 - ✅ Interactive elements have focus indicators
 - ✅ Don't rely solely on color to convey information
 
 ### Keyboard Navigation
+
 - ✅ All interactive elements are keyboard accessible
 - ✅ Tab order follows visual order
 - ✅ Focus trap in modals/dialogs
 - ✅ Esc key closes dialogs
 
 ### Screen Readers
+
 - ✅ Semantic HTML (button, nav, main, article, etc.)
 - ✅ ARIA labels for icon buttons
 - ✅ ARIA live regions for dynamic content
 - ✅ Alt text for images
 
 ### Motion
+
 - ✅ Respect `prefers-reduced-motion` setting
+
 ```css
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -664,35 +669,39 @@ const terminalTheme = {
 ## Performance Tips
 
 ### 1. **Lazy Load Components**
+
 ```tsx
-import { lazy } from "solid-js";
+import { lazy } from "solid-js"
 
-const HeavyComponent = lazy(() => import("./HeavyComponent"));
+const HeavyComponent = lazy(() => import("./HeavyComponent"))
 
-<Suspense fallback={<Spinner />}>
+;<Suspense fallback={<Spinner />}>
   <HeavyComponent />
 </Suspense>
 ```
 
 ### 2. **Memoize Expensive Computations**
+
 ```tsx
-import { createMemo } from "solid-js";
+import { createMemo } from "solid-js"
 
 const filteredList = createMemo(() => {
-  return items().filter(item => item.active);
-});
+  return items().filter((item) => item.active)
+})
 ```
 
 ### 3. **Virtual Scrolling for Long Lists**
-```tsx
-import { VirtualList } from "virtua/solid";
 
-<VirtualList data={items} itemSize={40}>
+```tsx
+import { VirtualList } from "virtua/solid"
+
+;<VirtualList data={items} itemSize={40}>
   {(item) => <ListItem {...item} />}
 </VirtualList>
 ```
 
 ### 4. **Optimize Images**
+
 - Use WebP format where possible
 - Provide width/height attributes
 - Lazy load images below the fold
@@ -703,6 +712,7 @@ import { VirtualList } from "virtua/solid";
 ## Testing UI Changes
 
 ### Visual Testing
+
 ```bash
 # Start dev server
 bun run dev
@@ -719,6 +729,7 @@ bun run dev
 ```
 
 ### Accessibility Testing
+
 ```bash
 # Use browser DevTools
 - Chrome: Lighthouse Accessibility audit
@@ -732,6 +743,7 @@ bun run dev
 ```
 
 ### Performance Testing
+
 ```bash
 # Chrome DevTools Performance tab
 1. Open DevTools > Performance
@@ -754,6 +766,7 @@ bun run dev
 ### Where to Make Changes
 
 **Want to change...**
+
 - **Global colors** → `/packages/ui/src/styles/colors.css`
 - **Font sizes** → `/packages/ui/src/styles/theme.css`
 - **Button styles** → `/packages/ui/src/components/Button.css`
@@ -764,6 +777,7 @@ bun run dev
 - **Header/nav** → `/packages/console/app/src/component/header.tsx`
 
 ### Where to Add New Components
+
 ```
 /packages/ui/src/components/
 ├── NewComponent.tsx      # Component logic
@@ -772,6 +786,7 @@ bun run dev
 ```
 
 ### Where to Add New Pages
+
 ```
 /packages/app/src/pages/
 └── new-page.tsx          # New page component
@@ -785,26 +800,34 @@ bun run dev
 ## Common Issues & Solutions
 
 ### Issue: Styles not applying
+
 **Solution**:
+
 1. Ensure CSS file is imported in component
 2. Check data attribute syntax matches CSS selector
 3. Clear Vite cache: `rm -rf node_modules/.vite`
 4. Hard refresh browser (Cmd/Ctrl + Shift + R)
 
 ### Issue: Component not rendering
+
 **Solution**:
+
 1. Check component is exported in `index.ts`
 2. Verify import path: `@pinnacle/ui` or `@pinnacle/ui/components/ComponentName`
 3. Check for TypeScript errors: `bun run typecheck`
 
 ### Issue: Dark mode not working
+
 **Solution**:
+
 1. Ensure both light and dark CSS variables are defined
 2. Check for hardcoded colors (replace with CSS variables)
 3. Test with browser DevTools > Rendering > Emulate CSS media
 
 ### Issue: Performance degradation
+
 **Solution**:
+
 1. Use `createMemo` for derived values
 2. Lazy load heavy components
 3. Use virtual scrolling for long lists
@@ -815,6 +838,7 @@ bun run dev
 ## Next Steps
 
 After reading this guide, you should:
+
 1. Explore the `/packages/ui/src/components/` directory
 2. Try modifying a component's styles
 3. Create a simple new component

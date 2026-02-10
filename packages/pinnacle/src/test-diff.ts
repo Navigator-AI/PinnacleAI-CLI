@@ -1,1 +1,2 @@
-import { formatPatch } from 'diff'; console.log('OK')
+import { formatPatch } from "diff"
+console.log("OK")

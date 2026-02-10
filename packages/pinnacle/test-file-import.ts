@@ -1,1 +1,1 @@
-import './src/file/index'
+import "./src/file/index"

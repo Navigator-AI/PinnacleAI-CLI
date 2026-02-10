@@ -21,7 +21,6 @@
   </picture>
 </p>
 
-
 ---
 
 ## About PinnacleAI
@@ -44,12 +43,14 @@ PinnacleAI is an intelligent CLI tool that provides AI-powered coding assistance
 #### Quick Install (Recommended)
 
 **Single User Installation:**
+
 ```bash
 # Linux/macOS - Installs to ~/.pinnacle/bin
 curl -fsSL https://raw.githubusercontent.com/Yaswanth-ampolu/pinnacleai-cli/dev/install.sh | bash
 ```
 
 **System-Wide Installation (All Users):**
+
 ```bash
 # Linux/macOS - Installs to /usr/local/bin (requires sudo)
 # Recommended for servers with multiple users
@@ -57,6 +58,7 @@ curl -fsSL https://raw.githubusercontent.com/Yaswanth-ampolu/pinnacleai-cli/dev/
 ```
 
 **Windows:**
+
 1. Download `pinnacle-cli-windows-x64.tar.gz` from [Releases](https://github.com/Yaswanth-ampolu/pinnacleai-cli/releases)
 2. Extract to get `pinnacle.exe`
 3. Add to PATH
@@ -81,16 +83,17 @@ yarn global add @pinnacle-cli/core
 
 Download pre-built binaries from [Releases](https://github.com/Yaswanth-ampolu/pinnacleai-cli/releases):
 
-| Platform | Architecture | Download |
-|----------|--------------|----------|
-| **Windows** | x64 | `pinnacle-cli-windows-x64.tar.gz` |
-| **macOS** | Apple Silicon (M1/M2/M3) | `pinnacle-cli-darwin-arm64.tar.gz` |
-| **macOS** | Intel | `pinnacle-cli-darwin-x64.tar.gz` |
-| **Linux** | x64 (glibc) | `pinnacle-cli-linux-x64.tar.gz` |
-| **Linux** | arm64 (glibc) | `pinnacle-cli-linux-arm64.tar.gz` |
-| **Linux** | x64 (musl/Alpine) | `pinnacle-cli-linux-x64-musl.tar.gz` |
+| Platform    | Architecture             | Download                             |
+| ----------- | ------------------------ | ------------------------------------ |
+| **Windows** | x64                      | `pinnacle-cli-windows-x64.tar.gz`    |
+| **macOS**   | Apple Silicon (M1/M2/M3) | `pinnacle-cli-darwin-arm64.tar.gz`   |
+| **macOS**   | Intel                    | `pinnacle-cli-darwin-x64.tar.gz`     |
+| **Linux**   | x64 (glibc)              | `pinnacle-cli-linux-x64.tar.gz`      |
+| **Linux**   | arm64 (glibc)            | `pinnacle-cli-linux-arm64.tar.gz`    |
+| **Linux**   | x64 (musl/Alpine)        | `pinnacle-cli-linux-x64-musl.tar.gz` |
 
 After downloading, extract and add to PATH:
+
 ```bash
 # Extract
 tar -xzf pinnacle-cli-*.tar.gz
@@ -141,7 +144,7 @@ Example configuration file (`.pinnacle/pinnacle.jsonc`):
 {
   "provider": "anthropic",
   "model": "claude-sonnet-4",
-  "apiKey": "your-api-key-here"
+  "apiKey": "your-api-key-here",
 }
 ```
 
@@ -190,7 +193,6 @@ PinnacleAI is built as a monorepo with the following packages:
 **Desktop App**
 ![Desktop App](packages/console/app/src/asset/lander/screenshot-splash.png)
 
-
 ---
 
 ### Development
@@ -216,6 +218,7 @@ bun test
 Comprehensive guides available in the [`documentation/`](./documentation/) directory:
 
 #### User Guides
+
 - **[UI Documentation Index](./documentation/00-ui-documentation-index.md)** - Master guide for all UI customization
 - **[UI Customization Guide](./documentation/08-ui-customization-guide.md)** - Web/Desktop UI customization
 - **[UI Quick Reference](./documentation/09-ui-quick-reference.md)** - Practical examples and code snippets
@@ -223,10 +226,12 @@ Comprehensive guides available in the [`documentation/`](./documentation/) direc
 - **[Prompt Improvement Feature](./documentation/PROMPT_IMPROVEMENT_FEATURE.md)** - AI-powered prompt enhancement with Alt+I
 
 #### Installation & Deployment
+
 - **[Release Guide](./RELEASE_GUIDE.md)** - Creating releases and building binaries
 - **[System Installation Permissions](./SYSTEM_INSTALL_PERMISSIONS.md)** - Multi-user server installation guide
 
 #### Developer Guides
+
 - **[Project Overview](./documentation/01-project-overview.md)** - Architecture and structure
 - **[Build System](./documentation/02-build-system.md)** - Build process and tooling
 - **[CLI Architecture](./documentation/03-cli-architecture.md)** - Command-line interface design
@@ -257,6 +262,7 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 ### Acknowledgments
 
 Built with modern technologies:
+
 - [Bun](https://bun.sh) - Fast all-in-one JavaScript runtime
 - [TypeScript](https://www.typescriptlang.org/) - Type-safe JavaScript
 - [React](https://react.dev/) - UI framework

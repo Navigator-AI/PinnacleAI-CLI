@@ -7,6 +7,7 @@ Pinnacle is a sophisticated AI-powered development tool built with modern web te
 ### Core Architecture
 
 **Technology Stack:**
+
 - **Runtime**: Bun (JavaScript/TypeScript runtime)
 - **Language**: TypeScript with strict configuration
 - **Build System**: Custom build scripts using Bun's compiler

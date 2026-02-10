@@ -63,7 +63,11 @@ export namespace PromptImprover {
         }
 
         // Collect text from assistant's message parts
-        if (event.type === "message.part.updated" && assistantMessageID && event.properties?.part?.messageID === assistantMessageID) {
+        if (
+          event.type === "message.part.updated" &&
+          assistantMessageID &&
+          event.properties?.part?.messageID === assistantMessageID
+        ) {
           const part = event.properties.part
 
           // Collect text from text parts

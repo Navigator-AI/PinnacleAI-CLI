@@ -21,6 +21,7 @@ bun --version
 ## Step 1: Initial Setup & Analysis
 
 ### 1.1 Understand Current State
+
 ```bash
 # Navigate to project
 cd /home/yaswanth/programming/pinnacleai-cli
@@ -39,6 +40,7 @@ cd packages/opencode && bun run build --single
 ```
 
 ### 1.2 Create Development Branch
+
 ```bash
 # Create development branch
 git checkout -b pinnacle-development
@@ -50,6 +52,7 @@ git tag pinnacle-backup-$(date +%Y%m%d)
 ## Step 2: Core Configuration (Start Here)
 
 ### 2.1 Update Root Package Configuration
+
 ```bash
 # Edit package.json
 ```
@@ -66,6 +69,7 @@ git tag pinnacle-backup-$(date +%Y%m%d)
 ```
 
 ### 2.2 Rename Main Package
+
 ```bash
 # Rename the main package directory (if needed)
 # Note: May already be named 'pinnacle'
@@ -75,6 +79,7 @@ cd packages/pinnacle
 ```
 
 Edit `packages/pinnacle/package.json`:
+
 ```json
 {
   "name": "pinnacle",
@@ -85,6 +90,7 @@ Edit `packages/pinnacle/package.json`:
 ```
 
 ### 2.3 Update Binary Script
+
 ```bash
 # Rename binary file (if needed)
 # Note: May already be named 'pinnacle'
@@ -92,19 +98,20 @@ Edit `packages/pinnacle/package.json`:
 ```
 
 Edit `packages/pinnacle/bin/pinnacle`:
+
 ```javascript
 // Change all references from 'opencode' to 'pinnacle'
 const base = "pinnacle-" + platform + "-" + arch
 const binary = platform === "windows" ? "pinnacle.exe" : "pinnacle"
 
 // Update error message
-console.error(
-  'Install the "' + base + '" package for your platform'
-)
+console.error('Install the "' + base + '" package for your platform')
 ```
 
 ### 2.4 Update Build Script
+
 Edit `packages/pinnacle/script/build.ts`:
+
 ```typescript
 // Change package name reference
 const name = [
@@ -132,27 +139,32 @@ define: {
 ## Step 3: Source Code Transformation
 
 ### 3.1 Update Main Entry Point
+
 Edit `packages/pinnacle/src/index.ts`:
+
 ```typescript
 // Update CLI configuration
 const cli = yargs(hideBin(process.argv))
   .parserConfiguration({ "populate--": true })
-  .scriptName("pinnacle")  // Changed from "opencode"
+  .scriptName("pinnacle") // Changed from "opencode"
   .wrap(100)
 
 // Update environment variables
 process.env.AGENT = "1"
-process.env.PINNACLE = "1"  // Changed from OPENCODE
+process.env.PINNACLE = "1" // Changed from OPENCODE
 
 // Update logging
-Log.Default.info("pinnacle", {  // Changed from "opencode"
+Log.Default.info("pinnacle", {
+  // Changed from "opencode"
   version: Installation.VERSION,
   args: process.argv.slice(2),
 })
 ```
 
 ### 3.2 Update Installation Module
+
 Edit `packages/pinnacle/src/installation/index.ts`:
+
 ```typescript
 // Update global declarations
 declare global {
@@ -179,6 +191,7 @@ case "npm":
 ```
 
 ### 3.3 Update Configuration System
+
 ```bash
 # Rename configuration directory (if needed)
 # Note: May already be named '.pinnacle'
@@ -186,6 +199,7 @@ case "npm":
 ```
 
 Edit `.pinnacle/pinnacle.jsonc` (renamed from opencode.jsonc):
+
 ```json
 {
   "$schema": "https://pinnacle-cli.ai/config.json",
@@ -203,19 +217,16 @@ Edit `.pinnacle/pinnacle.jsonc` (renamed from opencode.jsonc):
 ## Step 4: Update Dependencies & References
 
 ### 4.1 Update Workspace References
+
 Edit root `package.json`:
+
 ```json
 {
   "workspaces": {
-    "packages": [
-      "packages/*",
-      "packages/console/*",
-      "packages/sdk/js",
-      "packages/slack"
-    ]
+    "packages": ["packages/*", "packages/console/*", "packages/sdk/js", "packages/slack"]
   },
   "dependencies": {
-    "@pinnacle-cli/plugin": "workspace:*",    // Changed from @opencode-ai
+    "@pinnacle-cli/plugin": "workspace:*", // Changed from @opencode-ai
     "@pinnacle-cli/script": "workspace:*",
     "@pinnacle-cli/sdk": "workspace:*"
   }
@@ -223,13 +234,16 @@ Edit root `package.json`:
 ```
 
 ### 4.2 Update Package Dependencies
+
 For each package in the workspace, update references:
+
 ```bash
 # Find and replace in all package.json files
 find packages -name "package.json" -exec sed -i 's/@opencode-ai/@pinnacle-cli/g' {} \;
 ```
 
 ### 4.3 Update Import Statements
+
 ```bash
 # Update TypeScript imports
 find packages -name "*.ts" -exec sed -i 's/@opencode-ai/@pinnacle-cli/g' {} \;
@@ -239,6 +253,7 @@ find packages -name "*.ts" -exec sed -i 's/opencode/pinnacle-cli/g' {} \;
 ## Step 5: Testing & Validation
 
 ### 5.1 Build Test
+
 ```bash
 # Test the build process
 cd packages/pinnacle
@@ -249,6 +264,7 @@ ls -la dist/pinnacle-*/bin/pinnacle
 ```
 
 ### 5.2 Functionality Test
+
 ```bash
 # Test the CLI
 ./dist/pinnacle-*/bin/pinnacle --version
@@ -259,6 +275,7 @@ bun run dev
 ```
 
 ### 5.3 Type Checking
+
 ```bash
 # Run type checking
 bun run typecheck
@@ -269,8 +286,10 @@ bun run typecheck
 ## Step 6: Documentation Updates
 
 ### 6.1 Update README
+
 Create new `README.md`:
-```markdown
+
+````markdown
 # Pinnacle CLI
 
 The AI-powered development tool for modern developers.
@@ -285,6 +304,7 @@ curl -fsSL https://pinnacle-cli.ai/install | bash
 npm i -g pinnacle@latest
 brew install pinnacle
 ```
+````
 
 ## Usage
 
@@ -295,18 +315,20 @@ pinnacle
 # Run specific command
 pinnacle generate "Create a React component"
 ```
-```
+
+````
 
 ### 6.2 Update Documentation
 ```bash
 # Update all markdown files
 find . -name "*.md" -exec sed -i 's/OpenCode/Pinnacle CLI/g' {} \;
 find . -name "*.md" -exec sed -i 's/opencode/pinnacle-cli/g' {} \;
-```
+````
 
 ## Step 7: Final Validation
 
 ### 7.1 Complete Build Test
+
 ```bash
 # Build for all platforms
 cd packages/pinnacle
@@ -317,6 +339,7 @@ ls -la dist/
 ```
 
 ### 7.2 Integration Test
+
 ```bash
 # Test installation script (if available)
 # Test package manager installations
@@ -324,6 +347,7 @@ ls -la dist/
 ```
 
 ### 7.3 Commit Changes
+
 ```bash
 # Stage all changes
 git add .
@@ -362,6 +386,7 @@ After completing the basic transformation:
 4. **Import Errors**: Ensure all package references are updated
 
 ### Debug Commands
+
 ```bash
 # Check build output
 bun run build --single --verbose

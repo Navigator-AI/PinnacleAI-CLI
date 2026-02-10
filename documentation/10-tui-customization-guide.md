@@ -1,6 +1,7 @@
 # TUI (Terminal User Interface) Customization Guide
 
 ## Table of Contents
+
 1. [TUI Overview](#tui-overview)
 2. [TUI Architecture](#tui-architecture)
 3. [Built-in Themes (37 Total)](#built-in-themes)
@@ -15,6 +16,7 @@
 ## TUI Overview
 
 When you run `pinnacle` in your terminal, you get a **Terminal User Interface (TUI)** - a fully interactive, terminal-based application with:
+
 - ✅ Beautiful ASCII art logo
 - ✅ Interactive prompt with syntax highlighting
 - ✅ File tree and session management
@@ -26,11 +28,13 @@ When you run `pinnacle` in your terminal, you get a **Terminal User Interface (T
 ### Technology Stack
 
 **Framework: OpenTUI**
+
 - `@opentui/core` (v0.1.63) - Terminal rendering engine
 - `@opentui/solid` (v0.1.63) - SolidJS bindings for OpenTUI
 - `opentui-spinner` (v0.0.6) - Spinner component
 
 **UI Framework: SolidJS**
+
 - Reactive component composition
 - Same framework as web/desktop apps
 - Familiar development experience
@@ -124,12 +128,14 @@ PinnacleAI CLI comes with **37 pre-built themes**:
 ### Theme Categories
 
 #### Modern Themes
+
 - **pinnacle** (default) - Custom PinnacleAI brand colors
 - **cursor** - Cursor editor theme
 - **vercel** - Vercel design system
 - **mercury** - Clean, modern theme
 
 #### Dark Themes
+
 - **aura** - Purple/blue aura theme
 - **ayu** - Warm, balanced dark theme
 - **catppuccin** - Soothing pastel theme
@@ -156,15 +162,18 @@ PinnacleAI CLI comes with **37 pre-built themes**:
 - **zenburn** - Low-contrast theme
 
 #### Light Themes
+
 - **github** - GitHub light theme
 - **solarized** - Solarized (light/dark)
 
 #### Colorful Themes
+
 - **flexoki** - Colorful, flexible theme
 
 ### Switching Themes
 
 **Method 1: Command Palette**
+
 1. Press `Ctrl+X` or `Cmd+K` (opens command palette)
 2. Type "Switch theme" or "theme"
 3. Select theme from list
@@ -172,19 +181,22 @@ PinnacleAI CLI comes with **37 pre-built themes**:
 
 **Method 2: Configuration File**
 Edit `.pinnacle/pinnacle.jsonc`:
+
 ```jsonc
 {
   "$schema": "https://pinnacle-cli.ai/config.json",
-  "theme": "dracula"  // Set your preferred theme
+  "theme": "dracula", // Set your preferred theme
 }
 ```
 
 **Method 3: Runtime Toggle**
+
 - Press `Ctrl+X` → "Toggle appearance" (switches light/dark mode)
 
 ### Theme Preview
 
 Each theme includes colors for:
+
 - **UI Elements**: Primary, secondary, accent, borders, backgrounds
 - **Status Colors**: Error, warning, success, info
 - **Diff Colors**: Added, removed, context, highlights
@@ -326,7 +338,7 @@ Every theme must follow this structure:
 3. **Set as Default** (in `.pinnacle/pinnacle.jsonc`):
    ```jsonc
    {
-     "theme": "my-awesome-theme"
+     "theme": "my-awesome-theme",
    }
    ```
 
@@ -378,6 +390,7 @@ Every theme must follow this structure:
 **File**: `/packages/pinnacle/src/cli/cmd/tui/component/logo.tsx`
 
 **Default ASCII Logo**:
+
 ```
 █▀▀█ █ █▀▀▄ █▀▀▄ █▀▀█ █▀▀ █   █▀▀ █▀▀█ █   █▀▀ █   █
 █▄▄█ █ █  █ █  █ █▄▄█ █   █   █▀▀ █▄▄█ █   █   █   █
@@ -389,12 +402,12 @@ Edit `/packages/pinnacle/src/cli/cmd/tui/component/logo.tsx`:
 
 ```tsx
 export const Logo = () => {
-  const theme = useTheme();
+  const theme = useTheme()
 
   return (
     <box>
       <text color={theme.primary}>
-{`
+        {`
  ██╗   ██╗ ██████╗ ██╗   ██╗██████╗     ██╗      ██████╗  ██████╗  ██████╗
  ██║   ██║██╔═══██╗██║   ██║██╔══██╗    ██║     ██╔═══██╗██╔════╝ ██╔═══██╗
  ██║   ██║██║   ██║██║   ██║██████╔╝    ██║     ██║   ██║██║  ███╗██║   ██║
@@ -404,11 +417,12 @@ export const Logo = () => {
 `}
       </text>
     </box>
-  );
-};
+  )
+}
 ```
 
 **ASCII Art Generators**:
+
 - https://patorjk.com/software/taag/
 - https://www.ascii-art-generator.org/
 - https://ascii.co.uk/art
@@ -418,6 +432,7 @@ export const Logo = () => {
 **File**: `/packages/pinnacle/src/cli/cmd/tui/component/prompt/index.tsx`
 
 **Features**:
+
 - Multi-line textarea with syntax highlighting
 - File/image paste support (drag files into terminal)
 - Autocomplete with `Tab`
@@ -429,6 +444,7 @@ export const Logo = () => {
 - Agent references with `@@agent`
 
 **Customization**: Edit prompt styling
+
 ```tsx
 <textarea
   backgroundColor={theme.backgroundElement}
@@ -441,12 +457,14 @@ export const Logo = () => {
 ### 3. Dialog System
 
 **Files**:
+
 - `/packages/pinnacle/src/cli/cmd/tui/ui/dialog.tsx` - Base dialog
 - `/packages/pinnacle/src/cli/cmd/tui/ui/dialog-alert.tsx` - Alert
 - `/packages/pinnacle/src/cli/cmd/tui/ui/dialog-confirm.tsx` - Confirmation
 - `/packages/pinnacle/src/cli/cmd/tui/ui/dialog-prompt.tsx` - Input prompt
 
 **Available Dialogs**:
+
 - Model selection (`Ctrl+X` → "Switch model")
 - Agent selection (`Ctrl+X` → "Switch agent")
 - Provider connection (`Ctrl+X` → "Connect provider")
@@ -456,19 +474,14 @@ export const Logo = () => {
 - Help/keybindings (`Ctrl+X` → "Help")
 
 **Custom Dialog Example**:
-```tsx
-import { DialogAlert } from "~/ui/dialog-alert";
 
-const { show } = useDialog();
+```tsx
+import { DialogAlert } from "~/ui/dialog-alert"
+
+const { show } = useDialog()
 
 // Show alert
-show(() => (
-  <DialogAlert
-    title="Custom Alert"
-    description="This is a custom dialog message"
-    confirmText="Got it"
-  />
-));
+show(() => <DialogAlert title="Custom Alert" description="This is a custom dialog message" confirmText="Got it" />)
 ```
 
 ### 4. Toast Notifications
@@ -476,29 +489,31 @@ show(() => (
 **File**: `/packages/pinnacle/src/cli/cmd/tui/ui/toast.tsx`
 
 **Usage**:
-```tsx
-import { useToast } from "~/context/toast";
 
-const toast = useToast();
+```tsx
+import { useToast } from "~/context/toast"
+
+const toast = useToast()
 
 // Success toast
-toast.success("File saved successfully!");
+toast.success("File saved successfully!")
 
 // Error toast
-toast.error("Failed to save file");
+toast.error("Failed to save file")
 
 // Warning toast
-toast.warning("Unsaved changes detected");
+toast.warning("Unsaved changes detected")
 
 // Info toast
-toast.info("Server connected");
+toast.info("Server connected")
 
 // Custom duration
-toast.success("Quick message", 2000);  // 2 seconds
+toast.success("Quick message", 2000) // 2 seconds
 ```
 
 **Customization**:
 Edit `/packages/pinnacle/src/cli/cmd/tui/ui/toast.tsx` to change:
+
 - Position (top-right, bottom-right, etc.)
 - Duration (default 3000ms)
 - Animation style
@@ -509,6 +524,7 @@ Edit `/packages/pinnacle/src/cli/cmd/tui/ui/toast.tsx` to change:
 **File**: `/packages/pinnacle/src/cli/cmd/tui/component/border.tsx`
 
 Decorative borders around panels:
+
 ```tsx
 <Border title="Session Files">
   <FileTree />
@@ -516,6 +532,7 @@ Decorative borders around panels:
 ```
 
 **Border Styles**:
+
 - Single line: `─`, `│`, `┌`, `┐`, `└`, `┘`
 - Double line: `═`, `║`, `╔`, `╗`, `╚`, `╝`
 - Rounded: `─`, `│`, `╭`, `╮`, `╰`, `╯`
@@ -530,6 +547,7 @@ Decorative borders around panels:
 OpenTUI uses a flexbox-based layout system similar to CSS:
 
 **Basic Components**:
+
 - `<box>` - Container with flexbox properties
 - `<text>` - Text rendering
 - `<textarea>` - Multi-line input
@@ -544,21 +562,17 @@ OpenTUI uses a flexbox-based layout system similar to CSS:
   flexGrow={1}
   flexShrink={0}
   gap={2}
-
   // Alignment
   justifyContent="flex-start | center | flex-end | space-between"
   alignItems="flex-start | center | flex-end | stretch"
-
   // Sizing
-  width={80}          // Fixed width
-  height={24}         // Fixed height
+  width={80} // Fixed width
+  height={24} // Fixed height
   minWidth={20}
   maxWidth={100}
-
   // Spacing
   padding={{ left: 2, right: 2, top: 1, bottom: 1 }}
   margin={{ left: 1, right: 1 }}
-
   // Appearance
   backgroundColor={theme.background}
   borderColor={theme.border}
@@ -574,28 +588,19 @@ OpenTUI uses a flexbox-based layout system similar to CSS:
 
 ```tsx
 export const SessionRoute = () => {
-  const theme = useTheme();
+  const theme = useTheme()
 
   return (
     <box flexDirection="column" height="100%">
       {/* Header */}
-      <box
-        height={3}
-        backgroundColor={theme.backgroundPanel}
-        borderColor={theme.border}
-        padding={{ left: 2 }}
-      >
+      <box height={3} backgroundColor={theme.backgroundPanel} borderColor={theme.border} padding={{ left: 2 }}>
         <text>Session: My Project</text>
       </box>
 
       {/* Main Content */}
       <box flexGrow={1} flexDirection="row">
         {/* Sidebar */}
-        <box
-          width={30}
-          backgroundColor={theme.backgroundElement}
-          borderColor={theme.border}
-        >
+        <box width={30} backgroundColor={theme.backgroundElement} borderColor={theme.border}>
           <FileTree />
         </box>
 
@@ -606,16 +611,12 @@ export const SessionRoute = () => {
       </box>
 
       {/* Footer/Prompt */}
-      <box
-        height={5}
-        backgroundColor={theme.backgroundPanel}
-        borderColor={theme.borderActive}
-      >
+      <box height={5} backgroundColor={theme.backgroundPanel} borderColor={theme.borderActive}>
         <Prompt />
       </box>
     </box>
-  );
-};
+  )
+}
 ```
 
 ### Responsive Layout
@@ -623,10 +624,10 @@ export const SessionRoute = () => {
 Detect terminal size and adjust layout:
 
 ```tsx
-import { useSize } from "@opentui/solid";
+import { useSize } from "@opentui/solid"
 
 const TerminalSize = () => {
-  const size = useSize();
+  const size = useSize()
 
   return (
     <box flexDirection={size.width < 80 ? "column" : "row"}>
@@ -634,8 +635,8 @@ const TerminalSize = () => {
       <Sidebar />
       <Content />
     </box>
-  );
-};
+  )
+}
 ```
 
 ---
@@ -645,6 +646,7 @@ const TerminalSize = () => {
 ### Default Keybindings
 
 **Global**:
+
 - `Ctrl+X` or `Cmd+K` - Open command palette
 - `Ctrl+C` - Exit (or cancel current operation)
 - `Ctrl+D` - Exit (alternative)
@@ -652,6 +654,7 @@ const TerminalSize = () => {
 - `Esc` - Close dialog/cancel
 
 **Prompt**:
+
 - `Enter` - Send message (Shift+Enter for new line)
 - `Ctrl+Enter` - Send message (alternative)
 - `Tab` - Accept autocomplete suggestion
@@ -663,6 +666,7 @@ const TerminalSize = () => {
 - `Ctrl+K` - Delete to end of line
 
 **Session**:
+
 - `Ctrl+N` - New session
 - `Ctrl+O` - Open session
 - `Ctrl+W` - Close session
@@ -670,6 +674,7 @@ const TerminalSize = () => {
 - `Ctrl+Shift+Tab` - Previous session
 
 **Navigation**:
+
 - `j` / `k` - Scroll down/up (vim-style)
 - `Page Up` / `Page Down` - Scroll page
 - `Home` / `End` - Scroll to top/bottom
@@ -695,20 +700,21 @@ const TerminalSize = () => {
       "o": "openSession",
       "n": "newSession",
       "t": "switchTheme",
-      "m": "switchModel"
+      "m": "switchModel",
     },
 
     // Textarea keybinds
     "textareaKeybinds": {
       "ctrl+enter": "submit",
       "alt+enter": "newLine",
-      "tab": "autocomplete"
-    }
-  }
+      "tab": "autocomplete",
+    },
+  },
 }
 ```
 
 **Available Actions**:
+
 - `commandPalette` - Open command palette
 - `saveSession` - Save current session
 - `openSession` - Open session dialog
@@ -724,18 +730,18 @@ const TerminalSize = () => {
 **File**: `/packages/pinnacle/src/cli/cmd/tui/context/keybind.tsx`
 
 ```tsx
-import { useKeybind } from "~/context/keybind";
+import { useKeybind } from "~/context/keybind"
 
 const MyComponent = () => {
-  const { register } = useKeybind();
+  const { register } = useKeybind()
 
   // Register custom keybind
   register("ctrl+shift+d", () => {
-    console.log("Custom keybind pressed!");
-  });
+    console.log("Custom keybind pressed!")
+  })
 
-  return <box>My Component</box>;
-};
+  return <box>My Component</box>
+}
 ```
 
 ---
@@ -750,26 +756,26 @@ Modify `render()` call:
 
 ```tsx
 render(() => <App />, {
-  targetFps: 60,              // Frame rate (lower = less CPU)
-  gatherStats: false,         // Performance stats
-  exitOnCtrlC: false,         // Ctrl+C behavior
-  useKittyKeyboard: {},       // Enhanced keyboard protocol
-  clearOnExit: true,          // Clear screen on exit
-});
+  targetFps: 60, // Frame rate (lower = less CPU)
+  gatherStats: false, // Performance stats
+  exitOnCtrlC: false, // Ctrl+C behavior
+  useKittyKeyboard: {}, // Enhanced keyboard protocol
+  clearOnExit: true, // Clear screen on exit
+})
 ```
 
 ### 2. Terminal Feature Detection
 
 ```tsx
-import { getTerminalBackgroundColor } from "~/lib/terminal";
+import { getTerminalBackgroundColor } from "~/lib/terminal"
 
 // Detect dark/light mode
-const mode = await getTerminalBackgroundColor();
+const mode = await getTerminalBackgroundColor()
 // Returns "dark" or "light"
 
 // Check terminal capabilities
-const hasMouseSupport = process.env.TERM?.includes("xterm");
-const hasTrueColor = process.env.COLORTERM === "truecolor";
+const hasMouseSupport = process.env.TERM?.includes("xterm")
+const hasTrueColor = process.env.COLORTERM === "truecolor"
 ```
 
 ### 3. Custom Spinners
@@ -777,34 +783,35 @@ const hasTrueColor = process.env.COLORTERM === "truecolor";
 **File**: `/packages/pinnacle/src/cli/cmd/tui/ui/spinner.ts`
 
 ```tsx
-import { Spinner } from "opentui-spinner";
+import { Spinner } from "opentui-spinner"
 
 const LoadingSpinner = () => {
   return (
     <Spinner
-      type="dots"  // dots, line, arc, circle, bouncingBar
+      type="dots" // dots, line, arc, circle, bouncingBar
       color={theme.primary}
     />
-  );
-};
+  )
+}
 ```
 
 **Available Spinner Types**:
+
 - `dots` - ⠋ ⠙ ⠹ ⠸ ⠼ ⠴ ⠦ ⠧ ⠇ ⠏
 - `line` - ⠂ ⠒ ⠐ ⠰ ⠠ ⠤ ⠄ ⠆ ⠈ ⠘
 - `arc` - ◜ ◠ ◝ ◞ ◡ ◟
 - `circle` - ◐ ◓ ◑ ◒
-- `bouncingBar` - [    ] [=   ] [==  ] [=== ] [====]
+- `bouncingBar` - [ ] [= ] [== ] [=== ] [====]
 
 ### 4. OSC 52 Clipboard Integration
 
 Copy to system clipboard from TUI:
 
 ```tsx
-import { copyToClipboard } from "~/lib/clipboard";
+import { copyToClipboard } from "~/lib/clipboard"
 
 // Copy text to clipboard
-await copyToClipboard("Hello, World!");
+await copyToClipboard("Hello, World!")
 
 // Works even over SSH!
 ```
@@ -814,9 +821,9 @@ await copyToClipboard("Hello, World!");
 Update terminal window title:
 
 ```tsx
-import { setTerminalTitle } from "~/lib/terminal";
+import { setTerminalTitle } from "~/lib/terminal"
 
-setTerminalTitle("PinnacleAI - Session: My Project");
+setTerminalTitle("PinnacleAI - Session: My Project")
 ```
 
 ### 6. Custom Context Providers
@@ -825,40 +832,36 @@ Create custom state management:
 
 ```tsx
 // context/myfeature.tsx
-import { createContext, useContext } from "solid-js";
-import { createStore } from "solid-js/store";
+import { createContext, useContext } from "solid-js"
+import { createStore } from "solid-js/store"
 
-const MyFeatureContext = createContext();
+const MyFeatureContext = createContext()
 
 export const MyFeatureProvider = (props) => {
   const [state, setState] = createStore({
     data: [],
-  });
+  })
 
-  return (
-    <MyFeatureContext.Provider value={{ state, setState }}>
-      {props.children}
-    </MyFeatureContext.Provider>
-  );
-};
+  return <MyFeatureContext.Provider value={{ state, setState }}>{props.children}</MyFeatureContext.Provider>
+}
 
-export const useMyFeature = () => useContext(MyFeatureContext);
+export const useMyFeature = () => useContext(MyFeatureContext)
 ```
 
 ### 7. Performance Optimization
 
 ```tsx
 // Use createMemo for expensive computations
-import { createMemo } from "solid-js";
+import { createMemo } from "solid-js"
 
 const filteredMessages = createMemo(() => {
-  return messages().filter(m => m.visible);
-});
+  return messages().filter((m) => m.visible)
+})
 
 // Lazy load heavy components
-import { lazy } from "solid-js";
+import { lazy } from "solid-js"
 
-const HeavyComponent = lazy(() => import("./HeavyComponent"));
+const HeavyComponent = lazy(() => import("./HeavyComponent"))
 ```
 
 ---
@@ -868,6 +871,7 @@ const HeavyComponent = lazy(() => import("./HeavyComponent"));
 ### Issue: Colors Not Displaying Correctly
 
 **Solution**:
+
 1. Check terminal supports 256 colors: `echo $TERM`
 2. Should be `xterm-256color` or `screen-256color`
 3. Set in shell config: `export TERM=xterm-256color`
@@ -876,6 +880,7 @@ const HeavyComponent = lazy(() => import("./HeavyComponent"));
 ### Issue: Keybindings Not Working
 
 **Solution**:
+
 1. Some terminals don't support all key combinations
 2. Try alternative keybinds in config
 3. Check for conflicts with terminal/tmux keybinds
@@ -884,6 +889,7 @@ const HeavyComponent = lazy(() => import("./HeavyComponent"));
 ### Issue: TUI Flickering
 
 **Solution**:
+
 1. Lower FPS in render options: `targetFps: 30`
 2. Check terminal performance (try different terminal)
 3. Disable animations in theme
@@ -891,6 +897,7 @@ const HeavyComponent = lazy(() => import("./HeavyComponent"));
 ### Issue: Layout Broken on Small Terminals
 
 **Solution**:
+
 1. Minimum recommended terminal size: 80x24
 2. Add responsive breakpoints in layout
 3. Hide sidebars on narrow terminals
@@ -898,6 +905,7 @@ const HeavyComponent = lazy(() => import("./HeavyComponent"));
 ### Issue: Theme Not Loading
 
 **Solution**:
+
 1. Check theme JSON is valid (use JSON validator)
 2. Verify theme file location: `.pinnacle/themes/`
 3. Check file permissions: `chmod 644 theme.json`
@@ -908,6 +916,7 @@ const HeavyComponent = lazy(() => import("./HeavyComponent"));
 ## Best Practices
 
 ### 1. Theme Design
+
 - ✅ Test theme in both dark and light modes
 - ✅ Ensure sufficient contrast (4.5:1 minimum)
 - ✅ Define all required theme properties
@@ -915,6 +924,7 @@ const HeavyComponent = lazy(() => import("./HeavyComponent"));
 - ❌ Don't hardcode colors in components
 
 ### 2. Layout Design
+
 - ✅ Use flexbox for responsive layouts
 - ✅ Test on different terminal sizes (80x24, 120x40, 200x60)
 - ✅ Provide fallbacks for small terminals
@@ -922,6 +932,7 @@ const HeavyComponent = lazy(() => import("./HeavyComponent"));
 - ❌ Don't assume terminal size
 
 ### 3. Performance
+
 - ✅ Use `createMemo` for derived state
 - ✅ Lazy load heavy components
 - ✅ Limit re-renders with proper reactivity
@@ -929,6 +940,7 @@ const HeavyComponent = lazy(() => import("./HeavyComponent"));
 - ❌ Don't render offscreen content
 
 ### 4. Accessibility
+
 - ✅ Support keyboard-only navigation
 - ✅ Provide alternative keybinds
 - ✅ Use clear, descriptive labels
@@ -978,12 +990,12 @@ const HeavyComponent = lazy(() => import("./HeavyComponent"));
 
 ```tsx
 export const Logo = () => {
-  const theme = useTheme();
+  const theme = useTheme()
 
   return (
     <box flexDirection="column" alignItems="center" gap={1}>
       <text color={theme.primary}>
-{`
+        {`
   ███╗   ███╗██╗   ██╗     ██████╗██╗     ██╗
   ████╗ ████║╚██╗ ██╔╝    ██╔════╝██║     ██║
   ██╔████╔██║ ╚████╔╝     ██║     ██║     ██║
@@ -992,20 +1004,18 @@ export const Logo = () => {
   ╚═╝     ╚═╝   ╚═╝        ╚═════╝╚══════╝╚═╝
 `}
       </text>
-      <text color={theme.textMuted}>
-        Powered by AI
-      </text>
+      <text color={theme.textMuted}>Powered by AI</text>
     </box>
-  );
-};
+  )
+}
 ```
 
 ### Example 3: Custom Dashboard Layout
 
 ```tsx
 const Dashboard = () => {
-  const theme = useTheme();
-  const size = useSize();
+  const theme = useTheme()
+  const size = useSize()
 
   return (
     <box flexDirection="column" height="100%">
@@ -1018,7 +1028,9 @@ const Dashboard = () => {
         borderStyle="single"
         justifyContent="space-between"
       >
-        <text color={theme.primary} bold>My Dashboard</text>
+        <text color={theme.primary} bold>
+          My Dashboard
+        </text>
         <text color={theme.textMuted}>Ctrl+X for commands</text>
       </box>
 
@@ -1035,8 +1047,8 @@ const Dashboard = () => {
         </box>
       </box>
     </box>
-  );
-};
+  )
+}
 ```
 
 ---
@@ -1044,16 +1056,19 @@ const Dashboard = () => {
 ## Resources
 
 ### Documentation
+
 - **OpenTUI Docs**: https://github.com/opentui/opentui
 - **SolidJS Docs**: https://www.solidjs.com/docs
 - **Terminal ANSI Codes**: https://en.wikipedia.org/wiki/ANSI_escape_code
 
 ### Tools
+
 - **ASCII Art Generator**: https://patorjk.com/software/taag/
 - **Color Scheme Designer**: https://coolors.co/
 - **JSON Validator**: https://jsonlint.com/
 
 ### Inspiration
+
 - **Radix Colors**: https://www.radix-ui.com/colors
 - **VSCode Themes**: https://vscodethemes.com/
 - **Terminal Themes**: https://github.com/mbadolato/iTerm2-Color-Schemes
@@ -1063,6 +1078,7 @@ const Dashboard = () => {
 ## Conclusion
 
 The PinnacleAI TUI is built on modern, performant technologies with extensive customization options:
+
 - **37 built-in themes** + unlimited custom themes
 - **Flexible layout system** with OpenTUI flexbox
 - **Customizable keybindings** for your workflow

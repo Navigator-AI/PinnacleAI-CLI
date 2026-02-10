@@ -580,8 +580,7 @@ export function Prompt(props: PromptProps) {
       inputText.startsWith("/") &&
       iife(() => {
         const command = inputText.split(" ")[0].slice(1)
-        console.log(command)
-        return sync.data.command.some((x) => x.name === command)
+        return sync.data.command.some((x) => x.name === command) || command === "snapshot-ui"
       })
     ) {
       let [command, ...args] = inputText.split(" ")

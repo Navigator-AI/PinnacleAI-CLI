@@ -3,6 +3,7 @@
 ## Overview
 
 This guide walks you through creating a new release (v1.0.201) with:
+
 - ✅ All binaries for Windows, macOS, and Linux
 - ✅ Automatic GitHub release creation
 - ✅ Binary uploads to GitHub releases
@@ -17,6 +18,7 @@ This guide walks you through creating a new release (v1.0.201) with:
 You need a GitHub token with `repo` permissions.
 
 **Create token:**
+
 1. Go to https://github.com/settings/tokens
 2. Click "Generate new token" → "Generate new token (classic)"
 3. Name it: "PinnacleAI Release Token"
@@ -25,11 +27,13 @@ You need a GitHub token with `repo` permissions.
 6. **Copy the token immediately** (you won't see it again!)
 
 **Set token as environment variable:**
+
 ```bash
 export GITHUB_TOKEN='your_token_here'
 ```
 
 **Make it permanent (optional):**
+
 ```bash
 # Add to ~/.bashrc or ~/.zshrc
 echo 'export GITHUB_TOKEN="your_token_here"' >> ~/.bashrc
@@ -103,6 +107,7 @@ ls -lh *.tar.gz
 ```
 
 **Expected files:**
+
 - `pinnacle-cli-windows-x64.tar.gz` (contains pinnacle.exe)
 - `pinnacle-cli-windows-x64-baseline.tar.gz`
 - `pinnacle-cli-darwin-arm64.tar.gz`
@@ -124,12 +129,14 @@ chmod +x create-release.sh
 ```
 
 **What the script does:**
+
 1. ✅ Creates GitHub release with tag `v1.0.201`
 2. ✅ Adds comprehensive release notes
 3. ✅ Uploads all `.tar.gz` binaries to the release
 4. ✅ Makes release public (not draft)
 
 **Expected output:**
+
 ```
 Creating GitHub release v1.0.201...
 Creating release via API...
@@ -149,6 +156,7 @@ View at: https://github.com/Yaswanth-ampolu/pinnacleai-cli/releases/tag/v1.0.201
 ### Step 5: Verify Release
 
 1. **Go to releases page:**
+
    ```
    https://github.com/Yaswanth-ampolu/pinnacleai-cli/releases
    ```
@@ -159,6 +167,7 @@ View at: https://github.com/Yaswanth-ampolu/pinnacleai-cli/releases/tag/v1.0.201
    - ✅ Windows, macOS, Linux variants
 
 3. **Test installation:**
+
    ```bash
    # Linux/macOS
    curl -fsSL https://raw.githubusercontent.com/Yaswanth-ampolu/pinnacleai-cli/dev/install.sh | bash
@@ -200,6 +209,7 @@ git push origin v1.0.201
 5. Click "Run workflow"
 
 **Note:** Currently `publish.yml` is backed up as `publish.yml.backup`. To use this method, rename it back:
+
 ```bash
 mv .github/workflows/publish.yml.backup .github/workflows/publish.yml
 git add .github/workflows/publish.yml
@@ -216,6 +226,7 @@ Users can extract `pinnacle.exe` from the tar.gz:
 ### Windows Users:
 
 **Option 1: 7-Zip (Recommended)**
+
 ```powershell
 # Download pinnacle-cli-windows-x64.tar.gz from releases
 # Right-click → 7-Zip → Extract Here (twice)
@@ -223,6 +234,7 @@ Users can extract `pinnacle.exe` from the tar.gz:
 ```
 
 **Option 2: PowerShell**
+
 ```powershell
 # Download tar.gz file
 Invoke-WebRequest -Uri "https://github.com/Yaswanth-ampolu/pinnacleai-cli/releases/download/v1.0.201/pinnacle-cli-windows-x64.tar.gz" -OutFile "pinnacle.tar.gz"
@@ -272,15 +284,19 @@ After creating the release:
 ## Troubleshooting
 
 ### Issue: "GITHUB_TOKEN not set"
+
 **Solution:**
+
 ```bash
 export GITHUB_TOKEN='your_token_here'
 ./create-release.sh
 ```
 
 ### Issue: "Release already exists"
+
 **Solution:**
 Delete the release and tag first:
+
 ```bash
 # Delete tag locally
 git tag -d v1.0.201
@@ -296,7 +312,9 @@ gh release delete v1.0.201
 ```
 
 ### Issue: "No tar.gz files found"
+
 **Solution:**
+
 ```bash
 cd packages/pinnacle/dist
 for dir in pinnacle-cli-*/; do
@@ -305,7 +323,9 @@ done
 ```
 
 ### Issue: "Binary doesn't work on Windows"
+
 **Solution:**
+
 - Ensure you're building with correct target: `win32` in build.ts
 - Check that `pinnacle.exe` is the actual executable
 - Test on Windows VM before release
@@ -348,19 +368,19 @@ chmod +x create-release.sh
 
 ### Binaries Included in Release:
 
-| File | Platform | Arch | Notes |
-|------|----------|------|-------|
-| `pinnacle-cli-windows-x64.tar.gz` | Windows | x64 | Contains `pinnacle.exe` |
-| `pinnacle-cli-windows-x64-baseline.tar.gz` | Windows | x64 | Baseline (older CPUs) |
-| `pinnacle-cli-darwin-arm64.tar.gz` | macOS | Apple Silicon | M1/M2/M3 Macs |
-| `pinnacle-cli-darwin-x64.tar.gz` | macOS | Intel | Intel Macs |
-| `pinnacle-cli-darwin-x64-baseline.tar.gz` | macOS | Intel | Older Intel Macs |
-| `pinnacle-cli-linux-x64.tar.gz` | Linux | x64 | glibc (Ubuntu, Debian, etc.) |
-| `pinnacle-cli-linux-x64-baseline.tar.gz` | Linux | x64 | Baseline glibc |
-| `pinnacle-cli-linux-x64-musl.tar.gz` | Linux | x64 | musl (Alpine, etc.) |
-| `pinnacle-cli-linux-x64-baseline-musl.tar.gz` | Linux | x64 | Baseline musl |
-| `pinnacle-cli-linux-arm64.tar.gz` | Linux | arm64 | glibc (Raspberry Pi, etc.) |
-| `pinnacle-cli-linux-arm64-musl.tar.gz` | Linux | arm64 | musl |
+| File                                          | Platform | Arch          | Notes                        |
+| --------------------------------------------- | -------- | ------------- | ---------------------------- |
+| `pinnacle-cli-windows-x64.tar.gz`             | Windows  | x64           | Contains `pinnacle.exe`      |
+| `pinnacle-cli-windows-x64-baseline.tar.gz`    | Windows  | x64           | Baseline (older CPUs)        |
+| `pinnacle-cli-darwin-arm64.tar.gz`            | macOS    | Apple Silicon | M1/M2/M3 Macs                |
+| `pinnacle-cli-darwin-x64.tar.gz`              | macOS    | Intel         | Intel Macs                   |
+| `pinnacle-cli-darwin-x64-baseline.tar.gz`     | macOS    | Intel         | Older Intel Macs             |
+| `pinnacle-cli-linux-x64.tar.gz`               | Linux    | x64           | glibc (Ubuntu, Debian, etc.) |
+| `pinnacle-cli-linux-x64-baseline.tar.gz`      | Linux    | x64           | Baseline glibc               |
+| `pinnacle-cli-linux-x64-musl.tar.gz`          | Linux    | x64           | musl (Alpine, etc.)          |
+| `pinnacle-cli-linux-x64-baseline-musl.tar.gz` | Linux    | x64           | Baseline musl                |
+| `pinnacle-cli-linux-arm64.tar.gz`             | Linux    | arm64         | glibc (Raspberry Pi, etc.)   |
+| `pinnacle-cli-linux-arm64-musl.tar.gz`        | Linux    | arm64         | musl                         |
 
 ---
 

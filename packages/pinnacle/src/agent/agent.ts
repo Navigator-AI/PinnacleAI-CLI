@@ -90,7 +90,7 @@ export namespace Agent {
         .boolean()
         .optional()
         .describe(
-          "Enable automatic continuation when model returns end_turn (for extended thinking models). Defaults to true."
+          "Enable automatic continuation when model returns end_turn (for extended thinking models). Defaults to true.",
         ),
       maxContinuations: z
         .number()

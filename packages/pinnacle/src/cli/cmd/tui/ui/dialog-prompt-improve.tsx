@@ -100,8 +100,7 @@ export function DialogPromptImprove(props: DialogPromptImproveProps) {
               <text fg={key === store.active ? theme.selectedListItemText : theme.textMuted}>
                 <span style={{ fg: key === store.active ? theme.selectedListItemText : theme.text }}>
                   {key === "accept" ? "a" : key === "edit" ? "e" : "c"}
-                </span>
-                {" "}
+                </span>{" "}
                 {key}
               </text>
             </box>

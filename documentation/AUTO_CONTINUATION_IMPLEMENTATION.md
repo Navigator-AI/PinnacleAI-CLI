@@ -5,11 +5,13 @@
 Added **automatic continuation support for extended thinking models** (like Claude Sonnet 4.5 Thinking) to PinnacleAI CLI.
 
 ## The Problem (Before)
+
 - Claude returns `finish_reason: "end_turn"` when it wants to continue thinking
 - Claude Code automatically continues → seamless experience
 - PinnacleAI stopped and showed "?" → broken experience
 
 ## The Solution (After)
+
 - PinnacleAI now automatically continues when it receives `end_turn`
 - No more manual "?" prompts during extended thinking
 - Configurable with safety limits
@@ -17,13 +19,15 @@ Added **automatic continuation support for extended thinking models** (like Clau
 ## How It Works
 
 ### 1. Detection (`session/processor.ts`)
+
 ```typescript
 if (finishReason === "end_turn") {
-  return "end_turn"  // Signal to continue
+  return "end_turn" // Signal to continue
 }
 ```
 
 ### 2. Auto-Continuation (`session/prompt.ts`)
+
 ```typescript
 if (result === "end_turn") {
   // Create empty user message to continue
@@ -33,6 +37,7 @@ if (result === "end_turn") {
 ```
 
 ### 3. Safety Limits
+
 - Default: Max 20 auto-continuations per turn
 - Prevents infinite loops
 - Resets on normal tool use
@@ -40,34 +45,37 @@ if (result === "end_turn") {
 ## Configuration
 
 ### Agent Settings (pinnacle.json)
+
 ```json
 {
   "agent": {
     "build": {
-      "autoContinue": true,        // Enable/disable (default: true)
-      "maxContinuations": 20      // Max continuations (default: 20)
+      "autoContinue": true, // Enable/disable (default: true)
+      "maxContinuations": 20 // Max continuations (default: 20)
     }
   }
 }
 ```
 
 ### Disable for Specific Agent
+
 ```json
 {
   "agent": {
     "myagent": {
-      "autoContinue": false  // Stops after first end_turn
+      "autoContinue": false // Stops after first end_turn
     }
   }
 }
 ```
 
 ### Increase Limit for Complex Tasks
+
 ```json
 {
   "agent": {
     "build": {
-      "maxContinuations": 50  // Allow more continuations
+      "maxContinuations": 50 // Allow more continuations
     }
   }
 }
@@ -76,9 +84,11 @@ if (result === "end_turn") {
 ## Testing
 
 1. **Test with thinking model:**
+
    ```bash
    pinnacle-cli run "Create a complex Flask app with dashboard"
    ```
+
    - Should continue smoothly without "?" prompts
    - Should see auto-continuation in logs
 
@@ -98,6 +108,7 @@ Auto-continuing due to end_turn finish reason { step: 5, continuationCount: 2, m
 ```
 
 Or if limit reached:
+
 ```
 Maximum auto-continuations reached, stopping { continuationCount: 20, maxContinuations: 20 }
 ```

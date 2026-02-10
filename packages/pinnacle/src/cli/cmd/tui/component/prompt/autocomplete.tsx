@@ -293,6 +293,18 @@ export function Autocomplete(props: {
 
     results.push(
       {
+        display: "/snapshot-ui",
+        aliases: ["snapshot-ui"],
+        description: "open Snapshot UI (read-only browser)",
+        onSelect: () => {
+          const newText = "/snapshot-ui "
+          const cursor = props.input().logicalCursor
+          props.input().deleteRange(0, 0, cursor.row, cursor.col)
+          props.input().insertText(newText)
+          props.input().cursorOffset = Bun.stringWidth(newText)
+        },
+      },
+      {
         display: "/new",
         aliases: ["/clear"],
         description: "create a new session",

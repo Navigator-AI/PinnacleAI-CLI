@@ -272,7 +272,7 @@ export namespace SessionPrompt {
         if (emptySessionRetries < MAX_RETRIES) {
           emptySessionRetries++
           log.warn("No user message found in stream, retrying...", { sessionID, step, retry: emptySessionRetries })
-          await new Promise(resolve => setTimeout(resolve, 100))
+          await new Promise((resolve) => setTimeout(resolve, 100))
           continue
         } else {
           throw new Error(`No user message found in stream after ${MAX_RETRIES} retries. Session may be corrupted.`)
@@ -655,7 +655,9 @@ export namespace SessionPrompt {
           maxContinuations,
           sessionID,
           reason,
-          pendingTodos: hasPendingTodos ? currentTodos.filter((t) => t.status === "pending" || t.status === "in_progress") : undefined,
+          pendingTodos: hasPendingTodos
+            ? currentTodos.filter((t) => t.status === "pending" || t.status === "in_progress")
+            : undefined,
         })
 
         continuationCount++

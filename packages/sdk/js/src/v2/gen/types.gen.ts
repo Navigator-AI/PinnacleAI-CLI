@@ -978,6 +978,10 @@ export type KeybindsConfig = {
    */
   input_paste?: string
   /**
+   * Improve current prompt
+   */
+  input_improve_prompt?: string
+  /**
    * Submit input
    */
   input_submit?: string
@@ -1469,6 +1473,9 @@ export type Config = {
   mode?: {
     build?: AgentConfig
     plan?: AgentConfig
+    context?: AgentConfig
+    triage?: AgentConfig
+    docs?: AgentConfig
     [key: string]: AgentConfig | undefined
   }
   /**
@@ -1477,6 +1484,9 @@ export type Config = {
   agent?: {
     plan?: AgentConfig
     build?: AgentConfig
+    context?: AgentConfig
+    triage?: AgentConfig
+    docs?: AgentConfig
     general?: AgentConfig
     explore?: AgentConfig
     title?: AgentConfig
@@ -1847,6 +1857,14 @@ export type Agent = {
     [key: string]: unknown
   }
   maxSteps?: number
+  /**
+   * Enable automatic continuation when model returns end_turn (for extended thinking models). Defaults to true.
+   */
+  autoContinue?: boolean
+  /**
+   * Maximum number of automatic continuations allowed per turn. Defaults to 20.
+   */
+  maxContinuations?: number
 }
 
 export type McpStatusConnected = {
@@ -2712,6 +2730,41 @@ export type SessionAbortResponses = {
 }
 
 export type SessionAbortResponse = SessionAbortResponses[keyof SessionAbortResponses]
+
+export type SessionSnapshotData = {
+  body?: never
+  path: {
+    sessionID: string
+  }
+  query?: {
+    directory?: string
+  }
+  url: "/session/{sessionID}/snapshot"
+}
+
+export type SessionSnapshotErrors = {
+  /**
+   * Bad request
+   */
+  400: BadRequestError
+  /**
+   * Not found
+   */
+  404: NotFoundError
+}
+
+export type SessionSnapshotError = SessionSnapshotErrors[keyof SessionSnapshotErrors]
+
+export type SessionSnapshotResponses = {
+  /**
+   * Snapshot created
+   */
+  200: {
+    hash?: string
+  }
+}
+
+export type SessionSnapshotResponse = SessionSnapshotResponses[keyof SessionSnapshotResponses]
 
 export type SessionUnshareData = {
   body?: never

@@ -14,6 +14,8 @@ import { SessionProcessor } from "./processor"
 import { fn } from "@/util/fn"
 import { Agent } from "@/agent/agent"
 import { Plugin } from "@/plugin"
+import { LLM } from "./llm"
+import { Storage } from "@/storage/storage"
 
 export namespace SessionCompaction {
   const log = Log.create({ service: "session.compaction" })
@@ -189,6 +191,190 @@ export namespace SessionCompaction {
     Bus.publish(Event.Compacted, { sessionID: input.sessionID })
     return "continue"
   }
+
+  /** Default instruction for generating a compaction summary. Used when none is provided. */
+  export const DEFAULT_SUMMARY_INSTRUCTION = `Summarize the conversation so it can be used to continue in a new context. Preserve:
+- Key technical decisions and rationale
+- Architecture and design changes
+- Active tasks and next steps
+- Constraints and requirements
+- File and path references
+- Unresolved issues and open questions
+Remove or condense:
+- Redundant explanations and repeated points
+- Debug loops and repeated failed attempts
+- Verbose back-and-forth that does not add information
+Output a single, coherent summary that would let an assistant continue the work without the full history.`
+
+  /**
+   * Generate a compaction summary from session messages using the LLM. Does not modify the session.
+   */
+  export const generateSummary = fn(
+    z.object({
+      sessionID: Identifier.schema("session"),
+      providerID: z.string(),
+      modelID: z.string(),
+      instruction: z.string().optional(),
+    }),
+    async (input) => {
+      const messages = await Session.messages({ sessionID: input.sessionID })
+      if (messages.length === 0) {
+        return { summary: "" }
+      }
+      const lastUser = messages.findLast((m) => m.info.role === "user")?.info as MessageV2.User | undefined
+      const userMessage: MessageV2.User = lastUser ?? {
+        id: Identifier.ascending("message"),
+        role: "user",
+        sessionID: input.sessionID,
+        time: { created: Date.now() },
+        agent: await Agent.defaultAgent(),
+        model: { providerID: input.providerID, modelID: input.modelID },
+      }
+      const agent = await Agent.get("compaction")
+      const model = agent.model
+        ? await Provider.getModel(agent.model.providerID, agent.model.modelID)
+        : await Provider.getModel(input.providerID, input.modelID)
+      const compacting = await Plugin.trigger(
+        "experimental.session.compacting",
+        { sessionID: input.sessionID },
+        { context: [], prompt: undefined },
+      )
+      const promptText =
+        input.instruction ??
+        compacting.prompt ??
+        [DEFAULT_SUMMARY_INSTRUCTION, ...compacting.context].join("\n\n")
+      const abort = new AbortController()
+      const stream = await LLM.stream({
+        user: userMessage,
+        agent,
+        tools: {},
+        model,
+        small: false,
+        messages: [
+          ...MessageV2.toModelMessage(messages),
+          {
+            role: "user" as const,
+            content: [{ type: "text" as const, text: promptText }],
+          },
+        ],
+        abort: abort.signal,
+        sessionID: input.sessionID,
+        system: [],
+        retries: 2,
+      })
+      const summary = (await stream.text)?.trim() ?? ""
+      log.info("generateSummary", { sessionID: input.sessionID, summaryLength: summary.length })
+      return { summary }
+    },
+  )
+
+  /**
+   * Replace all session messages with a single system-level message containing the compacted summary.
+   * Does not delete archived files. Increments session compaction metadata.
+   */
+  export const applySummary = fn(
+    z.object({
+      sessionID: Identifier.schema("session"),
+      summary: z.string(),
+      providerID: z.string(),
+      modelID: z.string(),
+    }),
+    async (input) => {
+      await Session.get(input.sessionID)
+      
+      // Remove all existing messages and their parts (including any previous summary messages)
+      const messageKeys = await Storage.list(["message", input.sessionID])
+      log.info("applySummary", {
+        sessionID: input.sessionID,
+        removingMessages: messageKeys.length,
+      })
+      
+      for (const msgKey of messageKeys) {
+        const messageID = msgKey[msgKey.length - 1] as string
+        const partKeys = await Storage.list(["part", messageID])
+        for (const partKey of partKeys) {
+          await Storage.remove(partKey)
+          Bus.publish(MessageV2.Event.PartRemoved, {
+            sessionID: input.sessionID,
+            messageID,
+            partID: partKey[partKey.length - 1] as string,
+          })
+        }
+        await Storage.remove(msgKey)
+        Bus.publish(MessageV2.Event.Removed, {
+          sessionID: input.sessionID,
+          messageID,
+        })
+      }
+      
+      // Verify all messages are removed before creating new summary
+      const remainingMessages = await Storage.list(["message", input.sessionID])
+      if (remainingMessages.length > 0) {
+        log.warn("applySummary", {
+          sessionID: input.sessionID,
+          warning: "Some messages were not removed, retrying removal",
+          remainingCount: remainingMessages.length,
+        })
+        // Retry removal
+        for (const msgKey of remainingMessages) {
+          const messageID = msgKey[msgKey.length - 1] as string
+          const partKeys = await Storage.list(["part", messageID])
+          for (const partKey of partKeys) {
+            await Storage.remove(partKey)
+            Bus.publish(MessageV2.Event.PartRemoved, {
+              sessionID: input.sessionID,
+              messageID,
+              partID: partKey[partKey.length - 1] as string,
+            })
+          }
+          await Storage.remove(msgKey)
+          Bus.publish(MessageV2.Event.Removed, {
+            sessionID: input.sessionID,
+            messageID,
+          })
+        }
+      }
+      
+      // Create a single summary message
+      const agent = await Agent.defaultAgent()
+      const userMsg = await Session.updateMessage({
+        id: Identifier.ascending("message"),
+        role: "user",
+        sessionID: input.sessionID,
+        time: { created: Date.now() },
+        agent,
+        model: { providerID: input.providerID, modelID: input.modelID },
+      })
+      await Session.updatePart({
+        id: Identifier.ascending("part"),
+        messageID: userMsg.id,
+        sessionID: input.sessionID,
+        type: "text",
+        synthetic: true,
+        text: input.summary,
+        time: { start: Date.now(), end: Date.now() },
+      })
+      
+      log.info("applySummary", {
+        sessionID: input.sessionID,
+        createdSummaryMessage: userMsg.id,
+      })
+      const now = Date.now()
+      await Session.update(input.sessionID, (draft) => {
+        draft.time.compacting = now
+        draft.compactionCount = (draft.compactionCount ?? 0) + 1
+      })
+      const session = await Session.get(input.sessionID)
+      log.info("applySummary", {
+        sessionID: input.sessionID,
+        replacedWithSummary: true,
+        compactionMetadata: {
+          compactionCount: session.compactionCount,
+          lastCompactionAt: session.time.compacting,
+        },
+      })
+    },
+  )
 
   export const create = fn(
     z.object({

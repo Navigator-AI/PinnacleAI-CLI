@@ -28,9 +28,13 @@ import { createColors, createFrames } from "../../ui/spinner.ts"
 import { useDialog } from "@tui/ui/dialog"
 import { DialogProvider as DialogProviderConnect } from "../dialog-provider"
 import { DialogAlert } from "../../ui/dialog-alert"
+import { DialogConfirm } from "../../ui/dialog-confirm"
 import { DialogPromptImprove } from "../../ui/dialog-prompt-improve"
 import { useToast } from "../../ui/toast"
 import { PromptImprover } from "@/session/prompt-improver"
+import path from "node:path"
+import fs from "node:fs/promises"
+import os from "node:os"
 
 export type PromptProps = {
   sessionID?: string
@@ -520,6 +524,240 @@ export function Prompt(props: PromptProps) {
     },
   })
 
+  const COMPACT_SUMMARY_INSTRUCTION = `Summarize the conversation so it can be used to continue in a new context. Preserve:
+- Key technical decisions and rationale
+- Architecture and design changes
+- Active tasks and next steps
+- Constraints and requirements
+- File and path references
+- Unresolved issues and open questions
+Remove or condense:
+- Redundant explanations and repeated points
+- Debug loops and repeated failed attempts
+- Verbose back-and-forth that does not add information
+Output a single, coherent summary that would let an assistant continue the work without the full history.`
+
+  const COMPACT_PREVIEW_MAX_MESSAGE_LENGTH = 1500
+  let isCompacting = false
+
+  async function handleCompactCommand(session: string, options?: { preview?: boolean }) {
+    // Prevent multiple simultaneous compaction calls
+    if (isCompacting) {
+      console.error("[compact] Compaction already in progress. Ignoring duplicate call.")
+      toast.show({
+        message: "Compaction already in progress. Please wait.",
+        variant: "warning",
+        duration: 2000,
+      })
+      return
+    }
+    
+    isCompacting = true
+    try {
+      const preview = options?.preview === true
+      console.error(`[compact] Starting compaction${preview ? " in preview mode" : ""} for session: ${session}`)
+      
+      const selectedModel = local.model.current()
+      if (!selectedModel) {
+        promptModelWarning()
+        return
+      }
+      
+      if (!session) {
+        throw new Error("Session ID is missing or invalid.")
+      }
+      
+      console.error("[compact] Step 1: Collecting messages...")
+      const response = await sdk.client.session.messages({ sessionID: session })
+      if (!response.data) {
+        throw new Error(`Failed to fetch messages for session ${session}. Response: ${JSON.stringify(response)}`)
+      }
+      const rawMessages = response.data ?? []
+      const collectedHistory = rawMessages.map((m) => ({
+        info: { ...m.info },
+        parts: [...(m.parts ?? [])],
+      }))
+      const count = collectedHistory.length
+      console.error(`[compact] Step 1 complete: Collected ${count} messages.`)
+      
+      if (count === 0) {
+        throw new Error("No messages found in session. Cannot compact an empty session.")
+      }
+
+      console.error("[compact] Step 2: Resolving session directory...")
+      let directory: string
+      try {
+        directory =
+          sync.session.get(session)?.directory ?? 
+          (await sdk.client.session.get({ sessionID: session }).then((r) => r.data?.directory)) ?? 
+          process.cwd()
+      } catch (err) {
+        throw new Error(`Failed to get session directory: ${err instanceof Error ? err.message : String(err)}`)
+      }
+      const baseDir = path.resolve(directory)
+      console.error(`[compact] Step 2 complete: Using directory ${baseDir}`)
+
+      const timestamp = new Date()
+      const filenameTimestamp = timestamp.toISOString().replace("T", "-").replace(/:/g, "").slice(0, 19)
+      const archivePayload = {
+        timestamp: timestamp.toISOString(),
+        messageCount: count,
+        messages: collectedHistory,
+      }
+
+      const dirsToTry = [
+        path.resolve(baseDir, ".ai", "archives"),
+        path.resolve(process.cwd(), ".ai", "archives"),
+        path.join(os.tmpdir(), "pinnacle-archives", ".ai", "archives"),
+      ]
+      let archivesDir: string = dirsToTry[0]
+      for (const dir of dirsToTry) {
+        try {
+          await fs.mkdir(dir, { recursive: true })
+          archivesDir = dir
+          console.log(`[compact] .ai/archives created at: ${dir}`)
+          break
+        } catch (e) {
+          if (dir === dirsToTry[dirsToTry.length - 1]) throw e
+          console.warn(`[compact] Could not create .ai/archives at ${dir}, trying next path:`, e)
+        }
+      }
+
+      try {
+        const archivePath = path.join(archivesDir, `session-${filenameTimestamp}.json`)
+        await fs.writeFile(archivePath, JSON.stringify(archivePayload, null, 2), "utf-8")
+        console.error(`[compact] Archive successful. Saved to ${archivePath}`)
+        toast.show({
+          message: `Archived ${count} message${count === 1 ? "" : "s"} to .ai/archives/`,
+          variant: "success",
+        })
+      } catch (writeErr) {
+        console.warn("[compact] Archive write failed (folder was created; execution continues):", writeErr)
+        toast.show({
+          message: `.ai/archives created. File write failed. Compaction continues.`,
+          variant: "warning",
+        })
+      }
+
+      console.error("[compact] Step 3: Generating summary with LLM...")
+      const baseUrl = (sdk as { url?: string }).url ?? ""
+      if (!baseUrl) {
+        throw new Error("SDK URL is not available. Cannot generate summary.")
+      }
+      
+      const summaryUrl = `${baseUrl.replace(/\/$/, "")}/session/${encodeURIComponent(session)}/compact-summary`
+      console.error(`[compact] Calling summary endpoint: ${summaryUrl}`)
+      
+      const summaryRes = await fetch(summaryUrl, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-pinnacle-directory": directory,
+        },
+        body: JSON.stringify({
+          providerID: selectedModel.providerID,
+          modelID: selectedModel.modelID,
+          instruction: COMPACT_SUMMARY_INSTRUCTION,
+        }),
+      })
+      if (!summaryRes.ok) {
+        console.warn("[compact] Summary generation failed:", summaryRes.status, await summaryRes.text())
+        toast.show({
+          message: "Summary generation failed. Compaction aborted.",
+          variant: "error",
+        })
+        return
+      }
+      const summaryData = (await summaryRes.json()) as { summary?: string }
+      const summary = typeof summaryData?.summary === "string" ? summaryData.summary.trim() : ""
+      if (!summary) {
+        console.warn("[compact] Summary was empty. Compaction aborted.")
+        toast.show({
+          message: "Summary was empty. Compaction aborted.",
+          variant: "error",
+        })
+        return
+      }
+      console.error("[compact] Step 3 complete: Summary generation succeeded.")
+
+      if (preview) {
+        const displaySummary =
+          summary.length > COMPACT_PREVIEW_MAX_MESSAGE_LENGTH
+            ? summary.slice(0, COMPACT_PREVIEW_MAX_MESSAGE_LENGTH) + "\n\n[... truncated]"
+            : summary
+        console.error("[compact] Preview:\n", summary)
+        const applyMessage = `Summary (${summary.length} chars):\n\n${displaySummary}\n\nApply compaction? Session history will be replaced with this summary.`
+        const confirmed = await DialogConfirm.show(dialog, "Compact preview", applyMessage)
+        if (!confirmed) {
+          toast.show({ message: "Compaction cancelled.", variant: "info" })
+          return
+        }
+      }
+
+      const applyRes = await fetch(
+        `${baseUrl.replace(/\/$/, "")}/session/${encodeURIComponent(session)}/compact-apply`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-pinnacle-directory": directory,
+          },
+          body: JSON.stringify({
+            summary,
+            providerID: selectedModel.providerID,
+            modelID: selectedModel.modelID,
+          }),
+        },
+      )
+      if (!applyRes.ok) {
+        console.warn("[compact] Apply failed:", applyRes.status, await applyRes.text())
+        toast.show({
+          message: "Failed to replace session history. Compaction aborted.",
+          variant: "error",
+        })
+        return
+      }
+      console.error("[compact] Step 4 complete: Session history replaced with summary. Resuming normal operation.")
+      
+      // Force refresh to ensure UI shows only the summary message
+      await sync.session.forceSync(session)
+      
+      toast.show({
+        message: "Session compacted successfully!",
+        variant: "success",
+      })
+      // Control returns to normal input loop: submit() continues below with shared
+      // cleanup (history.append, clear prompt, input.clear), so the next user
+      // message will append after the summary and conversation continues normally.
+    } catch (err) {
+      console.error("[compact] ===== COMPACTION FAILED =====")
+      console.error("[compact] Error details:", err)
+      if (err instanceof Error) {
+        console.error("[compact] Error message:", err.message)
+        console.error("[compact] Error stack:", err.stack)
+      }
+      
+      let errorMessage = "Failed to collect session messages or generate summary."
+      if (err instanceof Error) {
+        if (err.message.includes("session")) {
+          errorMessage = `Session error: ${err.message}`
+        } else if (err.message.includes("fetch") || err.message.includes("network")) {
+          errorMessage = `Network error: ${err.message}`
+        } else {
+          errorMessage = `Error: ${err.message}`
+        }
+      }
+      
+      toast.show({
+        message: errorMessage,
+        variant: "error",
+        duration: 5000,
+      })
+    } finally {
+      isCompacting = false
+    }
+  }
+
   async function submit() {
     if (props.disabled) return
     if (autocomplete?.visible) return
@@ -565,6 +803,8 @@ export function Prompt(props: PromptProps) {
     // Capture mode before it gets reset
     const currentMode = store.mode
 
+    const trimmedInput = inputText.trim()
+
     if (store.mode === "shell") {
       sdk.client.session.shell({
         sessionID,
@@ -577,21 +817,31 @@ export function Prompt(props: PromptProps) {
       })
       setStore("mode", "normal")
     } else if (
-      inputText.startsWith("/") &&
+      trimmedInput.startsWith("/") &&
       iife(() => {
-        const command = inputText.split(" ")[0].slice(1)
-        return sync.data.command.some((x) => x.name === command) || command === "snapshot-ui"
+        const command = trimmedInput.split(" ")[0].slice(1)
+        return (
+          sync.data.command.some((x) => x.name === command) ||
+          command === "snapshot-ui" ||
+          command === "compact"
+        )
       })
     ) {
-      let [command, ...args] = inputText.split(" ")
-      sdk.client.session.command({
-        sessionID,
-        command: command.slice(1),
-        arguments: args.join(" "),
-        agent: local.agent.current().name,
-        model: `${selectedModel.providerID}/${selectedModel.modelID}`,
-        messageID,
-      })
+      let [command, ...args] = trimmedInput.split(" ")
+      const commandName = command.slice(1)
+      if (commandName === "compact") {
+        const preview = args.includes("--preview")
+        await handleCompactCommand(sessionID, { preview })
+      } else {
+        sdk.client.session.command({
+          sessionID,
+          command: commandName,
+          arguments: args.join(" "),
+          agent: local.agent.current().name,
+          model: `${selectedModel.providerID}/${selectedModel.modelID}`,
+          messageID,
+        })
+      }
     } else {
       sdk.client.session.prompt({
         sessionID,

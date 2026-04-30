@@ -1104,6 +1104,96 @@ export namespace Server {
           return c.json(true)
         },
       )
+      .post(
+        "/session/:sessionID/compact-summary",
+        describeRoute({
+          summary: "Generate compact summary",
+          description:
+            "Generate a summary of the session conversation using the LLM. Does not modify the session.",
+          operationId: "session.compactSummary",
+          responses: {
+            200: {
+              description: "Generated summary",
+              content: {
+                "application/json": {
+                  schema: resolver(z.object({ summary: z.string() })),
+                },
+              },
+            },
+            ...errors(400, 404),
+          },
+        }),
+        validator(
+          "param",
+          z.object({
+            sessionID: z.string().meta({ description: "Session ID" }),
+          }),
+        ),
+        validator(
+          "json",
+          z.object({
+            providerID: z.string(),
+            modelID: z.string(),
+            instruction: z.string().optional(),
+          }),
+        ),
+        async (c) => {
+          const sessionID = c.req.valid("param").sessionID
+          const body = c.req.valid("json")
+          const result = await SessionCompaction.generateSummary({
+            sessionID,
+            providerID: body.providerID,
+            modelID: body.modelID,
+            instruction: body.instruction,
+          })
+          return c.json(result)
+        },
+      )
+      .post(
+        "/session/:sessionID/compact-apply",
+        describeRoute({
+          summary: "Apply compact summary",
+          description:
+            "Replace session message history with a single message containing the compacted summary.",
+          operationId: "session.compactApply",
+          responses: {
+            200: {
+              description: "Compaction applied",
+              content: {
+                "application/json": {
+                  schema: resolver(z.object({ ok: z.boolean() })),
+                },
+              },
+            },
+            ...errors(400, 404),
+          },
+        }),
+        validator(
+          "param",
+          z.object({
+            sessionID: z.string().meta({ description: "Session ID" }),
+          }),
+        ),
+        validator(
+          "json",
+          z.object({
+            summary: z.string(),
+            providerID: z.string(),
+            modelID: z.string(),
+          }),
+        ),
+        async (c) => {
+          const sessionID = c.req.valid("param").sessionID
+          const body = c.req.valid("json")
+          await SessionCompaction.applySummary({
+            sessionID,
+            summary: body.summary,
+            providerID: body.providerID,
+            modelID: body.modelID,
+          })
+          return c.json({ ok: true })
+        },
+      )
       .get(
         "/session/:sessionID/message",
         describeRoute({

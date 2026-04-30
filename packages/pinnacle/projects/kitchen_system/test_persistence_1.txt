@@ -1,0 +1,9 @@
+1
+Milk
+10
+Liters
+2
+1
+Coffee
+2.50
+7

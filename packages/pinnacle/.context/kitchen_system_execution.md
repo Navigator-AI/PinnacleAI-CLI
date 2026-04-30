@@ -1,0 +1,26 @@
+# Kitchen Management System - Execution Plan
+
+- [x] Create project directory `projects/kitchen_system` and `projects/kitchen_system/src`.
+- [x] Create `Models.h` to define `Ingredient` and `Dish` structures.
+- [x] Create `Inventory` class (`.h` and `.cpp`) to manage stock.
+- [x] Create `Menu` class (`.h` and `.cpp`) to manage dishes and recipes.
+- [x] Create `OrderManager` class (`.h` and `.cpp`) to process orders.
+- [x] Create `Utils.h` for helper functions (input validation, etc.) if needed.
+- [x] Create `main.cpp` with the main application loop.
+- [x] Create `Makefile` for building the project.
+- [x] Compile and verify the build.
+- [x] Run basic tests (add ingredients, create dish, order dish, check inventory).
+- [x] Implement Sales Reporting (View total revenue and order history).
+- [x] Update `main.cpp` to include Sales Report option.
+- [x] Recompile and verify.
+- [x] Implement Data Persistence (Save/Load Inventory and Menu).
+- [x] Update `Inventory` class with file I/O.
+- [x] Update `Menu` class with file I/O.
+- [x] Update `main.cpp` to load on start and save on exit.
+- [x] Verify persistence (Run, add data, exit, run again, check data).
+- [x] Implement Low Stock Alerts (Notify when ingredient quantity drops below threshold).
+- [x] Implement Recipe Viewing (Show ingredients required for a specific dish).
+- [x] Create `README.md` with build and usage instructions.
+- [x] Add `vessel_count` private member to `Inventory` class in `src/Inventory.h` and initialize to 0.
+- [x] Update `printInventory` in `src/Inventory.cpp` to display `vessel_count`.
+- [x] Add a single comment in `Inventory.cpp` at the top of the file.

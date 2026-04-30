@@ -70,6 +70,8 @@ export namespace Session {
           diff: z.string().optional(),
         })
         .optional(),
+      /** Number of times this session has been compacted. Omitted for sessions created before this field existed. */
+      compactionCount: z.number().int().min(0).optional(),
     })
     .meta({
       ref: "Session",

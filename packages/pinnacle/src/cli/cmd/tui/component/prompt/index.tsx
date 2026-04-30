@@ -720,7 +720,7 @@ Output a single, coherent summary that would let an assistant continue the work 
       console.error("[compact] Step 4 complete: Session history replaced with summary. Resuming normal operation.")
       
       // Force refresh to ensure UI shows only the summary message
-      await sync.session.forceSync(session)
+      await sync.session.sync(session, { force: true })
       
       toast.show({
         message: "Session compacted successfully!",
